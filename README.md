@@ -92,7 +92,7 @@ The project's site: [almost.ink/en/download/cl0udly](https://almost.ink/en/downl
 
 **The cloud.** A small pixel cloud lives in the app: it acts out what the agent is doing, reacts to taps and petting, dresses up for holidays and has its own room with games. The new look is calm and paper-colored in light and dark; the old night sky with pixel clouds is still in Settings, along with other looks.
 
-**Languages.** English, Russian and Brazilian Portuguese.
+**Languages.** English, Russian, Brazilian Portuguese, Indonesian and Simplified Chinese. For any other, open Settings, Language and tap "Didn't find your language? Make it yourself": the agent translates the app in a chat, and the language appears in the list.
 
 ## How it works
 
@@ -117,7 +117,7 @@ JDK 21 is required. Release builds are made by GitHub Actions when a `v*` tag is
 
 ## Contributing
 
-Bugs and ideas go to [Issues](../../issues). Translations live in `app/src/main/assets/i18n/` as plain tab-separated files, one per language, so fixing a line is a small pull request.
+Bugs and ideas go to [Issues](../../issues). Translations live in `app/src/main/assets/i18n/` as plain tab-separated files, one per language, so fixing a line is a small pull request. New built-in languages are not added, because the app can make them itself.
 
 This is a beta and there are bugs. It's mostly tested on a Pixel; reports from other phones help a lot.
 
