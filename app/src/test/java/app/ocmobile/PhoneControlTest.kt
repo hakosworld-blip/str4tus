@@ -50,6 +50,9 @@ class PhoneControlTest {
         val k = Refusal.Kind.entries.associateBy { it.name }
         fun check(kind: String, free: Boolean, m: String) = assertEquals(m, k[kind], Refusal.of(m, free))
         check("Paid", false, "Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.")
+        // OpenCode's own words, whatever limit or credit it names after them
+        check("Paid", false, "This model is from OpenCode API, which is billed from your balance. Your balance is empty. Add balance at https://opencode.ai/console/org_1/billing")
+        check("Paid", false, "Rate limit: your balance is empty. Add balance at https://opencode.ai/console/org_1/billing")
         check("Paid", false, "Insufficient balance. Manage your billing here")
         check("Paid", false, "No payment method. Add a payment method here")
         check("NoFree", false, "You exceeded your current quota, please check your plan and billing details. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-x")

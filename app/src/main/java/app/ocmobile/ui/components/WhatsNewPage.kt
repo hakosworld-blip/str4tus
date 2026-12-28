@@ -50,6 +50,9 @@ class Feature(val icon: ImageVector, val title: String, val text: String)
 object WhatsNewFeatures {
     val byVersion: Map<String, List<Feature>> by lazy {
         mapOf(
+            "0.0.5 beta-2 fix-1" to listOf(
+                Feature(Ic.Warning, "The right reason when a balance is empty", "A paid model with no money on the OpenCode account said the key's limit was used up and would come back. Now it says the model costs money"),
+            ),
             "0.0.5 beta-2" to listOf(
                 Feature(Ic.Phone, "It can use your phone", "Free up space, change Android's settings, sort files, tap through other apps. It needs the free Shizuku app: Settings, Phone tools, Control the phone. The agent shows each command that changes something and waits for your yes"),
                 Feature(Ic.Image, "It makes pictures", "Ask for a photo, a logo or a wallpaper. A free service draws them, or your own key: Settings, Sub-agents, Pictures"),

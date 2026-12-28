@@ -2527,3 +2527,5 @@ Ask for a photo, a logo or a wallpaper. A free service draws them, or your own k
 Refusals in plain words	用简单的话解释拒绝原因
 When a model doesn't answer, you see why: it costs money, your key's limit is used up, or the provider switched it off	模型不回答时会告诉你原因：需要付费、密钥额度用完，或提供商已停用
 Free models that no longer exist are gone from the menu, and the "Remember this?" card is back	已不存在的免费模型从菜单中移除，“记住这个？”卡片也回来了
+The right reason when a balance is empty	余额为空时显示正确原因
+A paid model with no money on the OpenCode account said the key's limit was used up and would come back. Now it says the model costs money	OpenCode 账户没有余额时，付费模型会说密钥额度已用完并会恢复。现在会说明该模型需要付费

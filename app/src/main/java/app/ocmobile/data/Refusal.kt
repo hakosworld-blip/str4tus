@@ -18,7 +18,7 @@ object Refusal {
             Regex("limit: 0\\b").containsMatchIn(m) && has("free_tier", "free tier") -> Kind.NoFree // i18n-ignore
             has("free_tier", "free tier") -> Kind.KeyLimit // i18n-ignore
             // OpenAI's "exceeded your current quota" means an empty balance; Google says the same about a daily limit
-            has("credit balance", "insufficient balance", "insufficient_quota", "insufficient credit", "insufficient funds", "no payment method", "payment required", "requires more credits", "creditserror", "add credits", "out of credits") -> Kind.Paid // i18n-ignore
+            has("balance is empty", "add balance", "billed from your balance", "credit balance", "insufficient balance", "insufficient_quota", "insufficient credit", "insufficient funds", "no payment method", "payment required", "requires more credits", "creditserror", "add credits", "out of credits") -> Kind.Paid // i18n-ignore
             Limits.isLimit(null, message) -> if (free) Kind.FreeCap else Kind.KeyLimit
             has("overloaded", "high demand", "503", "502", "temporarily unavailable", "server is busy", "at capacity") -> Kind.Busy // i18n-ignore
             else -> Kind.Other
