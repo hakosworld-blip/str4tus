@@ -20,7 +20,7 @@ object Limits {
      * Whether a free model that is being retried should be left for another: at once when its allowance is used up,
      * after the third try when it just doesn't answer. OpenCode itself keeps trying the same one for hours.
      */
-    fun leave(message: String, attempt: Int): Boolean = attempt >= 3 || isLimit(null, message)
+    fun leave(message: String, attempt: Int): Boolean = attempt >= 3 || isLimit(null, message) || Refusal.of(message, true) == Refusal.Kind.Gone
 
     /** Another free model to go on with: (provider, model, its name), never the current one; [avoid] skips a provider whose allowance is gone, [tried] single models ("provider/model"). */
     fun nextFree(avoid: String? = null, tried: Set<String> = emptySet()): Triple<String, String, String>? {

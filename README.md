@@ -64,6 +64,10 @@ The project's site: [almost.ink/en/download/cl0udly](https://almost.ink/en/downl
 
 **Charts and pictures.** Ask for a graph of your numbers or a drawing: line, bar and pie charts, math plots and SVG pictures are drawn right in the reply, with a small animation while they're being written.
 
+**It uses the phone.** With the free Shizuku app the agent can run commands with the rights of ADB, read the screen and tap in other apps. Off by default; you allow every command that changes something, and the screen for one task at a time.
+
+**Pictures.** Ask for a photo, a logo or a wallpaper: Pollinations draws them for free, or your own Google, OpenAI or OpenRouter key does.
+
 **Artifacts.** Files the agent writes collect in one place. Pages and pictures run as soon as you open them; the code, full screen, the browser, Share and Downloads are in the menu. Sites the agent builds open in a live preview that reloads on every edit.
 
 **A team of agents.** Helpers with their own name, role and model work in parallel as OpenCode subagents, and the chat shows what each one is doing. Or let the main agent decide how many it needs.
@@ -99,7 +103,7 @@ The project's site: [almost.ink/en/download/cl0udly](https://almost.ink/en/downl
 - `tools/connect-qr.sh` starts OpenCode on a computer and prints the QR code for the app.
 - `tools/promo/` has the scripts for the promo videos and banners.
 
-OpenCode is pinned to 1.19.4 (`RuntimeController.OC_VERSION`), the version the app is tested against.
+OpenCode is pinned to 1.19.6 (`RuntimeController.OC_VERSION`), the version the app is tested against.
 
 `targetSdk` is 28 on purpose: from 29 on, Android doesn't allow running binaries from the app's data folder, and proot needs that (Termux does the same). That is also why the app ships as an APK and not through Google Play.
 
