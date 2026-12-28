@@ -2531,3 +2531,5 @@ The right reason when a balance is empty	O motivo certo quando o saldo está vaz
 A paid model with no money on the OpenCode account said the key's limit was used up and would come back. Now it says the model costs money	Um modelo pago sem saldo na conta OpenCode dizia que o limite da chave tinha acabado e voltaria. Agora diz que o modelo é pago
 This model isn't available in your country	Este modelo não está disponível no seu país
 Its provider doesn't serve it where you are. Pick another one.	O provedor não o oferece onde você está. Escolha outro.
+Free models closed in your country are skipped	Modelos fechados no seu país são pulados
+When a free model runs out, the app no longer stops at one that doesn't work where you are. It takes the next one and says why	Quando um modelo gratuito acaba, o app não para mais em um que não funciona onde você está. Ele usa o próximo e diz o motivo

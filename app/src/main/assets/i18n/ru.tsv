@@ -2531,3 +2531,5 @@ The right reason when a balance is empty	Верная причина, когда
 A paid model with no money on the OpenCode account said the key's limit was used up and would come back. Now it says the model costs money	Платная модель без денег на счёте OpenCode писала, что лимит ключа исчерпан и всё вернётся само. Теперь она говорит, что стоит денег
 This model isn't available in your country	Эта модель недоступна в твоей стране
 Its provider doesn't serve it where you are. Pick another one.	Её провайдер не работает там, где ты сейчас. Выбери другую.
+Free models closed in your country are skipped	Модели, закрытые в твоей стране, пропускаются
+When a free model runs out, the app no longer stops at one that doesn't work where you are. It takes the next one and says why	Когда бесплатная модель заканчивается, приложение больше не застревает на той, что у тебя не работает. Оно берёт следующую и пишет почему

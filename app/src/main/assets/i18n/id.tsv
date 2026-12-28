@@ -2531,3 +2531,5 @@ The right reason when a balance is empty	Alasan yang benar saat saldo kosong
 A paid model with no money on the OpenCode account said the key's limit was used up and would come back. Now it says the model costs money	Model berbayar tanpa saldo di akun OpenCode mengatakan batas kunci habis dan akan pulih. Sekarang ia mengatakan model itu berbayar
 This model isn't available in your country	Model ini tidak tersedia di negaramu
 Its provider doesn't serve it where you are. Pick another one.	Penyedianya tidak melayani tempatmu berada. Pilih yang lain.
+Free models closed in your country are skipped	Model yang ditutup di negaramu dilewati
+When a free model runs out, the app no longer stops at one that doesn't work where you are. It takes the next one and says why	Saat model gratis habis, aplikasi tidak lagi berhenti di model yang tidak berfungsi di tempatmu. Aplikasi memakai yang berikutnya dan memberi tahu alasannya

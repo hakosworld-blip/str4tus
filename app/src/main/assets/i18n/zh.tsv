@@ -2531,3 +2531,5 @@ The right reason when a balance is empty	余额为空时显示正确原因
 A paid model with no money on the OpenCode account said the key's limit was used up and would come back. Now it says the model costs money	OpenCode 账户没有余额时，付费模型会说密钥额度已用完并会恢复。现在会说明该模型需要付费
 This model isn't available in your country	该模型在你所在的国家不可用
 Its provider doesn't serve it where you are. Pick another one.	其提供商不在你所在的地区提供服务。请选择其他模型。
+Free models closed in your country are skipped	跳过在你所在国家不可用的模型
+When a free model runs out, the app no longer stops at one that doesn't work where you are. It takes the next one and says why	免费模型用完后，应用不再停在你所在地区无法使用的模型上，而是改用下一个并说明原因
