@@ -446,7 +446,7 @@ private fun troubleOf(name: String?, message: String): Trouble {
 private fun ErrorCard(name: String?, message: String, sessionId: String, provider: String? = null, model: String? = null) {
     val c = Oc.c
     val why = remember(message) { app.ocmobile.data.Refusal.of(message, app.ocmobile.data.Team.cost("$provider/$model") == "free") }
-    if (why in setOf(app.ocmobile.data.Refusal.Kind.Paid, app.ocmobile.data.Refusal.Kind.NoFree, app.ocmobile.data.Refusal.Kind.Gone) || app.ocmobile.data.Limits.isLimit(name, message)) { LimitCard(message, sessionId, why, provider); return }
+    if (why in setOf(app.ocmobile.data.Refusal.Kind.Paid, app.ocmobile.data.Refusal.Kind.NoFree, app.ocmobile.data.Refusal.Kind.Region, app.ocmobile.data.Refusal.Kind.Gone) || app.ocmobile.data.Limits.isLimit(name, message)) { LimitCard(message, sessionId, why, provider); return }
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val t = remember(name, message) { troubleOf(name, message) }
     fun again() {
@@ -1016,6 +1016,7 @@ internal fun refusalTitle(k: app.ocmobile.data.Refusal.Kind): String? = when (k)
     app.ocmobile.data.Refusal.Kind.Paid -> "This model costs money"
     app.ocmobile.data.Refusal.Kind.NoFree -> "Your key has no free use of this model"
     app.ocmobile.data.Refusal.Kind.KeyLimit -> "Your key's limit is used up"
+    app.ocmobile.data.Refusal.Kind.Region -> "This model isn't available in your country"
     app.ocmobile.data.Refusal.Kind.Gone -> "This model was switched off"
     app.ocmobile.data.Refusal.Kind.Busy -> "The model's server is busy right now"
     else -> null
@@ -1025,6 +1026,7 @@ internal fun refusalText(k: app.ocmobile.data.Refusal.Kind, provider: String?): 
     app.ocmobile.data.Refusal.Kind.Paid -> app.ocmobile.data.I18n.t("There is no money for it on your account:") + " " + (provider ?: "OpenCode") + ". " + app.ocmobile.data.I18n.t("Add some there, or go on with a free model.")
     app.ocmobile.data.Refusal.Kind.NoFree -> "Google gives this one only to keys with billing turned on. Its smaller models, the ones with Flash in the name, usually have free requests."
     app.ocmobile.data.Refusal.Kind.KeyLimit -> "The provider counts requests for your key and stopped for now. It comes back later by itself; another model goes on right away."
+    app.ocmobile.data.Refusal.Kind.Region -> "Its provider doesn't serve it where you are. Pick another one."
     app.ocmobile.data.Refusal.Kind.Gone -> "Its provider no longer runs it. Pick another one."
     else -> null
 }

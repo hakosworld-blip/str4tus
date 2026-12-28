@@ -60,6 +60,8 @@ class PhoneControlTest {
         check("KeyLimit", false, "Rate limit reached for requests")
         check("FreeCap", true, "Rate limit exceeded")
         check("FreeCap", true, "Free usage exceeded, add credits")
+        check("Region", true, "This model is not available in your country")
+        check("Region", false, "User location is not supported for the API use.")
         check("Gone", true, "Upstream request failed: Model is unavailable.")
         check("Busy", false, "The model is overloaded. Please try again later.")
         check("Other", false, "Something odd")

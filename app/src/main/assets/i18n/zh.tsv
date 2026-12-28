@@ -2529,3 +2529,5 @@ When a model doesn't answer, you see why: it costs money, your key's limit is us
 Free models that no longer exist are gone from the menu, and the "Remember this?" card is back	已不存在的免费模型从菜单中移除，“记住这个？”卡片也回来了
 The right reason when a balance is empty	余额为空时显示正确原因
 A paid model with no money on the OpenCode account said the key's limit was used up and would come back. Now it says the model costs money	OpenCode 账户没有余额时，付费模型会说密钥额度已用完并会恢复。现在会说明该模型需要付费
+This model isn't available in your country	该模型在你所在的国家不可用
+Its provider doesn't serve it where you are. Pick another one.	其提供商不在你所在的地区提供服务。请选择其他模型。

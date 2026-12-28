@@ -6,12 +6,14 @@ package app.ocmobile.data
  * The computer has the same.
  */
 object Refusal {
-    enum class Kind { Paid, NoFree, KeyLimit, FreeCap, Gone, Busy, Other }
+    enum class Kind { Paid, NoFree, KeyLimit, FreeCap, Region, Gone, Busy, Other }
 
     fun of(message: String, free: Boolean): Kind {
         val m = message.lowercase()
         fun has(vararg s: String) = s.any { it in m }
         return when {
+            // before "model not supported": Google and OpenAI name the country in the same breath
+            Regex("not (available|supported) in your (country|region|location)|location is not supported|unsupported_country").containsMatchIn(m) -> Kind.Region // i18n-ignore
             has("free usage") -> Kind.FreeCap // i18n-ignore
             has("model is unavailable", "model is disabled", "is no longer available", "has been deprecated", "model not supported", "is not found for api version") -> Kind.Gone // i18n-ignore
             // Google's words for "this key is spent" and "this model is not in the free plan" differ only in the number
