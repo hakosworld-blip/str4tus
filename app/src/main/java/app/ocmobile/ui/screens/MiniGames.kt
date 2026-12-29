@@ -321,7 +321,7 @@ internal fun CloudSnake() {
     LaunchedEffect(playing) {
         if (!playing) return@LaunchedEffect
         while (playing) {
-            delay((170 - score * 3).coerceAtLeast(85).toLong())
+            delay((170 - (body.size - 3) * 3).coerceAtLeast(85).toLong())
             if (!playing) break
             dir = pending
             val next = MiniGameLogic.snakeStep(body, dir, food, cols, rows)
@@ -532,7 +532,7 @@ internal fun ConnectFour() {
                 turn = 0; line = CloudTalk.won.random(); mood = CloudMood.Happy
             }
             next.none { it == 0 } -> { turn = 0; line = "Draw"; mood = CloudMood.Surprised }
-            else -> { turn = if (turn == 1) 2 else 1; line = if (turn == 1) "Your turn" else line }
+            else -> { val nextTurn = if (turn == 1) 2 else 1; turn = nextTurn; line = if (nextTurn == 1) "Your turn" else line }
         }
     }
     fun drop(col: Int, who: Int) {
