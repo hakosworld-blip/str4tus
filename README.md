@@ -11,17 +11,12 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>Download</b></a>
-  &nbsp;&nbsp;&nbsp;
-  <a href="https://almost.ink/en/download/cl0udly"><b>Website</b></a>
-  &nbsp;&nbsp;&nbsp;
-  <a href="https://almost.ink/en"><b>almost</b></a>
-  &nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/mistqkw/cl0udly-desktop"><b>Computer version</b></a>
-  &nbsp;&nbsp;&nbsp;
-  <a href="../../issues/new"><b>Report a bug</b></a>
-  &nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/sponsors/mistqkw"><b>Support</b></a>
+  <a href="../../releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/buttons/download-dark.svg"><img src="docs/readme/buttons/download-light.svg" height="40" alt="Download"></picture></a>
+  <a href="https://github.com/mistqkw/cl0udly-desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/buttons/computer-dark.svg"><img src="docs/readme/buttons/computer-light.svg" height="40" alt="Computer version"></picture></a>
+  <a href="https://almost.ink/en/download/cl0udly"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/buttons/website-dark.svg"><img src="docs/readme/buttons/website-light.svg" height="40" alt="Website"></picture></a>
+  <a href="../../issues/new"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/buttons/bug-dark.svg"><img src="docs/readme/buttons/bug-light.svg" height="40" alt="Report a bug"></picture></a>
+  <a href="https://github.com/sponsors/mistqkw"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/buttons/support-dark.svg"><img src="docs/readme/buttons/support-light.svg" height="40" alt="Support"></picture></a>
+  <a href="https://almost.ink/en"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/buttons/almost-dark.svg"><img src="docs/readme/buttons/almost-light.svg" height="40" alt="almost"></picture></a>
 </p>
 
 cl0udly runs a full OpenCode server on your Android phone. It unpacks Ubuntu 24.04 in proot (no root), starts `opencode serve` on the phone and gives it an app built for a touch screen. The agent writes and runs code, builds sites you can open right away, answers with charts and pictures, and can act on the phone itself. You don't need a computer, but you can connect to OpenCode on one too.
