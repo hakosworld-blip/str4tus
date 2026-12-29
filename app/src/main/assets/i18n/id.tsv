@@ -55,6 +55,7 @@ Backup & move	Cadangan & pindahkan
 Backups cover the server on this phone. Switch to it first.	Cadangan mencakup server di ponsel ini. Beralihlah ke server tersebut terlebih dahulu.
 Battery	Baterai
 Behaviour	Perilaku
+Best	Terbaik
 Best human ever.	Manusia terbaik yang pernah ada.
 Bigger text	Teks lebih besar
 Black, 1px lines, wide headings, one blue accent	Hitam, garis 1px, judul lebar, satu aksen biru
@@ -73,6 +74,7 @@ Cancel	Batal
 Capabilities	Kemampuan
 Cards	Kartu
 Careful, I might rain.	Hati-hati, saya mungkin akan hujan.
+Catch the drops, dodge the lightning	Tangkap tetesnya, hindari petir
 Catch the rain	Tangkap hujan
 Changes	Perubahan
 Charging	Mengisi daya
@@ -84,6 +86,7 @@ Classic	Klasik
 Clear all memory	Hapus semua memori
 Close	Tutup
 Closing the window hides it; the agent keeps working. Quit from the cloud in the panel.	Menutup jendela menyembunyikannya; agen tetap bekerja. Keluarlah melalui ikon awan di panel.
+Cloud snake	Ular awan
 Cloud wins!	Awan menang!
 Cloudy with a chance of code.	Berawan dengan kemungkinan kode.
 Code	Kode
@@ -94,6 +97,7 @@ Colors, fonts and corners switch right away. Light and dark mode work in every i
 Commits as	Commit sebagai
 Compact	Kompak
 Compiling thoughts…	Mengompilasi pikiran…
+Connect four	Empat segaris
 Connected	Terhubung
 Connectors	Konektor
 Connectors, MCP	Konektor, MCP
@@ -128,7 +132,9 @@ Done	Selesai
 Done. What's the task?	Selesai. Apa tugasnya?
 Do you think the code is happy?	Menurut Anda, apakah kode ini senang?
 Dozes off when left alone	Tertidur saat ditinggal sendiri
+Drag the bucket	Seret embernya
 Dreaming of blue skies…	Bermimpi tentang langit biru…
+Eat drops and grow	Makan tetes dan membesar
 Echo	Gema
 Edit	Edit
 Editing code	Mengedit kode
@@ -152,15 +158,19 @@ First launch of the day	Peluncuran pertama hari ini
 Five more minutes…	Lima menit lagi…
 Fix	Perbaiki
 Flat panels and typ0, like the desktop app	Panel datar dan typ0, seperti aplikasi desktop
+Flying cloud	Awan terbang
 Forecast for today:	Prakiraan hari ini:
 For example: Researcher (reads the code and finds what to change), Coder (makes the change), Reviewer (checks it and runs the tests).	Misalnya: Peneliti (membaca kode dan menemukan yang harus diubah), Pembuat kode (membuat perubahan), Peninjau (memeriksa dan menjalankan pengujian).
 Fork	Fork
 Fork from here	Fork dari sini
 Forward	Maju
+Four in a row against the cloud	Empat segaris melawan awan
 Free model	Model gratis
 Free models	Model gratis
+Free models closed in your country are skipped	Model yang ditutup di negaramu dilewati
 Free models work without an account. Sign in to add more models: your keys and memory stay on this phone.	Model gratis berfungsi tanpa akun. Masuk untuk menambahkan lebih banyak model: kunci dan memori Anda tetap berada di ponsel ini.
 Full	Penuh
+Game over	Permainan selesai
 General	Umum
 Go	Lanjut
 Good day for a deploy.	Hari yang baik untuk deploy.
@@ -219,6 +229,7 @@ I've got time for a task.	Saya punya waktu untuk tugas.
 I want to create a new skill. Ask me what it should do, then write it.	Saya ingin membuat skill baru. Tanyakan kepada saya kegunaannya, lalu tuliskan.
 I was just floating around.	Saya hanya melayang-layang.
 I write Kotlin and Flutter, answer in Russian, keep it short…	Saya menulis dalam Kotlin dan Flutter, jawab dalam bahasa Rusia, buat tetap singkat…
+Its provider doesn't serve it where you are. Pick another one.	Penyedianya tidak melayani tempatmu berada. Pilih yang lain.
 just now	baru saja
 Keep	Pertahankan
 Keep calm	Tetap tenang
@@ -363,6 +374,7 @@ Providers counted	Penyedia yang dihitung
 Purrr…	Mrrr…
 Quick entry	Entri cepat
 Quit	Keluar
+Rain catch	Tangkap hujan
 Ran a command	Menjalankan perintah
 Ran a helper	Menjalankan helper
 Reacts to	Bereaksi terhadap
@@ -402,6 +414,7 @@ Save the transcript into…	Simpan transkrip ke…
 Scheduled	Terjadwal
 Scheduled runs a prompt every day at a time you pick.	Terjadwal menjalankan prompt setiap hari pada waktu yang Anda pilih.
 Scheduled tasks	Tugas terjadwal
+Score	Skor
 Scroll down	Gulir ke bawah
 Search	Cari
 Search artifacts	Cari artefak
@@ -464,9 +477,13 @@ Sub-agents in the model picker and in +: switch each one on or off, give it a na
 Subtask: 	Subtugas: 
 Summarize the session to free up context	Ringkas sesi untuk mengosongkan konteks
 Summarize to free up the context	Ringkas untuk mengosongkan konteks
+Swipe to steer	Geser untuk mengarahkan
 Switch the model right from the composer.	Ganti model langsung dari kolom input.
 System	Sistem
 Take me with you.	Bawa saya bersama Anda.
+Tap to flap	Ketuk untuk mengepak
+Tap to fly between the towers	Ketuk untuk terbang di antara menara
+Tap to start	Ketuk untuk mulai
 Tap, hold, pet or shake the phone	Ketuk, tahan, elus, atau goyangkan ponsel
 Tap, hold, pet or shake: try it here.	Ketuk, tahan, elus, atau goyangkan: coba di sini.
 Tap the ghost for a chat that leaves no trace.	Ketuk hantu untuk chat yang tidak meninggalkan jejak.
@@ -495,6 +512,7 @@ The task was interrupted	Tugas terganggu
 The terminal has you.	Terminal menemukan Anda.
 The window keeps Claude desktop's frame; a look repaints it and changes fonts and messages.	Jendela mempertahankan bingkai Claude desktop; tampilan mengecat ulang jendela dan mengubah font dan pesan.
 this computer	komputer ini
+This model isn't available in your country	Model ini tidak tersedia di negaramu
 This permanently removes the conversation and its history.	Ini menghapus percakapan dan riwayatnya secara permanen.
 this project	proyek ini
 This time it's yours.	Kali ini milik Anda.
@@ -550,6 +568,7 @@ What's the plan?	Apa rencananya?
 What's up?	Apa kabar?
 What the agent can use besides its own tools: connectors (MCP servers), skills, commands and agents.	Apa saja yang dapat digunakan agen selain alatnya sendiri: konektor (server MCP), skill, perintah, dan agen.
 What to remember	Apa yang perlu diingat
+When a free model runs out, the app no longer stops at one that doesn't work where you are. It takes the next one and says why	Saat model gratis habis, aplikasi tidak lagi berhenti di model yang tidak berfungsi di tempatmu. Aplikasi memakai yang berikutnya dan memberi tahu alasannya
 While the agent works (systemd-inhibit).	Saat agen bekerja (systemd-inhibit).
 Whisper guesses it each time: any language, a few seconds slower.	Whisper menebaknya setiap kali: bahasa apa pun, beberapa detik lebih lambat.
 Whoa… the sky is spinning.	Wah… langitnya berputar.
@@ -557,6 +576,7 @@ Why so serious?	Mengapa begitu serius?
 Wide	Lebar
 Width	Lebar
 Window	Jendela
+Wins	Kemenangan
 Winter is coming.	Musim dingin akan segera tiba.
 Witch hat	Topi penyihir
 Worked	Sudah bekerja
@@ -2529,7 +2549,3 @@ When a model doesn't answer, you see why: it costs money, your key's limit is us
 Free models that no longer exist are gone from the menu, and the "Remember this?" card is back	Model gratis yang sudah tidak ada hilang dari menu, dan kartu "Ingat ini?" kembali
 The right reason when a balance is empty	Alasan yang benar saat saldo kosong
 A paid model with no money on the OpenCode account said the key's limit was used up and would come back. Now it says the model costs money	Model berbayar tanpa saldo di akun OpenCode mengatakan batas kunci habis dan akan pulih. Sekarang ia mengatakan model itu berbayar
-This model isn't available in your country	Model ini tidak tersedia di negaramu
-Its provider doesn't serve it where you are. Pick another one.	Penyedianya tidak melayani tempatmu berada. Pilih yang lain.
-Free models closed in your country are skipped	Model yang ditutup di negaramu dilewati
-When a free model runs out, the app no longer stops at one that doesn't work where you are. It takes the next one and says why	Saat model gratis habis, aplikasi tidak lagi berhenti di model yang tidak berfungsi di tempatmu. Aplikasi memakai yang berikutnya dan memberi tahu alasannya

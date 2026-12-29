@@ -55,6 +55,7 @@ Backup & move	Резервная копия и перенос
 Backups cover the server on this phone. Switch to it first.	Копии делаются для сервера на этом телефоне. Сначала переключитесь на него.
 Battery	Батарея
 Behaviour	Поведение
+Best	Рекорд
 Best human ever.	Лучший человек на свете.
 Bigger text	Крупнее текст
 Black, 1px lines, wide headings, one blue accent	Чёрный, линии в 1px, широкие заголовки, один синий акцент
@@ -73,6 +74,7 @@ Cancel	Отмена
 Capabilities	Возможности
 Cards	Карточки
 Careful, I might rain.	Осторожно, могу пойти дождём.
+Catch the drops, dodge the lightning	Лови капли, уворачивайся от молний
 Catch the rain	Поймай дождь
 Changes	Изменения
 Charging	Зарядка
@@ -84,6 +86,7 @@ Classic	Классика
 Clear all memory	Стереть всю память
 Close	Закрыть
 Closing the window hides it; the agent keeps working. Quit from the cloud in the panel.	Закрытие окна прячет его, агент продолжает работать. Выйти можно через облачко на панели.
+Cloud snake	Облачная змейка
 Cloud wins!	Облачко победило!
 Cloudy with a chance of code.	Облачно, возможен код.
 Code	Код
@@ -94,6 +97,7 @@ Colors, fonts and corners switch right away. Light and dark mode work in every i
 Commits as	Коммиты от имени
 Compact	Сжать
 Compiling thoughts…	Компилирую мысли…
+Connect four	Четыре в ряд
 Connected	Подключено
 Connectors	Коннекторы
 Connectors, MCP	Коннекторы, MCP
@@ -128,7 +132,9 @@ Done	Готово
 Done. What's the task?	Готово. Какая задача?
 Do you think the code is happy?	Как думаешь, код счастлив?
 Dozes off when left alone	Дремлет, если оставить одного
+Drag the bucket	Двигай ведро
 Dreaming of blue skies…	Мечтаю о синем небе…
+Eat drops and grow	Ешь капли и расти
 Echo	Повтори
 Edit	Изменить
 Editing code	Правит код
@@ -152,15 +158,19 @@ First launch of the day	Первый запуск за день
 Five more minutes…	Ещё пять минуточек…
 Fix	Исправить
 Flat panels and typ0, like the desktop app	Плоские панели и typ0, как в приложении для ПК
+Flying cloud	Летающее облако
 Forecast for today:	Прогноз на сегодня:
 For example: Researcher (reads the code and finds what to change), Coder (makes the change), Reviewer (checks it and runs the tests).	Например: Исследователь (читает код и находит, что менять), Кодер (вносит правку), Ревьюер (проверяет и запускает тесты).
 Fork	Ответвить
 Fork from here	Ответвить отсюда
 Forward	Вперёд
+Four in a row against the cloud	Четыре в ряд против облака
 Free model	Бесплатная модель
 Free models	Бесплатные модели
+Free models closed in your country are skipped	Модели, закрытые в твоей стране, пропускаются
 Free models work without an account. Sign in to add more models: your keys and memory stay on this phone.	Бесплатные модели работают без аккаунта. Войдите, чтобы добавить больше моделей: ключи и память останутся на этом телефоне.
 Full	Полностью
+Game over	Игра окончена
 General	Общие
 Go	Вперёд
 Good day for a deploy.	Отличный день для деплоя.
@@ -219,6 +229,7 @@ I've got time for a task.	У меня есть время на задачу.
 I want to create a new skill. Ask me what it should do, then write it.	Хочу создать новый навык. Спроси, что он должен делать, и напиши его.
 I was just floating around.	Я просто проплывало мимо.
 I write Kotlin and Flutter, answer in Russian, keep it short…	Пишу на Kotlin и Flutter, отвечай по-русски, коротко…
+Its provider doesn't serve it where you are. Pick another one.	Её провайдер не работает там, где ты сейчас. Выбери другую.
 just now	только что
 Keep	Оставить
 Keep calm	Сохраняй спокойствие
@@ -363,6 +374,7 @@ Providers counted	Учитываемые провайдеры
 Purrr…	Мррр…
 Quick entry	Быстрый ввод
 Quit	Выйти
+Rain catch	Лови дождь
 Ran a command	Выполнил команду
 Ran a helper	Запустил помощника
 Reacts to	Реагирует на
@@ -402,6 +414,7 @@ Save the transcript into…	Сохранить переписку в…
 Scheduled	По расписанию
 Scheduled runs a prompt every day at a time you pick.	«По расписанию» запускает запрос каждый день в выбранное время.
 Scheduled tasks	Задачи по расписанию
+Score	Счёт
 Scroll down	Вниз
 Search	Поиск
 Search artifacts	Искать в артефактах
@@ -464,9 +477,13 @@ Sub-agents in the model picker and in +: switch each one on or off, give it a na
 Subtask: 	Подзадача: 
 Summarize the session to free up context	Сжать сессию, чтобы освободить контекст
 Summarize to free up the context	Сжать, чтобы освободить контекст
+Swipe to steer	Свайп, чтобы рулить
 Switch the model right from the composer.	Меняйте модель прямо из поля ввода.
 System	Системный
 Take me with you.	Возьми меня с собой.
+Tap to flap	Нажимай, чтобы махать
+Tap to fly between the towers	Нажимай, чтобы лететь между башнями
+Tap to start	Нажми, чтобы начать
 Tap, hold, pet or shake the phone	Тыкни, подержи, погладь или потряси телефон
 Tap, hold, pet or shake: try it here.	Тыкни, подержи, погладь или потряси: попробуй здесь.
 Tap the ghost for a chat that leaves no trace.	Нажмите на привидение: чат, который не оставит следов.
@@ -495,6 +512,7 @@ The task was interrupted	Задача прервана
 The terminal has you.	Терминал нашёл тебя.
 The window keeps Claude desktop's frame; a look repaints it and changes fonts and messages.	Окно сохраняет рамку Claude desktop; вид перекрашивает его и меняет шрифты и сообщения.
 this computer	этот компьютер
+This model isn't available in your country	Эта модель недоступна в твоей стране
 This permanently removes the conversation and its history.	Разговор и его история будут удалены навсегда.
 this project	этот проект
 This time it's yours.	На этот раз твоё.
@@ -550,6 +568,7 @@ What's the plan?	Какой план?
 What's up?	Как дела?
 What the agent can use besides its own tools: connectors (MCP servers), skills, commands and agents.	Что агент может использовать кроме своих инструментов: коннекторы (MCP-серверы), навыки, команды и агентов.
 What to remember	Что запоминать
+When a free model runs out, the app no longer stops at one that doesn't work where you are. It takes the next one and says why	Когда бесплатная модель заканчивается, приложение больше не застревает на той, что у тебя не работает. Оно берёт следующую и пишет почему
 While the agent works (systemd-inhibit).	Пока агент работает (systemd-inhibit).
 Whisper guesses it each time: any language, a few seconds slower.	Whisper угадывает язык каждый раз: любой язык, на пару секунд медленнее.
 Whoa… the sky is spinning.	Ох… небо кружится.
@@ -557,6 +576,7 @@ Why so serious?	Что такой серьёзный?
 Wide	Широко
 Width	Ширина
 Window	Окно
+Wins	Побед
 Winter is coming.	Зима близко.
 Witch hat	Шляпа ведьмы
 Worked	Поработал
@@ -2529,7 +2549,3 @@ When a model doesn't answer, you see why: it costs money, your key's limit is us
 Free models that no longer exist are gone from the menu, and the "Remember this?" card is back	Бесплатные модели, которых больше нет, убраны из меню, а карточка «Запомнить это?» вернулась
 The right reason when a balance is empty	Верная причина, когда баланс пуст
 A paid model with no money on the OpenCode account said the key's limit was used up and would come back. Now it says the model costs money	Платная модель без денег на счёте OpenCode писала, что лимит ключа исчерпан и всё вернётся само. Теперь она говорит, что стоит денег
-This model isn't available in your country	Эта модель недоступна в твоей стране
-Its provider doesn't serve it where you are. Pick another one.	Её провайдер не работает там, где ты сейчас. Выбери другую.
-Free models closed in your country are skipped	Модели, закрытые в твоей стране, пропускаются
-When a free model runs out, the app no longer stops at one that doesn't work where you are. It takes the next one and says why	Когда бесплатная модель заканчивается, приложение больше не застревает на той, что у тебя не работает. Оно берёт следующую и пишет почему
