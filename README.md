@@ -20,6 +20,8 @@
   <a href="https://github.com/mistqkw/cl0udly-desktop"><b>Computer version</b></a>
   &nbsp;&nbsp;&nbsp;
   <a href="../../issues/new"><b>Report a bug</b></a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/sponsors/mistqkw"><b>Support</b></a>
 </p>
 
 cl0udly runs a full OpenCode server on your Android phone. It unpacks Ubuntu 24.04 in proot (no root), starts `opencode serve` on the phone and gives it an app built for a touch screen. The agent writes and runs code, builds sites you can open right away, answers with charts and pictures, and can act on the phone itself. You don't need a computer, but you can connect to OpenCode on one too.
@@ -121,6 +123,10 @@ JDK 21 is required. Release builds are made by GitHub Actions when a `v*` tag is
 Bugs and ideas go to [Issues](../../issues). Translations live in `app/src/main/assets/i18n/` as plain tab-separated files, one per language, so fixing a line is a small pull request. New built-in languages are not added, because the app can make them itself.
 
 This is a beta and there are bugs. It's mostly tested on a Pixel; reports from other phones help a lot.
+
+## Support
+
+cl0udly is free and stays free, with nothing locked for sponsors. If it helps you, you can support it on [GitHub Sponsors](https://github.com/sponsors/mistqkw). Test phones come first: every release is checked on one Pixel.
 
 ## License
 
