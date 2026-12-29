@@ -51,6 +51,8 @@ import kotlin.math.abs
 import kotlin.math.sin
 import kotlinx.coroutines.delay
 
+/** The room the score takes above a game. */
+private val HUD = 68.dp
 private val GAME_LILAC = Color(0xFF9F9DF2)
 private val GAME_GOLD = Color(0xFFF2C14E)
 private val GAME_DROP = Color(0xFF5B9BD5)
@@ -135,7 +137,7 @@ private fun GameHud(score: Int, best: String, center: String?) {
             Txt("Best", size = 12.sp, color = c.textDim)
             Txt(best, size = 28.sp, color = c.textDim, weight = FontWeight.SemiBold)
         }
-        if (center != null) Txt(center, Modifier.align(Alignment.Center), size = 17.sp, color = c.textDim, weight = FontWeight.Medium)
+        if (center != null) Txt(center, Modifier.align(androidx.compose.ui.BiasAlignment(0f, 0.3f)), size = 17.sp, color = c.textDim, weight = FontWeight.Medium)
     }
 }
 
@@ -161,6 +163,8 @@ internal fun RainCatch() {
     var left by remember { mutableIntStateOf(60) }
     var playing by remember { mutableStateOf(false) }
     var over by remember { mutableStateOf(false) }
+    // the tap that came a moment too late must not start a new round over the result
+    var ended by remember { mutableStateOf(0L) }
     var mood by remember { mutableStateOf(CloudMood.Idle) }
     var tick by remember { mutableIntStateOf(0) }
     val drops = remember { mutableListOf<RainDrop>() }
@@ -184,7 +188,7 @@ internal fun RainCatch() {
             elapsed += dt
             left = (60 - elapsed.toInt()).coerceAtLeast(0)
             if (elapsed >= 60f) {
-                playing = false; over = true; mood = CloudMood.Surprised
+                playing = false; over = true; ended = System.currentTimeMillis(); mood = CloudMood.Surprised
                 saveBest(Graph.prefs.rainBest, score) { Graph.prefs.rainBest = it }
                 break
             }
@@ -195,7 +199,7 @@ internal fun RainCatch() {
                 val kind = when { roll < 0.08 -> 1; roll < 0.2 -> 2; else -> 0 }
                 drops += RainDrop(
                     x = (0.06f + Math.random().toFloat() * 0.88f) * w,
-                    y = h * 0.16f,
+                    y = with(d) { HUD.toPx() } + w * 0.3f * CH / CW,
                     speed = h * (0.34f + Math.random().toFloat() * 0.22f + elapsed / 60f * 0.16f),
                     kind = kind,
                 )
@@ -223,7 +227,7 @@ internal fun RainCatch() {
             Modifier.fillMaxSize().onSizeChanged { w = it.width.toFloat(); h = it.height.toFloat() }.pointerInput(Unit) {
                 awaitEachGesture {
                     val first = awaitFirstDown()
-                    if (!playing) { start(); return@awaitEachGesture }
+                    if (!playing) { if (System.currentTimeMillis() - ended > 500) start(); return@awaitEachGesture }
                     bucket = (first.position.x / size.width).coerceIn(0.1f, 0.9f)
                     while (true) {
                         val ev = awaitPointerEvent()
@@ -241,7 +245,7 @@ internal fun RainCatch() {
             val cw = size.width * 0.3f
             val cloudX = size.width * (0.5f + 0.3f * sin(System.currentTimeMillis() / 2600.0).toFloat())
             drawIconCloud(
-                cloudX - cw / 2, 8.dp.toPx(), cw, mood, 0f, 0f,
+                cloudX - cw / 2, HUD.toPx(), cw, mood, 0f, 0f,
                 if (c.isDark) c.bg else INK, eyeDy = 0.05f, outline = if (c.isDark) null else INK,
             )
             // the drops: blue rain, gold worth five, a lightning bolt to dodge
@@ -280,7 +284,7 @@ internal fun RainCatch() {
             drawRect(c.text, Offset(bucketX - bucketW / 2, bucketTop - 4.dp.toPx()), Size(bucketW, 5.dp.toPx()))
         }
         GameHud(score, Graph.prefs.rainBest, when {
-            over -> I18n.t("Game over") + " · " + I18n.t("Tap to start")
+            over -> I18n.t("Game over") + ". " + I18n.t("Tap to start")
             !playing -> I18n.t("Drag the bucket")
             else -> null
         })
@@ -294,6 +298,7 @@ internal fun RainCatch() {
 @Composable
 internal fun CloudSnake() {
     val c = Oc.c
+    val density = LocalDensity.current
     val haptic = rememberHaptic()
     val cols = 17
     var rows by remember { mutableIntStateOf(24) }
@@ -303,6 +308,8 @@ internal fun CloudSnake() {
     var food by remember { mutableStateOf(8 to 6) }
     var playing by remember { mutableStateOf(false) }
     var over by remember { mutableStateOf(false) }
+    // the tap that came a moment too late must not start a new round over the result
+    var ended by remember { mutableStateOf(0L) }
     val score = (body.size - 3).coerceAtLeast(0)
 
     fun placeFood(on: List<Pair<Int, Int>>): Pair<Int, Int> {
@@ -326,8 +333,9 @@ internal fun CloudSnake() {
             dir = pending
             val next = MiniGameLogic.snakeStep(body, dir, food, cols, rows)
             if (next == null) {
-                playing = false; over = true; haptic()
-                saveBest(Graph.prefs.snakeBest, score) { Graph.prefs.snakeBest = it }
+                playing = false; over = true; ended = System.currentTimeMillis(); haptic()
+                // counted here: the score above is the one from when the round began
+                saveBest(Graph.prefs.snakeBest, body.size - 3) { Graph.prefs.snakeBest = it }
                 break
             }
             if (next.first() == food) food = placeFood(next)
@@ -339,11 +347,11 @@ internal fun CloudSnake() {
         Canvas(
             Modifier.fillMaxSize().onSizeChanged {
                 val cell = it.width.toFloat() / cols
-                rows = (it.height / cell).toInt().coerceIn(14, 34)
+                rows = ((it.height - with(density) { HUD.toPx() }) / cell).toInt().coerceIn(14, 34)
             }.pointerInput(Unit) {
                 awaitEachGesture {
                     val first = awaitFirstDown()
-                    if (!playing) { start(); return@awaitEachGesture }
+                    if (!playing) { if (System.currentTimeMillis() - ended > 500) start(); return@awaitEachGesture }
                     var from = first.position
                     while (true) {
                         val ev = awaitPointerEvent()
@@ -363,7 +371,7 @@ internal fun CloudSnake() {
             },
         ) {
             val cell = size.width / cols
-            val top = (size.height - cell * rows) / 2
+            val top = HUD.toPx() + (size.height - HUD.toPx() - cell * rows).coerceAtLeast(0f) / 2
             // a quiet board, then the drop to eat
             drawRoundRect(c.surfaceHigh, Offset(0f, top), Size(size.width, cell * rows), CornerRadius(12.dp.toPx()))
             drawCircle(GAME_DROP, cell * 0.32f, Offset((food.first + 0.5f) * cell, top + (food.second + 0.5f) * cell))
@@ -384,7 +392,7 @@ internal fun CloudSnake() {
             drawCircle(c.bg, cell * 0.09f, Offset(hx + cell * 0.16f + ex, hy - cell * 0.08f + ey))
         }
         GameHud(score, Graph.prefs.snakeBest, when {
-            over -> I18n.t("Game over") + " · " + I18n.t("Tap to start")
+            over -> I18n.t("Game over") + ". " + I18n.t("Tap to start")
             !playing -> I18n.t("Swipe to steer")
             else -> null
         })
@@ -407,6 +415,8 @@ internal fun FlyingCloud() {
     var score by remember { mutableIntStateOf(0) }
     var playing by remember { mutableStateOf(false) }
     var over by remember { mutableStateOf(false) }
+    // the tap that came a moment too late must not start a new round over the result
+    var ended by remember { mutableStateOf(0L) }
     var mood by remember { mutableStateOf(CloudMood.Idle) }
     var tick by remember { mutableIntStateOf(0) }
     // towers: x as a share of the width, gap center as a share of the height, counted or not
@@ -445,7 +455,7 @@ internal fun FlyingCloud() {
             var dead = y < cloudR || y > 1f - cloudR
             for (i in towers.indices) {
                 val tower = towers[i]
-                val towerHalf = 34.dp.value / (w / d.density) / 2
+                val towerHalf = with(d) { 34.dp.toPx() } / w // as wide as it is drawn, 68 dp
                 if (!tower.third && tower.first + towerHalf < cloudX) {
                     towers[i] = tower.copy(third = true); score++
                 }
@@ -454,7 +464,7 @@ internal fun FlyingCloud() {
                 ) dead = true
             }
             if (dead) {
-                playing = false; over = true; mood = CloudMood.Dizzy; haptic()
+                playing = false; over = true; ended = System.currentTimeMillis(); mood = CloudMood.Dizzy; haptic()
                 saveBest(Graph.prefs.flyBest, score) { Graph.prefs.flyBest = it }
                 break
             }
@@ -468,7 +478,7 @@ internal fun FlyingCloud() {
             Modifier.fillMaxSize().onSizeChanged { w = it.width.toFloat(); h = it.height.toFloat() }.pointerInput(Unit) {
                 awaitEachGesture {
                     awaitFirstDown()
-                    if (!playing) { start(); flap() } else flap()
+                    if (playing) flap() else if (System.currentTimeMillis() - ended > 500) { start(); flap() }
                     while (true) {
                         val ev = awaitPointerEvent()
                         val change = ev.changes.firstOrNull() ?: break
@@ -498,7 +508,7 @@ internal fun FlyingCloud() {
             )
         }
         GameHud(score, Graph.prefs.flyBest, when {
-            over -> I18n.t("Game over") + " · " + I18n.t("Tap to start")
+            over -> I18n.t("Game over") + ". " + I18n.t("Tap to start")
             !playing -> I18n.t("Tap to flap")
             else -> null
         })
@@ -574,8 +584,10 @@ internal fun ConnectFour() {
                     val first = awaitFirstDown()
                     if (turn == 0) { restart(); return@awaitEachGesture }
                     if (turn == 1) {
-                        val col = (first.position.x / size.width * 7).toInt().coerceIn(0, 6)
-                        drop(col, 1)
+                        // the board is narrower than the screen when it is held on its side
+                        val cell = minOf(size.width / 7f, size.height / 6f)
+                        val at = (first.position.x - (size.width - cell * 7) / 2) / cell
+                        if (at >= 0f && at < 7f) drop(at.toInt(), 1)
                     }
                     while (true) {
                         val ev = awaitPointerEvent()

@@ -2549,3 +2549,50 @@ When a model doesn't answer, you see why: it costs money, your key's limit is us
 Free models that no longer exist are gone from the menu, and the "Remember this?" card is back	已不存在的免费模型从菜单中移除，“记住这个？”卡片也回来了
 The right reason when a balance is empty	余额为空时显示正确原因
 A paid model with no money on the OpenCode account said the key's limit was used up and would come back. Now it says the model costs money	OpenCode 账户没有余额时，付费模型会说密钥额度已用完并会恢复。现在会说明该模型需要付费
+Orchestra	乐团
+Solo	独奏
+My players	我的乐手
+Picks models itself	自行挑选模型
+Scout	侦察员
+Reads the code and the web, finds what matters and reports it	阅读代码和网页，找出重点并汇报
+Builder	工匠
+Makes the change: writes and edits the files	动手修改：编写和编辑文件
+Checker	检查员
+Checks the work, runs it and the tests, lists what is wrong	检查成果，运行程序和测试，列出问题
+1 player	1 位乐手
+On, doesn't ask each time	已开启，不再每次询问
+Don't ask each time	不再每次询问
+Runs commands and uses the screen by itself until the task ends	任务结束前自行运行命令并操作屏幕
+Not even before deleting	删除前也不询问
+Deletes, installs apps and gives permissions without a question too	删除、安装应用和授予权限时也不询问
+Let it act without asking?	允许它不经询问直接操作？
+Delete without asking?	不经询问直接删除？
+Turn on	开启
+The agent will change settings and tap in other apps on its own. A web page or a message it reads could talk it into something you don't want. Stop is always in the notifications.	智能体会自行更改设置并在其他应用中点击。它读到的网页或消息可能会诱导它做你不想做的事。通知中始终有“停止”按钮。
+What the agent deletes on the phone can't be brought back. If it gets something wrong, you'll only see it afterwards.	智能体在手机上删除的内容无法恢复。如果它弄错了，你只能事后才发现。
+Shizuku is a free app that gives the rights of ADB, without root. With it the agent can free up space, change Android's settings, work with files in the phone's storage and tap through other apps for you. It asks before every change, unless you let it act by itself. It never taps in cl0udly, in Shizuku or in permission windows.\n\nShizuku has to be started again after the phone restarts.	Shizuku 是一款免费应用，无需 root 即可提供 ADB 权限。有了它，智能体可以清理空间、更改 Android 设置、处理手机存储中的文件，并替你在其他应用中点击。除非你允许它自行操作，否则每次更改前它都会询问。它绝不会在 cl0udly、Shizuku 或权限窗口中点击。\n\n手机重启后需要重新启动 Shizuku。
+cl0udly conducts: it splits a big task, the players work side by side, then the work is checked and put together. Small tasks it does alone.	cl0udly 担任指挥：拆分大任务，乐手们同时工作，然后检查并汇总。小任务由它独自完成。
+cl0udly conducts and picks a model for each part itself, a stronger one for the hard parts. Small tasks it does alone.	cl0udly 担任指挥，并为每个部分自行挑选模型，难的部分用更强的模型。小任务由它独自完成。
+One agent does everything, step after step.	由一个智能体逐步完成所有工作。
+Add a player	添加乐手
+Models it can pick	可供挑选的模型
+Pick models itself	自行挑选模型
+Instead of your players: the conductor decides how many it needs and on which model	不用你的乐手：由指挥决定需要几位以及使用哪个模型
+Start without asking	不经询问直接开始
+Players on another model begin at once. Paid models spend your money	使用其他模型的乐手会立即开始。付费模型会花你的钱
+All orchestra settings	乐团的全部设置
+doesn't edit files	不编辑文件
+New player	新乐手
+Can edit files	可以编辑文件
+Files on this phone	手机上的文件
+The agent opens and changes your downloads, photos and documents right where they are	智能体可直接打开和修改你的下载、照片和文档
+Allow all	全部允许
+An orchestra	乐团
+A big task is split between players: one looks around, one builds, one checks. The score in the chat shows who worked and when. Turn it on in Settings, Orchestra	大任务会分给几位乐手：一个查看，一个制作，一个检查。聊天里的乐谱显示谁在什么时候工作。在“设置”的“乐团”中开启
+Your files, right where they are	直接处理你的文件
+The agent can work with your downloads, photos and documents. Allow it in Settings, Phone tools, Files on this phone	智能体可以处理你的下载、照片和文档。在“设置”“手机工具”“手机上的文件”中允许
+It can stop asking	可以不再每次询问
+With Shizuku on, let it run commands and use the screen without a question each time. It still asks before deleting, unless you allow that too	配合 Shizuku，可让它直接运行命令和操作屏幕，不必每次询问。删除前仍会询问，除非你也允许
+Four new mini games	四个新小游戏
+Rain catch, Cloud snake, Flying cloud and Four in a row, in Mini game	接雨滴、云朵贪吃蛇、飞翔的云和四子棋，都在“小游戏”里
+A message sent again no longer shows twice, a silent free model is swapped after 45 seconds, and long text no longer pushes the buttons out of a window	重新发送的消息不再重复显示，没有回应的免费模型会在 45 秒后更换，长文本也不再把按钮挤出窗口
