@@ -1,33 +1,21 @@
 <p align="center">
-  <img src="docs/readme/banner.webp" width="100%" alt="cl0udly, OpenCode on your phone and computer">
+  <img src="docs/readme/banner.webp" width="100%" alt="str4tus, OpenCode on your phone and computer">
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/mistqkw/cl0udly-mobile?include_prereleases&display_name=release&style=flat-square&labelColor=141413&label=release&color=4a7dfb" alt="Latest release"></a>
-  <a href="../../releases"><img src="https://img.shields.io/github/downloads/mistqkw/cl0udly-mobile/total?style=flat-square&labelColor=141413&label=downloads&color=3fb98b" alt="Downloads"></a>
-  <a href="../../stargazers"><img src="https://img.shields.io/github/stars/mistqkw/cl0udly-mobile?style=flat-square&labelColor=141413&label=stars&color=e0a33a" alt="Stars"></a>
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/hakosworld-blip/str4tus?include_prereleases&display_name=release&style=flat-square&labelColor=141413&label=release&color=4a7dfb" alt="Latest release"></a>
+  <a href="../../releases"><img src="https://img.shields.io/github/downloads/hakosworld-blip/str4tus/total?style=flat-square&labelColor=141413&label=downloads&color=3fb98b" alt="Downloads"></a>
+  <a href="../../stargazers"><img src="https://img.shields.io/github/stars/hakosworld-blip/str4tus?style=flat-square&labelColor=141413&label=stars&color=e0a33a" alt="Stars"></a>
   <img src="https://img.shields.io/badge/Android-8%2B-F0EEE6?style=flat-square&labelColor=141413" alt="Android 8+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-F0EEE6?style=flat-square&labelColor=141413" alt="GPL-3.0 license"></a>
 </p>
 
 <p align="center">
   <a href="../../releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/buttons/download-dark.svg"><img src="docs/readme/buttons/download-light.svg" height="40" alt="Download"></picture></a>
-  <a href="https://github.com/mistqkw/cl0udly-desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/buttons/computer-dark.svg"><img src="docs/readme/buttons/computer-light.svg" height="40" alt="Computer version"></picture></a>
-  <a href="https://almost.ink/en/download/cl0udly"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/buttons/website-dark.svg"><img src="docs/readme/buttons/website-light.svg" height="40" alt="Website"></picture></a>
   <a href="../../issues/new"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/buttons/bug-dark.svg"><img src="docs/readme/buttons/bug-light.svg" height="40" alt="Report a bug"></picture></a>
-  <a href="https://github.com/sponsors/mistqkw"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/buttons/support-dark.svg"><img src="docs/readme/buttons/support-light.svg" height="40" alt="Support"></picture></a>
-  <a href="https://almost.ink/en"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/buttons/almost-dark.svg"><img src="docs/readme/buttons/almost-light.svg" height="40" alt="almost"></picture></a>
 </p>
 
-cl0udly runs a full OpenCode server on your Android phone. It unpacks Ubuntu 24.04 in proot (no root), starts `opencode serve` on the phone and gives it an app built for a touch screen. The agent writes and runs code, builds sites you can open right away, answers with charts and pictures, and can act on the phone itself. You don't need a computer, but you can connect to OpenCode on one too.
-
-<p align="center">
-  <a href="https://almost.ink/video/cl0udly-film.mp4">
-    <img src="docs/readme/film.webp" width="100%" alt="The cl0udly film: a sketch comes to life, then the app's features over a painted sky">
-  </a>
-  <br>
-  <sub><a href="https://almost.ink/video/cl0udly-film.mp4">Watch the film with sound</a></sub>
-</p>
+str4tus runs a full OpenCode server on your Android phone. It unpacks Ubuntu 24.04 in proot (no root), starts `opencode serve` on the phone and gives it an app built for a touch screen. The agent writes and runs code, builds sites you can open right away, answers with charts and pictures, and can act on the phone itself. You don't need a computer, but you can connect to OpenCode on one too.
 
 <p align="center">
   <img src="docs/readme/home.webp" width="24%" alt="Home with the cloud">
@@ -44,13 +32,10 @@ cl0udly runs a full OpenCode server on your Android phone. It unpacks Ubuntu 24.
 
 ## Download
 
-The project's site: [almost.ink/en/download/cl0udly](https://almost.ink/en/download/cl0udly). cl0udly is made by [almost](https://almost.ink/en), a small family of apps.
-
 | Where | What you get | File |
 |---|---|---|
-| Android 8+, arm64 | The full app with its own OpenCode server on the phone | `cl0udly-mobile-<version>.apk` |
-| Android, 32-bit (armv7) | Connects to OpenCode on a computer, no server on the phone | `cl0udly-mobile-<version>-armv7.apk.zip` |
-| Windows, macOS, Linux | [cl0udly desktop](https://github.com/mistqkw/cl0udly-desktop/releases), the same app for the computer | `.msi`, `.dmg`, `.tar.gz` |
+| Android 8+, arm64 | The full app with its own OpenCode server on the phone | `str4tus-mobile-<version>.apk` |
+| Android, 32-bit (armv7) | Connects to OpenCode on a computer, no server on the phone | `str4tus-mobile-<version>-armv7.apk.zip` |
 
 1. Download the APK from [Releases](../../releases/latest) and install it. Android asks to allow installs from this source.
 2. On first launch the app downloads Ubuntu Base and OpenCode, so it needs internet and some free space.
@@ -68,7 +53,7 @@ The project's site: [almost.ink/en/download/cl0udly](https://almost.ink/en/downl
 
 **Artifacts.** Files the agent writes collect in one place. Pages and pictures run as soon as you open them; the code, full screen, the browser, Share and Downloads are in the menu. Sites the agent builds open in a live preview that reloads on every edit.
 
-**An orchestra of agents.** cl0udly conducts and the players work side by side: one looks around, one builds, one checks. Give each a name, a role and a model, or let it pick them. The score in the chat shows who worked, when and for how long.
+**An orchestra of agents.** str4tus conducts and the players work side by side: one looks around, one builds, one checks. Give each a name, a role and a model, or let it pick them. The score in the chat shows who worked, when and for how long.
 
 **Review what changed.** Every command, diff and thought is one tap away, command output shows while it runs, and after a task you keep or undo each edited file.
 
@@ -119,14 +104,8 @@ Bugs and ideas go to [Issues](../../issues). Translations live in `app/src/main/
 
 This is a beta and there are bugs. It's mostly tested on a Pixel; reports from other phones help a lot.
 
-## Support
-
-cl0udly is free and stays free, with nothing locked for sponsors. If it helps you, you can support it on [GitHub Sponsors](https://github.com/sponsors/mistqkw). Test phones come first: every release is checked on one Pixel.
-
 ## License
 
-cl0udly is free software under the GNU GPL, version 3 or later (see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md)). You can use, change and share it; if you share your own version, its source has to be open under the same license. The names cl0udly and almost, the logo and the mascot are not part of that, so a fork needs its own name and icon. Versions up to v0.0.4 beta-3 came out under MIT.
+str4tus is free software under the GNU GPL, version 3 or later (see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md)). You can use, change and share it; if you share your own version, its source has to be open under the same license. Versions up to v0.0.4 beta-3 came out under MIT.
 
-cl0udly is an unofficial client and is not affiliated with the OpenCode developers. "OpenCode" is the name of their project (MIT). The app includes proot and libtalloc from Termux (GPL-2.0 / LGPL-3.0), whose sources are in the Termux project, and downloads Ubuntu Base 24.04 and OpenCode on first launch; those keep their own licenses. Provider icons come from [@lobehub/icons](https://github.com/lobehub/lobe-icons) (MIT); the logos belong to their owners. Fonts: [typ0](https://github.com/mistqkw/typ0), our own, Source Serif 4 and JetBrains Mono, all SIL OFL 1.1.
-
-<p align="center"><sub>made by <a href="https://almost.ink/en">almost</a></sub></p>
+str4tus is a fork of the original project by mistqkw and contributors; the upstream copyright, name and license notices are kept in [NOTICE.md](NOTICE.md). str4tus is an unofficial client and is not affiliated with the OpenCode developers. "OpenCode" is the name of their project (MIT). The app includes proot and libtalloc from Termux (GPL-2.0 / LGPL-3.0), whose sources are in the Termux project, and downloads Ubuntu Base 24.04 and OpenCode on first launch; those keep their own licenses. Provider icons come from [@lobehub/icons](https://github.com/lobehub/lobe-icons) (MIT); the logos belong to their owners. Fonts: [typ0](https://github.com/mistqkw/typ0), Source Serif 4 and JetBrains Mono, all SIL OFL 1.1.

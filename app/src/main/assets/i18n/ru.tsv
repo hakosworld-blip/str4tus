@@ -2,7 +2,7 @@
 5 hours	5 часов
 7 days	7 дней
 About	О приложении
-About cl0udly	О cl0udly
+About str4tus	О str4tus
 Access	Доступ
 Account	Аккаунт
 Achievement unlocked:	Достижение получено:
@@ -221,7 +221,7 @@ Interrupted	Прервано
 Interrupted: 	Прервано: 
 I promise I'm not a ghost.	Честно, я не привидение.
 I see dead code.	Я вижу мёртвый код.
-It's a-me, cl0udly.	Это я, cl0udly.
+It's a-me, str4tus.	Это я, str4tus.
 It's dangerous to code alone.	Кодить в одиночку опасно.
 It's just a refactor.	Это всего лишь рефакторинг.
 It's not a bug, it's a weather event.	Это не баг, это погодное явление.
@@ -295,7 +295,7 @@ Narrow	Узко
 Neutral grey, like the desktop app on this PC	Нейтральный серый, как приложение на этом ПК
 New	Новый
 New chat	Новый чат
-New games with the cloud in Settings → cl0udly	Новые игры с облачком в Настройки → cl0udly
+New games with the cloud in Settings → str4tus	Новые игры с облачком в Настройки → str4tus
 New line	Новая строка
 New task	Новая задача
 Next	Далее
@@ -344,7 +344,7 @@ Open in default browser	Открыть в браузере по умолчани
 Open links in built-in browser	Открывать ссылки во встроенном браузере
 Open links in the built-in browser	Открывать ссылки во встроенном браузере
 Opens Changes when a session edits files.	Открывает «Изменения», когда сессия правит файлы.
-Opens cl0udly when you log in.	Открывает cl0udly при входе в систему.
+Opens str4tus when you log in.	Открывает str4tus при входе в систему.
 Open the folder	Открыть папку
 Outfit	Наряд
 Outfits	Наряды
@@ -498,7 +498,7 @@ Text size	Размер текста
 That's nice.	Приятно.
 That tickles!	Щекотно!
 The agent runs in a Linux container (Ubuntu via proot) right on your device, no computer needed. 	Агент работает в Linux-контейнере (Ubuntu через proot) прямо на устройстве, компьютер не нужен. 
-The assistant is cl0udly	Ассистент: cl0udly
+The assistant is str4tus	Ассистент: str4tus
 The cloud is fine.	С облачком всё в порядке.
 The cloud is just someone else's phone.	Облако это просто чужой телефон.
 The floor is lava.	Пол это лава.
@@ -560,8 +560,8 @@ What are we building today?	Что строим сегодня?
 What are we making?	Что делаем?
 What it remembers	Что помнит
 What shall we write today?	Что напишем сегодня?
-What should cl0udly call you?	Как cl0udly к вам обращаться?
-What should cl0udly know about you?	Что cl0udly стоит знать о вас?
+What should str4tus call you?	Как str4tus к вам обращаться?
+What should str4tus know about you?	Что str4tus стоит знать о вас?
 What's new	Что нового
 What's the case?	Что случилось?
 What's the plan?	Какой план?
@@ -589,7 +589,7 @@ Writing	Пишет
 Yes, delete all notes	Да, удалить все заметки
 You	Вы
 You came to visit!	Ты пришёл в гости!
-Your cl0udly	Ваш cl0udly
+Your str4tus	Ваш str4tus
 your computer	ваш компьютер
 You're up to date	У вас последняя версия
 Your name	Ваше имя
@@ -622,7 +622,7 @@ Go back to the previous version	Вернуть прошлую версию
 Go back	Вернуть
 No previous version yet	Прошлой версии пока нет
 the models did not load	модели не загрузились
-the cl0udly plugin did not load	плагин cl0udly не загрузился
+the str4tus plugin did not load	плагин str4tus не загрузился
 no opencode binary in the archive	в архиве нет opencode
 it did not start	она не запустилась
 Remember this?	Запомнить это?
@@ -763,15 +763,15 @@ Theme copied	Тема скопирована
 Paste	Вставить
 Reflect	Итоги
 No chats in this time yet. Come back after a few.	За это время чатов ещё нет. Загляните, когда наберётся несколько.
-Your time with cl0udly	Ваше время с cl0udly
+Your time with str4tus	Ваше время с str4tus
 Most active day	Самый активный день
 Peak hour	Пиковый час
-Days with cl0udly	Дней с cl0udly
+Days with str4tus	Дней с str4tus
 Longest streak	Самая длинная серия
 Chats per day	Чатов в день
 What about	О чём
 Folders	Папки
-cl0udly can put this into words: it starts a chat with these numbers and your chat names.	cl0udly может описать это словами: откроется чат с этими цифрами и названиями ваших чатов.
+str4tus can put this into words: it starts a chat with these numbers and your chat names.	str4tus может описать это словами: откроется чат с этими цифрами и названиями ваших чатов.
 Write my summary	Подвести итоги
 Starting…	Запускаю…
 Couldn't start the chat	Не удалось начать чат
@@ -869,8 +869,8 @@ Split replies into sections	Делить ответы на разделы
 Drawing a chart…	Рисую график…
 Drawing a picture…	Рисую картинку…
 Something else	Другое
-cl0udly has a new look	У cl0udly новый вид
-cl0udly is updated	cl0udly обновился
+str4tus has a new look	У str4tus новый вид
+str4tus is updated	str4tus обновился
 Calm paper colors, bigger menus, smoother chat. Made in the almost style.	Спокойные бумажные цвета, крупнее меню, плавнее чат. В стиле almost.
 Here is what changed in this version.	Вот что изменилось в этой версии.
 Got it	Понятно
@@ -1038,7 +1038,7 @@ Files that OpenCode creates in your sessions will show up here.	Файлы, ко
 Find and fix a bug in my project	Найди и исправь баг в моём проекте
 Find it in the OpenCode console under API Keys. It starts with “oc_sk_”.	Найди его в консоли OpenCode в разделе API Keys. Он начинается с “oc_sk_”.
 Finish in your browser	Заверши в браузере
-First rule of cl0udly:	Первое правило cl0udly:
+First rule of str4tus:	Первое правило str4tus:
 Fit more on the screen	Больше на экране
 Fixed: the "OK" error and the used-up free limit with GitHub Copilot, broken replies from GPT-OSS	Исправлено: ошибка "OK" и исчерпанный бесплатный лимит с GitHub Copilot, сломанные ответы от GPT-OSS
 Folder name	Название папки
@@ -1232,7 +1232,7 @@ Pictures/OpenCode	Картинки/OpenCode
 Pinned on top	Закреплено сверху
 Plan mode	Режим плана
 Plan my week from a messy list	Распланируй мою неделю из беспорядочного списка
-Play with cl0udly while you wait ›	Поиграй с cl0udly, пока ждёшь ›
+Play with str4tus while you wait ›	Поиграй с str4tus, пока ждёшь ›
 Pollinations no longer works without a key. Pick another model.	Pollinations больше не работает без ключа. Выбери другую модель.
 Português (Brasil)	Португальский (Бразилия)
 Progress on lock screen	Прогресс на экране блокировки
@@ -1350,7 +1350,7 @@ Tell it something	Скажи ему что-нибудь
 Temperature 0–2 (empty: the model's default)	Температура 0–2 (пусто: значение модели по умолчанию)
 That didn't work	Не сработало
 That doesn't look like an OpenCode key.	Это не похоже на ключ OpenCode.
-That's not a cl0udly connection code	Это не код подключения cl0udly
+That's not a str4tus connection code	Это не код подключения str4tus
 The app can't show this kind of file.	Приложение не может показать такой файл.
 The app speaks Russian and English: pick it in Settings → Language	Приложение говорит по-русски и по-английски: выбери язык в Настройки → Язык
 The archive is too big	Архив слишком большой
@@ -1478,7 +1478,7 @@ browsing the web	просмотр сайтов
 by almost	почти на
 can make mistakes. Check important changes.	может ошибаться. Проверяй важные изменения.
 chat model	модель чата
-cl0udly classic	cl0udly classic
+str4tus classic	str4tus classic
 code omitted.	код опущен.
 d MMM	d MMM
 didn't accept the sign-in	не принял вход
@@ -1542,7 +1542,7 @@ with a pull request.	с пул-реквестом.
 worries not found.	забот не найдено.
 you always talk about your task.	ты всегда говоришь о своей задаче.
 Only when you say "remember…"	Только когда скажешь «запомни…»
-Bots and bridges: a Telegram or Discord bot that answers with your agent, a webhook, anything. Their chats show in the chat list with the history. Ask cl0udly to "make a Telegram bot integration" and it appears here.	Боты и мосты: бот в Telegram или Discord, который отвечает твоим агентом, вебхук, что угодно. Их чаты видны в списке чатов с историей. Попроси cl0udly «сделай интеграцию с ботом Telegram», и она появится здесь.
+Bots and bridges: a Telegram or Discord bot that answers with your agent, a webhook, anything. Their chats show in the chat list with the history. Ask str4tus to "make a Telegram bot integration" and it appears here.	Боты и мосты: бот в Telegram или Discord, который отвечает твоим агентом, вебхук, что угодно. Их чаты видны в списке чатов с историей. Попроси str4tus «сделай интеграцию с ботом Telegram», и она появится здесь.
 friend	друг
 Hi, {name}.	Привет, {name}.
 Hey, {name}.	Эй, {name}.
@@ -1690,13 +1690,13 @@ OpenCode keeps trying by itself. Stop it to send your next message with another 
 GitHub limits how often a network can check. Try again in an hour.	GitHub ограничивает, как часто одна сеть может проверять. Попробуй через час.
 GitHub is having trouble right now. Try again later.	У GitHub сейчас проблемы. Попробуй позже.
 No connection to GitHub. Check the internet and try again.	Нет связи с GitHub. Проверь интернет и попробуй снова.
-cl0udly on the web	cl0udly в интернете
+str4tus on the web	str4tus в интернете
 Made by almost	Сделано almost
 Other apps from the same hands	Другие приложения тех же рук
 Telegram channel	Telegram-канал
 News, test builds and the chat	Новости, тестовые сборки и чат
 Support the project	Поддержать проект
-Help keep cl0udly going	Помоги cl0udly развиваться
+Help keep str4tus going	Помоги str4tus развиваться
 Sponsor	Спонсор
 AIWorldXD on Telegram	AIWorldXD в Telegram
 almost_offi: news and test builds	almost_offi: новости и тестовые сборки
@@ -1753,7 +1753,7 @@ Model per chat	Своя модель в каждом чате
 Each chat keeps the model you picked in it	Чат помнит модель, выбранную в нём
 The phone couldn't look up the provider's address. Check the internet, or turn off the VPN or Private DNS for a moment.	Телефон не смог узнать адрес провайдера. Проверь интернет или ненадолго выключи VPN или частный DNS.
 No connection to the provider	Нет связи с провайдером
-OpenCode's server caps the built-in free models, and waiting doesn't always help. Another free model or your own provider goes on right away. A VPN shares its address with other people, and the cap counts all of them. Add cl0udly to your VPN's exceptions (split tunneling) and the free models go out from your own address while the VPN stays on.	Сервер OpenCode ограничивает встроенные бесплатные модели, и ожидание помогает не всегда. Другая бесплатная модель или свой провайдер продолжат сразу. VPN делит свой адрес с другими людьми, и лимит считает всех вместе. Добавь cl0udly в исключения VPN (раздельное туннелирование): бесплатные модели пойдут с твоего адреса, а VPN останется включённым.
+OpenCode's server caps the built-in free models, and waiting doesn't always help. Another free model or your own provider goes on right away. A VPN shares its address with other people, and the cap counts all of them. Add str4tus to your VPN's exceptions (split tunneling) and the free models go out from your own address while the VPN stays on.	Сервер OpenCode ограничивает встроенные бесплатные модели, и ожидание помогает не всегда. Другая бесплатная модель или свой провайдер продолжат сразу. VPN делит свой адрес с другими людьми, и лимит считает всех вместе. Добавь str4tus в исключения VPN (раздельное туннелирование): бесплатные модели пойдут с твоего адреса, а VPN останется включённым.
 VPN settings	Настройки VPN
 The provider cut the reply off midway	Провайдер оборвал ответ на середине
 This is on the provider's side. It may have charged for the part it sent, so check your balance there before trying again, or pick another model.	Это на стороне провайдера. Он мог списать деньги за уже отправленную часть, так что перед повтором проверь баланс у него или выбери другую модель.
@@ -1828,9 +1828,9 @@ Read:	Прочитал:
 1 hour	1 час
 2 hours	2 часа
 "Mode" follows the chat's permission mode.	«Режим» следует режиму разрешений чата.
-Reply to cl0udly…	Ответить cl0udly…
+Reply to str4tus…	Ответить str4tus…
 Reply to OpenCode…	Ответить OpenCode…
-A VPN shares its address with other people, and the cap counts all of them. Add cl0udly to your VPN's exceptions (split tunneling) and the free models go out from your own address while the VPN stays on.	VPN делит адрес с другими людьми, и лимит считает всех вместе. Добавь cl0udly в исключения VPN (раздельное туннелирование), и бесплатные модели пойдут с твоего адреса, а VPN останется включённым.
+A VPN shares its address with other people, and the cap counts all of them. Add str4tus to your VPN's exceptions (split tunneling) and the free models go out from your own address while the VPN stays on.	VPN делит адрес с другими людьми, и лимит считает всех вместе. Добавь str4tus в исключения VPN (раздельное туннелирование), и бесплатные модели пойдут с твоего адреса, а VPN останется включённым.
 Remote control	Удалённое управление
 Address, e.g. 192.168.0.5:4096	Адрес, например 192.168.0.5:4096
 Runs:	Запускает:
@@ -1851,9 +1851,9 @@ Read	Прочитал
 Searched	Искал
 Opened	Открыл
 Helper:	Помощник:
-cl0udly, winter	cl0udly, зима
-cl0udly, winter light	cl0udly, зима, светлая
-cl0udly, light	cl0udly, светлая
+str4tus, winter	str4tus, зима
+str4tus, winter light	str4tus, зима, светлая
+str4tus, light	str4tus, светлая
 Reminder	Напоминание
 Notification	Уведомление
 Show a notification on the phone right now	Показать уведомление на телефоне прямо сейчас
@@ -1876,7 +1876,7 @@ Battery, charging, network, local time and free storage of the phone	Батар�
 404:	404:
 Houston,	Хьюстон,
 You?	А ты?
-cl0udly.	cl0udly.
+str4tus.	str4tus.
 like 127.0.0.1.	как 127.0.0.1.
 {name}. Where to?	{name}. Куда летим?
 The agent runs in a Linux container (Ubuntu via proot) right on your device, no computer needed. Setup downloads about 110 MB once.	Агент работает в Linux-контейнере (Ubuntu через proot) прямо на устройстве, компьютер не нужен. Настройка один раз скачивает около 110 МБ.
@@ -1954,8 +1954,8 @@ AI model	Модель ИИ
 Thinks longer, talks better	Думает дольше, болтает лучше
 Difficulty	Сложность
 Your color	Ваш цвет
-cl0udly comments on your moves. You can turn it off during the game too.	cl0udly комментирует ваши ходы. Выключить можно и во время партии.
-Play against cl0udly or an AI model	Против cl0udly или модели ИИ
+str4tus comments on your moves. You can turn it off during the game too.	str4tus комментирует ваши ходы. Выключить можно и во время партии.
+Play against str4tus or an AI model	Против str4tus или модели ИИ
 Rally the ball against the cloud	Отбивай мяч против облачка
 times petted	раз погладили
 best ping-pong rally	рекорд в пинг-понге
@@ -1979,8 +1979,8 @@ Dictation needs the internet right now	Диктовке сейчас нужен 
 Dictation in this language isn't available on this phone	Диктовка на этом языке недоступна на этом телефоне
 Dictation stopped. Try again	Диктовка остановилась. Попробуй ещё раз
 No integrations yet	Интеграций пока нет
-Ask cl0udly in a chat to make one. They live in ~/.config/opencode/integrations inside the environment.	Попроси cl0udly в чате сделать её. Они лежат в ~/.config/opencode/integrations внутри окружения.
-Ask cl0udly in a chat to make one.	Попроси cl0udly в чате сделать её.
+Ask str4tus in a chat to make one. They live in ~/.config/opencode/integrations inside the environment.	Попроси str4tus в чате сделать её. Они лежат в ~/.config/opencode/integrations внутри окружения.
+Ask str4tus in a chat to make one.	Попроси str4tus в чате сделать её.
 Where they live	Где они лежат
 Connectors give the agent extra tools: databases, browsers, docs.	Коннекторы дают агенту дополнительные инструменты: базы данных, браузеры, документацию.
 No chat, project or memory has these words.	Ни в чатах, ни в проектах, ни в памяти нет этих слов.
@@ -2001,7 +2001,7 @@ Side menu and layout	Боковое меню и раскладка
 Sections, tabs, chat groups, the + menu	Разделы, вкладки, группы чатов, меню +
 Snow, frost and the New Year, 1 December to 15 January	Снег, иней и Новый год, с 1 декабря по 15 января
 How the cloud reacts, outfits	Как реагирует облачко, наряды
-Your year with cl0udly	Ваш год с cl0udly
+Your year with str4tus	Ваш год с str4tus
 Days, hours and what you talked about	Дни, часы и о чём вы говорили
 Winter icons in the app	Зимние значки в приложении
 Snowflakes, fir trees and a jingle bell in place of the usual icons inside the app	Снежинки, ёлки и колокольчик вместо обычных значков внутри приложения
@@ -2012,7 +2012,7 @@ How the cloud reacts, outfits, the mini game	Как реагирует обла�
 Bots in messengers	Боты в мессенджерах
 Hard	Сложно
 Get started	Начать
-Hi, I'm cl0udly	Привет, я cl0udly
+Hi, I'm str4tus	Привет, я str4tus
 An agent that writes and runs code, right on this phone.	Агент, который пишет и запускает код прямо на этом телефоне.
 An agent that writes and runs code, right on this computer.	Агент, который пишет и запускает код прямо на этом компьютере.
 Code, files and a terminal	Код, файлы и терминал
@@ -2101,7 +2101,7 @@ Add models by their ID, as the provider names them. Separate several with commas
 e.g. gpt-4.1-mini	например gpt-4.1-mini
 Use custom instructions	Использовать свои инструкции
 Sent to the model with every message, in every chat	Уходят модели с каждым сообщением, во всех чатах
-Instead of cl0udly's character	Вместо характера cl0udly
+Instead of str4tus's character	Вместо характера str4tus
 Only your set goes to the model, without the cloud's own personality	Модели уходит только твой набор, без собственного характера облачка
 You decide what goes here and you are responsible for it. The model and its provider still decide what they answer.	Что здесь писать, решаешь ты, и ответственность за это на тебе. Что отвечать, всё равно решают модель и её провайдер.
 Sets	Наборы
@@ -2112,7 +2112,7 @@ Use no set	Без набора
 Delete this set?	Удалить этот набор?
 Its text is gone for good.	Его текст пропадёт насовсем.
 Added to the model menu	Добавлено в меню моделей
-cl0udly takes	cl0udly занимает
+str4tus takes	str4tus занимает
 Freed	Освобождено
 Not now	Не сейчас
 Most of it can go without touching your chats, projects or settings:	Большую часть можно убрать, не трогая чаты, проекты и настройки:
@@ -2127,7 +2127,7 @@ Add from file	Добавить из файла
 Copy set	Копия набора
 Share as .md	Поделиться как .md
 Import .md or .txt	Импорт .md или .txt
-Support cl0udly	Поддержать cl0udly
+Support str4tus	Поддержать str4tus
 GitHub Sponsors, monthly or once	GitHub Sponsors, раз в месяц или разово
 Buy me a coffee	Угостить кофе
 Ko-fi, card or PayPal	Ko-fi, картой или PayPal
@@ -2169,7 +2169,7 @@ Your projects and files	Твои проекты и файлы
 Everything the agent made in your home folder	Всё, что агент сделал в домашней папке
 The program and its provider packages	Программа и пакеты её провайдеров
 The system and what was installed into it	Система и то, что в неё установлено
-See what takes space and clear it in one tap. cl0udly tells you when it grows past 3 GB	Видно, что занимает место, и чистится одним нажатием. cl0udly скажет, когда перевалит за 3 ГБ
+See what takes space and clear it in one tap. str4tus tells you when it grows past 3 GB	Видно, что занимает место, и чистится одним нажатием. str4tus скажет, когда перевалит за 3 ГБ
 Back follows your finger	«Назад» идёт за пальцем
 Swipe back and the screen moves with you, the previous one shows underneath	Ведёшь жест назад, экран едет вместе с пальцем, под ним виден предыдущий
 A new side menu	Новое боковое меню
@@ -2255,8 +2255,8 @@ Unlock to see the API keys you entered	Разблокируй, чтобы уви
 Set a screen lock on the phone first: the keys open only behind it	Сначала включи блокировку экрана: ключи открываются только через неё
 Read your clipboard	Прочитать буфер обмена
 The agent wants to see what you copied last.	Агент хочет посмотреть, что скопировано последним.
-Translate cl0udly into	Переведи cl0udly на
-cl0udly closed unexpectedly	cl0udly неожиданно закрылся
+Translate str4tus into	Переведи str4tus на
+str4tus closed unexpectedly	str4tus неожиданно закрылся
 Send report	Отправить отчёт
 Last time the app closed because of an error. A report with the error and phone details helps fix it. You'll see it on GitHub before sending.	В прошлый раз приложение закрылось из-за ошибки. Отчёт с ошибкой и данными телефона поможет её исправить. Перед отправкой вы увидите его на GitHub.
 Send to GitHub	Отправить на GitHub
@@ -2307,7 +2307,7 @@ With a keyboard connected. Settings, Enter key changes it	Когда подкл�
 The server restarting while it was busy, Stop that took seconds, signing in to OpenCode that never finished, long commands cut off after two minutes, Storage counting for minutes, a crash in the memory graph	Перезапуск сервера, когда он занят, «Стоп» с задержкой, вход в OpenCode, который не заканчивался, долгие команды, обрывавшиеся через две минуты, подсчёт «Хранилища» по несколько минут, вылет в графе памяти
 Attached	Прикреплено
 A scheduled task didn't run	Задача по расписанию не запустилась
-Open cl0udly and try again	Открой cl0udly и попробуй ещё раз
+Open str4tus and try again	Открой str4tus и попробуй ещё раз
 Version	Версия
 No server in the middle	Без сервера посередине
 Where to find us	Где нас найти
@@ -2317,7 +2317,7 @@ Find in chat	Найти в чате
 Nothing	Нет
 Couldn't save the chat	Не удалось сохранить чат
 Chats, files and keys are kept on this phone. A message goes straight to the provider of the model you picked. We see none of it.	Чаты, файлы и ключи лежат на этом телефоне. Сообщение идёт прямо к провайдеру выбранной модели. Мы ничего из этого не видим.
-cl0udly is free software under the GNU GPL, version 3 or later. It comes with no warranty. An unofficial client for OpenCode (MIT). It carries proot and libtalloc from the Termux packages (GPL-2.0, LGPL-3.0) and downloads Ubuntu Base 24.04 on the first run. The fonts typ0, Source Serif 4 and JetBrains Mono are under the SIL Open Font License.	cl0udly это свободная программа под лицензией GNU GPL версии 3 или новее. Гарантий нет. Неофициальный клиент для OpenCode (MIT). Внутри proot и libtalloc из пакетов Termux (GPL-2.0, LGPL-3.0), при первом запуске скачивается Ubuntu Base 24.04. Шрифты typ0, Source Serif 4 и JetBrains Mono под лицензией SIL Open Font License.
+str4tus is free software under the GNU GPL, version 3 or later. It comes with no warranty. An unofficial client for OpenCode (MIT). It carries proot and libtalloc from the Termux packages (GPL-2.0, LGPL-3.0) and downloads Ubuntu Base 24.04 on the first run. The fonts typ0, Source Serif 4 and JetBrains Mono are under the SIL Open Font License.	str4tus это свободная программа под лицензией GNU GPL версии 3 или новее. Гарантий нет. Неофициальный клиент для OpenCode (MIT). Внутри proot и libtalloc из пакетов Termux (GPL-2.0, LGPL-3.0), при первом запуске скачивается Ubuntu Base 24.04. Шрифты typ0, Source Serif 4 и JetBrains Mono под лицензией SIL Open Font License.
 This phone can't open the picture	Телефон не может открыть эту картинку
 OpenCode didn't start	OpenCode не запустился
 Nothing on this phone can open it	На телефоне нечем это открыть
@@ -2353,7 +2353,7 @@ Writing a file	Пишет файл
 Editing a file	Правит файл
 Don't wrap lines	Не переносить строки
 Ask for a setting	Попроси поменять настройку
-"Make the text bigger", "turn on the dark theme": cl0udly changes its own settings, and the switch is right in the chat	«Сделай текст крупнее», «включи тёмную тему»: cl0udly сам меняет свои настройки, а переключатель появляется прямо в чате
+"Make the text bigger", "turn on the dark theme": str4tus changes its own settings, and the switch is right in the chat	«Сделай текст крупнее», «включи тёмную тему»: str4tus сам меняет свои настройки, а переключатель появляется прямо в чате
 Watch it write	Видно, как он пишет
 A file appears line by line while the agent writes it. Code has clear colors, and tables fit the screen	Файл появляется строка за строкой, пока агент его пишет. У кода понятные цвета, а таблицы помещаются на экран
 Loading the skill	Берёт скилл
@@ -2367,10 +2367,10 @@ Empty answer from the server	Сервер прислал пустой ответ
 The server is taking too long to answer	Сервер слишком долго не отвечает
 Suggest what to do next	Подсказывать, что дальше
 In the input, when a piece of work is done	В поле ввода, когда работа готова
-Turn on Autostart for cl0udly, or this phone stops it in the background	Включи автозапуск для cl0udly, иначе телефон остановит его в фоне
+Turn on Autostart for str4tus, or this phone stops it in the background	Включи автозапуск для str4tus, иначе телефон остановит его в фоне
 Autostart	Автозапуск
-This phone has a switch of its own that stops apps in the background. Turn it on for cl0udly	У этого телефона свой переключатель, который останавливает приложения в фоне. Включи его для cl0udly
-This phone stops apps by itself. Turn the switch on for cl0udly	Этот телефон сам останавливает приложения. Включи переключатель для cl0udly
+This phone has a switch of its own that stops apps in the background. Turn it on for str4tus	У этого телефона свой переключатель, который останавливает приложения в фоне. Включи его для str4tus
+This phone stops apps by itself. Turn the switch on for str4tus	Этот телефон сам останавливает приложения. Включи переключатель для str4tus
 Reload	Обновить
 Publish on the web	Опубликовать в интернете
 Something broke on this page	На странице что-то сломалось
@@ -2401,7 +2401,7 @@ The phone ran out of space. Download caches are cleared, the server starts again
 There is a newer version, and it may already have the fix.	Есть версия новее, и эта ошибка в ней, возможно, уже исправлена.
 The model isn't answering, switched to GitHub Copilot	Модель не отвечает, переключаюсь на GitHub Copilot
 It fixes itself	Чинит себя сам
-When a mistake in the settings, a broken file or a full phone stops the server, cl0udly finds the cause, repairs it and starts again. Your chats and files stay	Если сервер остановила ошибка в настройках, испорченный файл или нехватка места, cl0udly находит причину, исправляет её и запускается снова. Чаты и файлы остаются
+When a mistake in the settings, a broken file or a full phone stops the server, str4tus finds the cause, repairs it and starts again. Your chats and files stay	Если сервер остановила ошибка в настройках, испорченный файл или нехватка места, str4tus находит причину, исправляет её и запускается снова. Чаты и файлы остаются
 Free models step in for each other	Бесплатные модели подменяют друг друга
 When one runs out or doesn't answer, the next one goes on from the same place	Когда у одной кончился лимит или она не отвечает, следующая продолжает с того же места
 Ask it to add things	Попроси добавить
@@ -2412,11 +2412,11 @@ A crash while the server was still starting. If the app does close, it opens aga
 Starts faster	Запускается быстрее
 Your chats and models are there as soon as the app opens, and the server is ready sooner. A start that hangs is caught within a minute	Чаты и модели на месте, как только открылось приложение, а сервер готов раньше. Зависший запуск ловится за минуту
 Add to home screen	На рабочий стол
-Ask cl0udly for a widget	Попросите виджет у cl0udly
+Ask str4tus for a widget	Попросите виджет у str4tus
 Ask for a widget	Попросить виджет
 Change my widget	Измени мой виджет
 Delete this widget?	Удалить этот виджет?
-Hold an empty spot on your home screen, tap Widgets and pick cl0udly there	Зажмите пустое место на рабочем столе, откройте «Виджеты» и выберите cl0udly
+Hold an empty spot on your home screen, tap Widgets and pick str4tus there	Зажмите пустое место на рабочем столе, откройте «Виджеты» и выберите str4tus
 Home screen widget	Виджет на рабочий стол
 If it is on your home screen, its spot there becomes empty.	Если он стоит на рабочем столе, его место там станет пустым.
 Make me a home screen widget: 	Сделай мне виджет на рабочий стол: 
@@ -2435,7 +2435,7 @@ Ask for a pack	Попросить пак
 Make me a pack of home screen widgets in one style: 	Сделай мне пак виджетов на рабочий стол в одном стиле: 
 Show another widget here	Показать здесь другой виджет
 Widget	Виджет
-Open cl0udly	Открыть cl0udly
+Open str4tus	Открыть str4tus
 Your widgets	Ваши виджеты
 Time limit for commands	Лимит времени для команд
 The last reply is still stopping. Try again in a moment.	Прошлый ответ ещё останавливается. Попробуй через пару секунд.
@@ -2516,7 +2516,7 @@ Let the agent use your screen?	Дать агенту пользоваться э
 It will see what is on the screen and tap for you, for ten minutes or until the task ends. What it sees goes to the model you chose. Stop it any time from the notifications.	Он будет видеть экран и нажимать за тебя десять минут или пока не закончит задачу. То, что он видит, уходит выбранной модели. Остановить можно в любой момент из уведомлений.
 Control the phone	Управление телефоном
 The agent is using your screen	Агент пользуется экраном
-Open cl0udly to answer	Открой cl0udly, чтобы ответить
+Open str4tus to answer	Открой str4tus, чтобы ответить
 Phone command	Команда на телефоне
 Read the screen	Чтение экрана
 Use the screen	Нажатия на экране
@@ -2534,7 +2534,7 @@ The picture wasn't finished	Картинка не дорисована
 Commands and the screen	Команды и экран
 Needs the Shizuku app. Tap to get it	Нужно приложение Shizuku. Скачать
 Shizuku is not running. Tap to open	Shizuku не запущен. Открыть
-Tap to allow cl0udly in Shizuku	Нажми, чтобы разрешить cl0udly в Shizuku
+Tap to allow str4tus in Shizuku	Нажми, чтобы разрешить str4tus в Shizuku
 On, asks before changes	Включено, спрашивает
 Pollinations draws them, without an account and one at a time. It gets the description of the picture.	Рисует Pollinations, без аккаунта и по одной. Описание картинки уходит туда.
 The agent doesn't make pictures.	Агент не делает картинки.
@@ -2570,9 +2570,9 @@ Delete without asking?	Удалять без вопросов?
 Turn on	Включить
 The agent will change settings and tap in other apps on its own. A web page or a message it reads could talk it into something you don't want. Stop is always in the notifications.	Агент сам будет менять настройки и нажимать в других приложениях. Сайт или сообщение, которое он прочитает, может подговорить его на то, чего ты не хочешь. Кнопка «Стоп» всегда в уведомлениях.
 What the agent deletes on the phone can't be brought back. If it gets something wrong, you'll only see it afterwards.	То, что агент удалит на телефоне, не вернуть. Если он ошибётся, ты увидишь это уже после.
-Shizuku is a free app that gives the rights of ADB, without root. With it the agent can free up space, change Android's settings, work with files in the phone's storage and tap through other apps for you. It asks before every change, unless you let it act by itself. It never taps in cl0udly, in Shizuku or in permission windows.\n\nShizuku has to be started again after the phone restarts.	Shizuku: бесплатное приложение, которое даёт права ADB без root. С ним агент может освободить место, менять настройки Android, работать с файлами в памяти телефона и нажимать за тебя в других приложениях. Перед каждым изменением он спрашивает, если ты не разрешил действовать самому. В cl0udly, в Shizuku и в окнах разрешений он не нажимает никогда.\n\nПосле перезагрузки телефона Shizuku нужно запустить снова.
-cl0udly conducts: it splits a big task, the players work side by side, then the work is checked and put together. Small tasks it does alone.	cl0udly дирижирует: делит большую задачу, музыканты работают одновременно, потом всё проверяется и собирается вместе. Мелочи он делает сам.
-cl0udly conducts and picks a model for each part itself, a stronger one for the hard parts. Small tasks it does alone.	cl0udly дирижирует и сам выбирает модель для каждой части, для сложных посильнее. Мелочи он делает сам.
+Shizuku is a free app that gives the rights of ADB, without root. With it the agent can free up space, change Android's settings, work with files in the phone's storage and tap through other apps for you. It asks before every change, unless you let it act by itself. It never taps in str4tus, in Shizuku or in permission windows.\n\nShizuku has to be started again after the phone restarts.	Shizuku: бесплатное приложение, которое даёт права ADB без root. С ним агент может освободить место, менять настройки Android, работать с файлами в памяти телефона и нажимать за тебя в других приложениях. Перед каждым изменением он спрашивает, если ты не разрешил действовать самому. В str4tus, в Shizuku и в окнах разрешений он не нажимает никогда.\n\nПосле перезагрузки телефона Shizuku нужно запустить снова.
+str4tus conducts: it splits a big task, the players work side by side, then the work is checked and put together. Small tasks it does alone.	str4tus дирижирует: делит большую задачу, музыканты работают одновременно, потом всё проверяется и собирается вместе. Мелочи он делает сам.
+str4tus conducts and picks a model for each part itself, a stronger one for the hard parts. Small tasks it does alone.	str4tus дирижирует и сам выбирает модель для каждой части, для сложных посильнее. Мелочи он делает сам.
 One agent does everything, step after step.	Всё делает один агент, шаг за шагом.
 Add a player	Добавить музыканта
 Models it can pick	Модели, из которых он выбирает

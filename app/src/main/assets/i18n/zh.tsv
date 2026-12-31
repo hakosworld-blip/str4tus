@@ -2,7 +2,7 @@
 5 hours	5 小时
 7 days	7 天
 About	关于
-About cl0udly	关于 cl0udly
+About str4tus	关于 str4tus
 Access	权限
 Account	账号
 Achievement unlocked:	成就已解锁：
@@ -221,7 +221,7 @@ Interrupted	已中断
 Interrupted: 	已中断：
 I promise I'm not a ghost.	我保证我不是幽灵。
 I see dead code.	我看到了死代码。
-It's a-me, cl0udly.	是我，cl0udly。
+It's a-me, str4tus.	是我，str4tus。
 It's dangerous to code alone.	独自写代码是危险的。
 It's just a refactor.	这只是重构。
 It's not a bug, it's a weather event.	这不是 bug，这是天气现象。
@@ -295,7 +295,7 @@ Narrow	窄
 Neutral grey, like the desktop app on this PC	中性灰，像这台电脑上的桌面应用
 New	新建
 New chat	新对话
-New games with the cloud in Settings → cl0udly	在“设置 → cl0udly”里体验和云朵的新游戏
+New games with the cloud in Settings → str4tus	在“设置 → str4tus”里体验和云朵的新游戏
 New line	换行
 New task	新任务
 Next	下一步
@@ -344,7 +344,7 @@ Open in default browser	用默认浏览器打开
 Open links in built-in browser	用内置浏览器打开链接
 Open links in the built-in browser	用内置浏览器打开链接
 Opens Changes when a session edits files.	会话修改文件时打开“改动”。
-Opens cl0udly when you log in.	登录时打开 cl0udly。
+Opens str4tus when you log in.	登录时打开 str4tus。
 Open the folder	打开文件夹
 Outfit	装扮
 Outfits	装扮
@@ -498,7 +498,7 @@ Text size	文字大小
 That's nice.	不错嘛。
 That tickles!	好痒！
 The agent runs in a Linux container (Ubuntu via proot) right on your device, no computer needed. 	智能体运行在 Linux 容器里（通过 proot 的 Ubuntu），就在你的设备上，不需要电脑。
-The assistant is cl0udly	助手是 cl0udly
+The assistant is str4tus	助手是 str4tus
 The cloud is fine.	云朵没事。
 The cloud is just someone else's phone.	云朵不过是别人的手机。
 The floor is lava.	地板是岩浆。
@@ -560,8 +560,8 @@ What are we building today?	今天我们造点什么？
 What are we making?	我们在做什么？
 What it remembers	它记得的内容
 What shall we write today?	今天我们写点什么？
-What should cl0udly call you?	cl0udly 该怎么称呼你？
-What should cl0udly know about you?	cl0udly 应该了解你什么？
+What should str4tus call you?	str4tus 该怎么称呼你？
+What should str4tus know about you?	str4tus 应该了解你什么？
 What's new	新内容
 What's the case?	什么情况？
 What's the plan?	有什么计划？
@@ -589,7 +589,7 @@ Writing	正在写
 Yes, delete all notes	是，删除全部笔记
 You	你
 You came to visit!	你来看我啦！
-Your cl0udly	你的 cl0udly
+Your str4tus	你的 str4tus
 your computer	你的电脑
 You're up to date	已是最新版本
 Your name	你的名字
@@ -622,7 +622,7 @@ Go back to the previous version	回退到上一个版本
 Go back	返回
 No previous version yet	还没有上一个版本
 the models did not load	模型没有加载出来
-the cl0udly plugin did not load	cl0udly 插件没有加载
+the str4tus plugin did not load	str4tus 插件没有加载
 no opencode binary in the archive	压缩包里没有 opencode 二进制
 it did not start	启动失败
 Remember this?	记住这个？
@@ -763,15 +763,15 @@ Theme copied	主题已复制
 Paste	粘贴
 Reflect	使用回顾
 No chats in this time yet. Come back after a few.	这段时间还没有对话记录，之后再来看看。
-Your time with cl0udly	你与 cl0udly 共度的时光
+Your time with str4tus	你与 str4tus 共度的时光
 Most active day	最活跃的一天
 Peak hour	最常使用的时段
-Days with cl0udly	使用 cl0udly 的天数
+Days with str4tus	使用 str4tus 的天数
 Longest streak	最长连续使用天数
 Chats per day	每日对话数
 What about	常聊的话题
 Folders	文件夹
-cl0udly can put this into words: it starts a chat with these numbers and your chat names.	cl0udly 会根据这些统计数据和对话标题，生成一段回顾。
+str4tus can put this into words: it starts a chat with these numbers and your chat names.	str4tus 会根据这些统计数据和对话标题，生成一段回顾。
 Write my summary	生成我的使用回顾
 Starting…	正在启动…
 Couldn't start the chat	无法开始对话
@@ -869,8 +869,8 @@ Split replies into sections	回复拆成段落
 Drawing a chart…	正在画图表…
 Drawing a picture…	正在画图…
 Something else	其他
-cl0udly has a new look	cl0udly 换了新外观
-cl0udly is updated	cl0udly 已更新
+str4tus has a new look	str4tus 换了新外观
+str4tus is updated	str4tus 已更新
 Calm paper colors, bigger menus, smoother chat. Made in the almost style.	安静的纸色、更大的菜单、更顺滑的对话，“差不多”风格。
 Here is what changed in this version.	这一版的变化如下。
 Got it	知道了
@@ -1038,7 +1038,7 @@ Files that OpenCode creates in your sessions will show up here.	OpenCode 在你�
 Find and fix a bug in my project	找出我项目里的 bug 并修复
 Find it in the OpenCode console under API Keys. It starts with “oc_sk_”.	在 OpenCode 控制台的 API Keys 里找，以“oc_sk_”开头。
 Finish in your browser	在浏览器里完成
-First rule of cl0udly:	cl0udly 第一守则：
+First rule of str4tus:	str4tus 第一守则：
 Fit more on the screen	屏幕上多装一些内容
 Fixed: the "OK" error and the used-up free limit with GitHub Copilot, broken replies from GPT-OSS	修复：“OK”报错、GitHub Copilot 免费额度用尽、GPT-OSS 回复异常
 Folder name	文件夹名称
@@ -1232,7 +1232,7 @@ Pictures/OpenCode	图片 / OpenCode
 Pinned on top	已置顶
 Plan mode	计划模式
 Plan my week from a messy list	从一堆清单里规划我的一周
-Play with cl0udly while you wait ›	等结果的时候，陪 cl0udly 玩一局 ›
+Play with str4tus while you wait ›	等结果的时候，陪 str4tus 玩一局 ›
 Pollinations no longer works without a key. Pick another model.	Pollinations 现在没有密钥已经用不了了，请换一个模型。
 Português (Brasil)	巴西葡萄牙语
 Progress on lock screen	锁屏上的进度
@@ -1350,7 +1350,7 @@ Tell it something	跟它说点什么
 Temperature 0–2 (empty: the model's default)	温度 0–2（留空：用模型默认）
 That didn't work	这样行不通
 That doesn't look like an OpenCode key.	这不像一个 OpenCode 密钥。
-That's not a cl0udly connection code	这不是 cl0udly 的连接码
+That's not a str4tus connection code	这不是 str4tus 的连接码
 The app can't show this kind of file.	应用无法显示这类文件。
 The app speaks Russian and English: pick it in Settings → Language	应用界面支持多种语言，可在“设置 → 语言”中切换。
 The archive is too big	压缩包太大
@@ -1478,7 +1478,7 @@ browsing the web	正在浏览网页
 by almost	按“差不多”风格
 can make mistakes. Check important changes.	也可能会出错，重要改动记得检查。
 chat model	对话模型
-cl0udly classic	cl0udly 经典版
+str4tus classic	str4tus 经典版
 code omitted.	代码已省略。
 d MMM	d MMM
 didn't accept the sign-in	不接受这次登录
@@ -1542,7 +1542,7 @@ with a pull request.	附上一个 PR。
 worries not found.	没找到值得担心的。
 you always talk about your task.	你一直在说自己的任务。
 Only when you say "remember…"	只有当你说“记住…”时
-Bots and bridges: a Telegram or Discord bot that answers with your agent, a webhook, anything. Their chats show in the chat list with the history. Ask cl0udly to "make a Telegram bot integration" and it appears here.	机器人与桥接：一个用你的智能体作答的 Telegram 或 Discord 机器人、Webhook，都行。它们的对话会带着历史出现在列表里。对 cl0udly 说“做一个 Telegram 机器人集成”，它就会出现在这里。
+Bots and bridges: a Telegram or Discord bot that answers with your agent, a webhook, anything. Their chats show in the chat list with the history. Ask str4tus to "make a Telegram bot integration" and it appears here.	机器人与桥接：一个用你的智能体作答的 Telegram 或 Discord 机器人、Webhook，都行。它们的对话会带着历史出现在列表里。对 str4tus 说“做一个 Telegram 机器人集成”，它就会出现在这里。
 friend	朋友
 Hi, {name}.	嗨，{name}。
 Hey, {name}.	嘿，{name}。
@@ -1690,13 +1690,13 @@ OpenCode keeps trying by itself. Stop it to send your next message with another 
 GitHub limits how often a network can check. Try again in an hour.	GitHub 限制了同一网络的检查频率。一小时后再试。
 GitHub is having trouble right now. Try again later.	GitHub 目前出了问题，稍后再试。
 No connection to GitHub. Check the internet and try again.	连不上 GitHub。检查网络后重试。
-cl0udly on the web	网页版 cl0udly
+str4tus on the web	网页版 str4tus
 Made by almost	由 almost 打造
 Other apps from the same hands	同一团队的其他应用
 Telegram channel	Telegram 频道
 News, test builds and the chat	资讯、测试版和聊天群
 Support the project	支持这个项目
-Help keep cl0udly going	帮 cl0udly 继续走下去
+Help keep str4tus going	帮 str4tus 继续走下去
 Sponsor	赞助
 AIWorldXD on Telegram	Telegram 上的 AIWorldXD
 almost_offi: news and test builds	almost_offi：资讯和测试版
@@ -1753,7 +1753,7 @@ Model per chat	每个对话各自选模型
 Each chat keeps the model you picked in it	每个对话都会记住你在它里面选的模型
 The phone couldn't look up the provider's address. Check the internet, or turn off the VPN or Private DNS for a moment.	手机没能解析服务商的地址。检查网络，或暂时关闭 VPN 或私有 DNS。
 No connection to the provider	连不上服务商
-OpenCode's server caps the built-in free models, and waiting doesn't always help. Another free model or your own provider goes on right away. A VPN shares its address with other people, and the cap counts all of them. Add cl0udly to your VPN's exceptions (split tunneling) and the free models go out from your own address while the VPN stays on.	OpenCode 服务器限制了内置免费模型，等待未必有用。换另一个免费模型或你自己的服务商，立刻就能继续。VPN 的地址与其他人共用，限制会把所有人算进去。把 cl0udly 加入 VPN 例外（按应用分流），免费模型就走你自己的地址，VPN 依旧开着。
+OpenCode's server caps the built-in free models, and waiting doesn't always help. Another free model or your own provider goes on right away. A VPN shares its address with other people, and the cap counts all of them. Add str4tus to your VPN's exceptions (split tunneling) and the free models go out from your own address while the VPN stays on.	OpenCode 服务器限制了内置免费模型，等待未必有用。换另一个免费模型或你自己的服务商，立刻就能继续。VPN 的地址与其他人共用，限制会把所有人算进去。把 str4tus 加入 VPN 例外（按应用分流），免费模型就走你自己的地址，VPN 依旧开着。
 VPN settings	VPN 设置
 The provider cut the reply off midway	服务商把回复中途截断了
 This is on the provider's side. It may have charged for the part it sent, so check your balance there before trying again, or pick another model.	这是服务商那边的事。它可能已对已发送部分计费，重试前先查一下余额，或换个模型。
@@ -1828,9 +1828,9 @@ Read:	读取：
 1 hour	1 小时
 2 hours	2 小时
 "Mode" follows the chat's permission mode.	“模式”跟随该对话的权限模式。
-Reply to cl0udly…	回复 cl0udly…
+Reply to str4tus…	回复 str4tus…
 Reply to OpenCode…	回复 OpenCode…
-A VPN shares its address with other people, and the cap counts all of them. Add cl0udly to your VPN's exceptions (split tunneling) and the free models go out from your own address while the VPN stays on.	VPN 的地址与其他人共用，限制会把所有人算进去。把 cl0udly 加入 VPN 例外（按应用分流），免费模型就走你自己的地址，VPN 依旧开着。
+A VPN shares its address with other people, and the cap counts all of them. Add str4tus to your VPN's exceptions (split tunneling) and the free models go out from your own address while the VPN stays on.	VPN 的地址与其他人共用，限制会把所有人算进去。把 str4tus 加入 VPN 例外（按应用分流），免费模型就走你自己的地址，VPN 依旧开着。
 Remote control	远程控制
 Address, e.g. 192.168.0.5:4096	地址，例如 192.168.0.5:4096
 Runs:	运行：
@@ -1851,9 +1851,9 @@ Read	已读取
 Searched	已搜索
 Opened	已打开
 Helper:	助手：
-cl0udly, winter	cl0udly，冬日
-cl0udly, winter light	cl0udly，冬日微光
-cl0udly, light	cl0udly，微光
+str4tus, winter	str4tus，冬日
+str4tus, winter light	str4tus，冬日微光
+str4tus, light	str4tus，微光
 Reminder	提醒
 Notification	通知
 Show a notification on the phone right now	立刻在手机上弹出一条通知
@@ -1876,7 +1876,7 @@ Battery, charging, network, local time and free storage of the phone	手机的�
 404:	404:
 Houston,	休斯敦，
 You?	你在吗？
-cl0udly.	cl0udly。
+str4tus.	str4tus。
 like 127.0.0.1.	比如 127.0.0.1。
 {name}. Where to?	{name}。去哪？
 The agent runs in a Linux container (Ubuntu via proot) right on your device, no computer needed. Setup downloads about 110 MB once.	智能体运行在 Linux 容器里（通过 proot 的 Ubuntu），就在你的设备上，不需要电脑。初始化会下载约 110 MB。
@@ -1954,8 +1954,8 @@ AI model	AI 模型
 Thinks longer, talks better	想得更久，下得更好
 Difficulty	难度
 Your color	你执的颜色
-cl0udly comments on your moves. You can turn it off during the game too.	cl0udly 会点评你的走法，对局中也能关掉。
-Play against cl0udly or an AI model	与 cl0udly 或 AI 模型对弈
+str4tus comments on your moves. You can turn it off during the game too.	str4tus 会点评你的走法，对局中也能关掉。
+Play against str4tus or an AI model	与 str4tus 或 AI 模型对弈
 Rally the ball against the cloud	和云朵对打乒乓球
 times petted	被摸次数
 best ping-pong rally	最长对打回合
@@ -1979,8 +1979,8 @@ Dictation needs the internet right now	语音输入目前需要联网
 Dictation in this language isn't available on this phone	这台手机不支持该语言的语音输入
 Dictation stopped. Try again	语音输入已停止，再试一次
 No integrations yet	还没有集成
-Ask cl0udly in a chat to make one. They live in ~/.config/opencode/integrations inside the environment.	在对话里让 cl0udly 做一个。它们位于环境的 ~/.config/opencode/integrations 里。
-Ask cl0udly in a chat to make one.	在对话里让 cl0udly 做一个。
+Ask str4tus in a chat to make one. They live in ~/.config/opencode/integrations inside the environment.	在对话里让 str4tus 做一个。它们位于环境的 ~/.config/opencode/integrations 里。
+Ask str4tus in a chat to make one.	在对话里让 str4tus 做一个。
 Where they live	它们的位置
 Connectors give the agent extra tools: databases, browsers, docs.	连接器给智能体补充工具：数据库、浏览器、文档。
 No chat, project or memory has these words.	没有对话、项目或记忆包含这些词。
@@ -2001,7 +2001,7 @@ Side menu and layout	侧边菜单与布局
 Sections, tabs, chat groups, the + menu	分区、标签页、对话分组、+ 菜单
 Snow, frost and the New Year, 1 December to 15 January	雪花、霜与新年，12 月 1 日到 1 月 15 日
 How the cloud reacts, outfits	云朵的反应方式、装扮
-Your year with cl0udly	你与 cl0udly 的这一年
+Your year with str4tus	你与 str4tus 的这一年
 Days, hours and what you talked about	天数、时长和聊过的内容
 Winter icons in the app	应用内的冬季图标
 Snowflakes, fir trees and a jingle bell in place of the usual icons inside the app	用雪花、冷杉和铃铛替换应用内的常规图标
@@ -2012,7 +2012,7 @@ How the cloud reacts, outfits, the mini game	云朵的反应方式、装扮、�
 Bots in messengers	聊天应用里的机器人
 Hard	难
 Get started	开始使用
-Hi, I'm cl0udly	嗨，我是 cl0udly
+Hi, I'm str4tus	嗨，我是 str4tus
 An agent that writes and runs code, right on this phone.	一个会在你手机上写代码、跑代码的智能体。
 An agent that writes and runs code, right on this computer.	一个会在你电脑上写代码、跑代码的智能体。
 Code, files and a terminal	代码、文件和终端
@@ -2101,7 +2101,7 @@ Add models by their ID, as the provider names them. Separate several with commas
 e.g. gpt-4.1-mini	例如 gpt-4.1-mini
 Use custom instructions	使用自定义说明
 Sent to the model with every message, in every chat	随每条消息、在每个对话里一起发给模型
-Instead of cl0udly's character	替换 cl0udly 的角色设定
+Instead of str4tus's character	替换 str4tus 的角色设定
 Only your set goes to the model, without the cloud's own personality	只发你设定的内容给模型，不带云朵自身的性格
 You decide what goes here and you are responsible for it. The model and its provider still decide what they answer.	写什么由你决定，也由你负责。模型和它的服务商依然决定自己会答什么。
 Sets	成套说明
@@ -2112,7 +2112,7 @@ Use no set	不使用任何说明
 Delete this set?	删除这套说明？
 Its text is gone for good.	其中的文字会被永久删除。
 Added to the model menu	已加入模型菜单
-cl0udly takes	cl0udly 占
+str4tus takes	str4tus 占
 Freed	已释放
 Not now	暂不
 Most of it can go without touching your chats, projects or settings:	大部分都能清理，且不影响你的对话、项目和设置：
@@ -2127,7 +2127,7 @@ Add from file	从文件添加
 Copy set	复制这套说明
 Share as .md	导出为 .md
 Import .md or .txt	导入 .md 或 .txt
-Support cl0udly	支持 cl0udly
+Support str4tus	支持 str4tus
 GitHub Sponsors, monthly or once	GitHub Sponsors，可月付或一次性
 Buy me a coffee	请我喝杯咖啡
 Ko-fi, card or PayPal	Ko-fi，支持卡或 PayPal
@@ -2167,7 +2167,7 @@ Everything the agent made in your home folder	智能体在你的主目录中创�
 The program and its provider packages	程序及其提供方软件包
 The system and what was installed into it	系统及其中安装的内容
 Your limits	你的额度
-See what takes space and clear it in one tap. cl0udly tells you when it grows past 3 GB	查看占用空间的内容并一键清理。超过 3 GB 时 cl0udly 会提醒你
+See what takes space and clear it in one tap. str4tus tells you when it grows past 3 GB	查看占用空间的内容并一键清理。超过 3 GB 时 str4tus 会提醒你
 Back follows your finger	返回手势跟随手指
 Swipe back and the screen moves with you, the previous one shows underneath	向后滑动时屏幕跟着移动，下面露出上一个页面
 A new side menu	全新的侧边菜单
@@ -2255,8 +2255,8 @@ Unlock to see the API keys you entered	解锁以查看你输入过的 API 密钥
 Set a screen lock on the phone first: the keys open only behind it	请先设置屏幕锁：密钥只在解锁后显示
 Read your clipboard	读取剪贴板
 The agent wants to see what you copied last.	智能体想查看你最后复制的内容。
-Translate cl0udly into	把 cl0udly 翻译成
-cl0udly closed unexpectedly	cl0udly 意外关闭
+Translate str4tus into	把 str4tus 翻译成
+str4tus closed unexpectedly	str4tus 意外关闭
 Send report	发送报告
 Last time the app closed because of an error. A report with the error and phone details helps fix it. You'll see it on GitHub before sending.	上次应用因错误而关闭。附带错误和手机信息的报告有助于修复。发送前你会在 GitHub 上看到它。
 Send to GitHub	发送到 GitHub
@@ -2307,7 +2307,7 @@ With a keyboard connected. Settings, Enter key changes it	连接键盘时生效�
 The server restarting while it was busy, Stop that took seconds, signing in to OpenCode that never finished, long commands cut off after two minutes, Storage counting for minutes, a crash in the memory graph	服务器忙碌时被重启、停止要等几秒、登录 OpenCode 一直无法完成、长命令两分钟后被中断、存储统计要几分钟、记忆图谱崩溃
 Attached	附件
 A scheduled task didn't run	计划任务没有运行
-Open cl0udly and try again	打开 cl0udly 再试一次
+Open str4tus and try again	打开 str4tus 再试一次
 Version	版本
 No server in the middle	中间没有服务器
 Where to find us	在哪里找到我们
@@ -2317,7 +2317,7 @@ Find in chat	在聊天中查找
 Nothing	没有
 Couldn't save the chat	无法保存聊天
 Chats, files and keys are kept on this phone. A message goes straight to the provider of the model you picked. We see none of it.	聊天、文件和密钥都保存在这部手机上。消息直接发给你所选模型的提供商，我们什么都看不到。
-cl0udly is free software under the GNU GPL, version 3 or later. It comes with no warranty. An unofficial client for OpenCode (MIT). It carries proot and libtalloc from the Termux packages (GPL-2.0, LGPL-3.0) and downloads Ubuntu Base 24.04 on the first run. The fonts typ0, Source Serif 4 and JetBrains Mono are under the SIL Open Font License.	cl0udly 是自由软件，采用 GNU GPL 第 3 版或更高版本，不提供任何担保。OpenCode 的非官方客户端（MIT）。内含来自 Termux 软件包的 proot 和 libtalloc（GPL-2.0、LGPL-3.0），首次运行时下载 Ubuntu Base 24.04。typ0、Source Serif 4 和 JetBrains Mono 字体采用 SIL Open Font License。
+str4tus is free software under the GNU GPL, version 3 or later. It comes with no warranty. An unofficial client for OpenCode (MIT). It carries proot and libtalloc from the Termux packages (GPL-2.0, LGPL-3.0) and downloads Ubuntu Base 24.04 on the first run. The fonts typ0, Source Serif 4 and JetBrains Mono are under the SIL Open Font License.	str4tus 是自由软件，采用 GNU GPL 第 3 版或更高版本，不提供任何担保。OpenCode 的非官方客户端（MIT）。内含来自 Termux 软件包的 proot 和 libtalloc（GPL-2.0、LGPL-3.0），首次运行时下载 Ubuntu Base 24.04。typ0、Source Serif 4 和 JetBrains Mono 字体采用 SIL Open Font License。
 This phone can't open the picture	这部手机无法打开该图片
 OpenCode didn't start	OpenCode 没有启动
 Nothing on this phone can open it	这部手机上没有应用能打开它
@@ -2353,7 +2353,7 @@ Writing a file	正在写文件
 Editing a file	正在编辑文件
 Don't wrap lines	不自动换行
 Ask for a setting	开口就能改设置
-"Make the text bigger", "turn on the dark theme": cl0udly changes its own settings, and the switch is right in the chat	“把字调大”“打开深色主题”：cl0udly 会自己修改设置，开关直接显示在聊天里
+"Make the text bigger", "turn on the dark theme": str4tus changes its own settings, and the switch is right in the chat	“把字调大”“打开深色主题”：str4tus 会自己修改设置，开关直接显示在聊天里
 Watch it write	看着它写
 A file appears line by line while the agent writes it. Code has clear colors, and tables fit the screen	智能体写文件时，内容会一行一行出现。代码配色清晰，表格也能完整显示
 Loading the skill	正在加载技能
@@ -2367,10 +2367,10 @@ Empty answer from the server	服务器返回了空响应
 The server is taking too long to answer	服务器响应时间过长
 Suggest what to do next	建议下一步
 In the input, when a piece of work is done	一项工作完成后，显示在输入框里
-Turn on Autostart for cl0udly, or this phone stops it in the background	请为 cl0udly 开启自启动，否则手机会在后台将其停止
+Turn on Autostart for str4tus, or this phone stops it in the background	请为 str4tus 开启自启动，否则手机会在后台将其停止
 Autostart	自启动
-This phone has a switch of its own that stops apps in the background. Turn it on for cl0udly	这款手机有自己的后台限制开关，请为 cl0udly 打开它
-This phone stops apps by itself. Turn the switch on for cl0udly	这款手机会自行停止应用，请为 cl0udly 打开开关
+This phone has a switch of its own that stops apps in the background. Turn it on for str4tus	这款手机有自己的后台限制开关，请为 str4tus 打开它
+This phone stops apps by itself. Turn the switch on for str4tus	这款手机会自行停止应用，请为 str4tus 打开开关
 Reload	重新加载
 Publish on the web	发布到网上
 Something broke on this page	此页面出错了
@@ -2401,7 +2401,7 @@ The phone ran out of space. Download caches are cleared, the server starts again
 There is a newer version, and it may already have the fix.	有更新的版本，其中可能已经修复了这个问题。
 The model isn't answering, switched to GitHub Copilot	模型没有响应，已切换到 GitHub Copilot
 It fixes itself	自动修复
-When a mistake in the settings, a broken file or a full phone stops the server, cl0udly finds the cause, repairs it and starts again. Your chats and files stay	设置出错、文件损坏或空间不足导致服务器停止时，cl0udly 会找出原因、修复并重新启动。聊天和文件都会保留
+When a mistake in the settings, a broken file or a full phone stops the server, str4tus finds the cause, repairs it and starts again. Your chats and files stay	设置出错、文件损坏或空间不足导致服务器停止时，str4tus 会找出原因、修复并重新启动。聊天和文件都会保留
 Free models step in for each other	免费模型互相接替
 When one runs out or doesn't answer, the next one goes on from the same place	当一个模型额度用完或没有响应时，下一个会从同一处继续
 Ask it to add things	让它添加功能
@@ -2412,11 +2412,11 @@ A crash while the server was still starting. If the app does close, it opens aga
 Starts faster	启动更快
 Your chats and models are there as soon as the app opens, and the server is ready sooner. A start that hangs is caught within a minute	打开应用即可看到聊天和模型，服务器也更快就绪。启动卡住会在一分钟内被发现
 Add to home screen	添加到主屏幕
-Ask cl0udly for a widget	向 cl0udly 要一个小组件
+Ask str4tus for a widget	向 str4tus 要一个小组件
 Ask for a widget	要一个小组件
 Change my widget	修改我的小组件
 Delete this widget?	删除这个小组件？
-Hold an empty spot on your home screen, tap Widgets and pick cl0udly there	长按主屏幕空白处，点“小组件”，然后选择 cl0udly
+Hold an empty spot on your home screen, tap Widgets and pick str4tus there	长按主屏幕空白处，点“小组件”，然后选择 str4tus
 Home screen widget	主屏幕小组件
 If it is on your home screen, its spot there becomes empty.	如果它在主屏幕上，那里的位置会变空。
 Make me a home screen widget: 	给我做一个主屏幕小组件：
@@ -2435,7 +2435,7 @@ Ask for a pack	要一套小组件
 Make me a pack of home screen widgets in one style: 	给我做一套风格统一的主屏幕小组件：
 Show another widget here	在这里显示另一个小组件
 Widget	小组件
-Open cl0udly	打开 cl0udly
+Open str4tus	打开 str4tus
 Your widgets	你的小组件
 Time limit for commands	命令时间限制
 The last reply is still stopping. Try again in a moment.	上一条回复仍在停止，请稍后再试。
@@ -2516,7 +2516,7 @@ Let the agent use your screen?	允许智能体使用你的屏幕？
 It will see what is on the screen and tap for you, for ten minutes or until the task ends. What it sees goes to the model you chose. Stop it any time from the notifications.	它会看到屏幕并替你点击，持续十分钟或直到任务结束。它看到的内容会发送给你选择的模型。你可以随时在通知中停止。
 Control the phone	控制手机
 The agent is using your screen	智能体正在使用你的屏幕
-Open cl0udly to answer	打开 cl0udly 来回答
+Open str4tus to answer	打开 str4tus 来回答
 Phone command	手机命令
 Read the screen	读取屏幕
 Use the screen	操作屏幕
@@ -2534,7 +2534,7 @@ The picture wasn't finished	图片没有画完
 Commands and the screen	命令和屏幕
 Needs the Shizuku app. Tap to get it	需要 Shizuku 应用。点按获取
 Shizuku is not running. Tap to open	Shizuku 未运行。点按打开
-Tap to allow cl0udly in Shizuku	点按以在 Shizuku 中允许 cl0udly
+Tap to allow str4tus in Shizuku	点按以在 Shizuku 中允许 str4tus
 On, asks before changes	已开启，更改前会询问
 Pollinations draws them, without an account and one at a time. It gets the description of the picture.	由 Pollinations 绘制，无需账户，一次一张。图片描述会发送给它。
 The agent doesn't make pictures.	智能体不生成图片。
@@ -2570,9 +2570,9 @@ Delete without asking?	不经询问直接删除？
 Turn on	开启
 The agent will change settings and tap in other apps on its own. A web page or a message it reads could talk it into something you don't want. Stop is always in the notifications.	智能体会自行更改设置并在其他应用中点击。它读到的网页或消息可能会诱导它做你不想做的事。通知中始终有“停止”按钮。
 What the agent deletes on the phone can't be brought back. If it gets something wrong, you'll only see it afterwards.	智能体在手机上删除的内容无法恢复。如果它弄错了，你只能事后才发现。
-Shizuku is a free app that gives the rights of ADB, without root. With it the agent can free up space, change Android's settings, work with files in the phone's storage and tap through other apps for you. It asks before every change, unless you let it act by itself. It never taps in cl0udly, in Shizuku or in permission windows.\n\nShizuku has to be started again after the phone restarts.	Shizuku 是一款免费应用，无需 root 即可提供 ADB 权限。有了它，智能体可以清理空间、更改 Android 设置、处理手机存储中的文件，并替你在其他应用中点击。除非你允许它自行操作，否则每次更改前它都会询问。它绝不会在 cl0udly、Shizuku 或权限窗口中点击。\n\n手机重启后需要重新启动 Shizuku。
-cl0udly conducts: it splits a big task, the players work side by side, then the work is checked and put together. Small tasks it does alone.	cl0udly 担任指挥：拆分大任务，乐手们同时工作，然后检查并汇总。小任务由它独自完成。
-cl0udly conducts and picks a model for each part itself, a stronger one for the hard parts. Small tasks it does alone.	cl0udly 担任指挥，并为每个部分自行挑选模型，难的部分用更强的模型。小任务由它独自完成。
+Shizuku is a free app that gives the rights of ADB, without root. With it the agent can free up space, change Android's settings, work with files in the phone's storage and tap through other apps for you. It asks before every change, unless you let it act by itself. It never taps in str4tus, in Shizuku or in permission windows.\n\nShizuku has to be started again after the phone restarts.	Shizuku 是一款免费应用，无需 root 即可提供 ADB 权限。有了它，智能体可以清理空间、更改 Android 设置、处理手机存储中的文件，并替你在其他应用中点击。除非你允许它自行操作，否则每次更改前它都会询问。它绝不会在 str4tus、Shizuku 或权限窗口中点击。\n\n手机重启后需要重新启动 Shizuku。
+str4tus conducts: it splits a big task, the players work side by side, then the work is checked and put together. Small tasks it does alone.	str4tus 担任指挥：拆分大任务，乐手们同时工作，然后检查并汇总。小任务由它独自完成。
+str4tus conducts and picks a model for each part itself, a stronger one for the hard parts. Small tasks it does alone.	str4tus 担任指挥，并为每个部分自行挑选模型，难的部分用更强的模型。小任务由它独自完成。
 One agent does everything, step after step.	由一个智能体逐步完成所有工作。
 Add a player	添加乐手
 Models it can pick	可供挑选的模型

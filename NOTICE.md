@@ -1,5 +1,10 @@
 # Notice
 
+str4tus is a fork of cl0udly (https://github.com/mistqkw/cl0udly-mobile), which was created by mistqkw and
+contributors. The upstream notice and license text are kept below unchanged.
+
+---
+
 cl0udly
 Copyright (C) 2026 mistqkw and contributors
 

@@ -8,7 +8,7 @@ def t(x,y,s,wt,size,col,tr):
         c=col[i] if isinstance(col,list) else col
         d.text((x,y*S),ch,font=f,fill=c,anchor='ls'); x+=(f.getlength(s[i:i+2])-f.getlength(s[i+1:i+2]))+tr*size*S
 INK=(20,20,19); M=(94,93,88)
-t(86,214,'cl0udly','Display-Bold',150,INK,-.018)
+t(86,214,'str4tus','Display-Bold',150,INK,-.018)
 t(92,280,'v0.0.5 beta-1','-Medium',35,M,0)
 t(90,372,'It makes apps now.','Display-Medium',52,INK,-.012)
 t(90,640,'almost','Display-Bold',33,[INK]*5+[(176,173,163)],-.018)

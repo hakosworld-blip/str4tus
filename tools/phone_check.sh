@@ -4,7 +4,7 @@
 # Installs the APK if given (keeps the data), opens the app cold, waits for the OpenCode server, and checks
 # that nothing crashed. Sends no messages: what costs a limit is in the list at the end, by hand.
 set -u
-PKG=app.ocmobile
+PKG=app.str4tus
 PORT=14096
 ok=0; bad=0
 pass() { echo "  ok    $1"; ok=$((ok + 1)); }

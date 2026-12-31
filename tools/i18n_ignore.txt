@@ -1,18 +1,18 @@
 # Texts the check skips: never shown to people, or names that stay as they are in every language.
 # One per line: the exact text, re:<regex>, or file:<path under the sources>.
-file:app/ocmobile/ui/components/ProviderIcons.kt
-file:app/ocmobile/data/MegaGeo.kt
-file:app/ocmobile/data/ToolCallFix.kt
-file:app/ocmobile/runtime/ProotCommand.kt
-file:app/ocmobile/runtime/TarExtractor.kt
-file:app/ocmobile/runtime/Dns.kt
-file:app/ocmobile/runtime/RuntimePaths.kt
-file:app/ocmobile/data/Search.kt
-file:app/ocmobile/data/BugReport.kt
-file:app/ocmobile/ui/theme/Theme.kt
+file:app/str4tus/ui/components/ProviderIcons.kt
+file:app/str4tus/data/MegaGeo.kt
+file:app/str4tus/data/ToolCallFix.kt
+file:app/str4tus/runtime/ProotCommand.kt
+file:app/str4tus/runtime/TarExtractor.kt
+file:app/str4tus/runtime/Dns.kt
+file:app/str4tus/runtime/RuntimePaths.kt
+file:app/str4tus/data/Search.kt
+file:app/str4tus/data/BugReport.kt
+file:app/str4tus/ui/theme/Theme.kt
 # tool descriptions and results go to the agent; the titles and first sentences shown in Phone tools are in the
 # dictionaries by hand, so check them there when a tool is added
-file:app/ocmobile/data/PhoneBridge.kt
+file:app/str4tus/data/PhoneBridge.kt
 # names: brands, products, languages in their own language, files
 Ollama
 Copilot
@@ -48,6 +48,6 @@ Nothing saved yet.\n
 re:^# Memory index
 # logs of a failed backup, shown as they are
 tar failed: 
-file:app/ocmobile/runtime/Medic.kt
+file:app/str4tus/runtime/Medic.kt
 server listening on
 re:\d+\.\d+\.\d+ beta-\d+ fix-\d+

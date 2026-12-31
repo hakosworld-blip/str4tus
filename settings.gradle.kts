@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "opencode-mobile"
+rootProject.name = "str4tus"
 include(":app")

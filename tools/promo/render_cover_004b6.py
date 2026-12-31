@@ -66,7 +66,7 @@ def text(x,y,s,f,track=0,fill=INK,fills=None):
 import subprocess
 fc=lambda q:subprocess.check_output(['fc-match','-f','%{file}',q],text=True)
 X=88*K
-text(X-4*K,214*K,'cl0udly',font(RH,150,800),-.035)
+text(X-4*K,214*K,'str4tus',font(RH,150,800),-.035)
 text(X+2*K,280*K,'v0.0.4 beta-6',font(fc('JetBrains Mono:style=Regular'),36),0,mix(.66))
 text(X,372*K,"Ask for a widget.",font(RH,50,600),-.02)
 text(X,640*K,'almost',font(RH,30,700),-.03,fills={5:mix(.4)})
