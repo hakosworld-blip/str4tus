@@ -48,7 +48,7 @@ import app.str4tus.data.Updater
 import app.str4tus.ui.Nav
 import app.str4tus.ui.Route
 import app.str4tus.ui.components.IconBtn
-import app.str4tus.ui.components.MiniCloudIcon
+import app.str4tus.ui.components.Str4tusMascot
 import app.str4tus.ui.components.MiniMood
 import app.str4tus.ui.components.OcSwitch
 import app.str4tus.ui.components.Pill
@@ -97,7 +97,7 @@ fun AboutScreen(nav: Nav) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     BigName(Modifier.weight(1f))
                     // the cloud you know from the home screen; how often it was petted is behind it
-                    Box(Modifier.tap { nav.push(Route.MascotSettings) }.padding(6.dp)) { MiniCloudIcon(68.dp, MiniMood.Idle) }
+                    Box(Modifier.tap { nav.push(Route.MascotSettings) }.padding(6.dp)) { Str4tusMascot(size = 72.dp, mood = app.str4tus.ui.components.CloudMood.Idle, animate = true, rain = true) }
                 }
                 val oc = Graph.prefs.opencodeVersion
                 Txt(

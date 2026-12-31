@@ -791,8 +791,9 @@ fun Monogram(id: String, name: String, size: Dp = 36.dp) {
 @Composable
 fun EmptyState(icon: ImageVector, title: String, text: String, modifier: Modifier = Modifier, mood: MiniMood = MiniMood.Idle) {
     Column(modifier.fillMaxWidth().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        // str4tus: the little cloud instead of a big icon, glancing about, looking, or under its own rain
-        if (Oc.look.id == "cloud" || Oc.almost) MiniCloudIcon(72.dp, mood) else Ico(icon, tint = Oc.c.textDim, size = 72.dp)
+        // str4tus: the animated pixel mascot instead of a big icon, bobbing, blinking and raining
+        if (Oc.look.id == "cloud" || Oc.almost) Str4tusMascot(size = 88.dp, mood = mood.toCloudMood(), rain = mood != MiniMood.Sleep, lookAround = mood == MiniMood.Search)
+        else Ico(icon, tint = Oc.c.textDim, size = 72.dp)
         Spacer(Modifier.height(24.dp))
         Txt(title, size = 22.sp, color = Oc.c.textDim, align = TextAlign.Center)
         Spacer(Modifier.height(8.dp))

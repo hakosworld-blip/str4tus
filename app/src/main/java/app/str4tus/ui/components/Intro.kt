@@ -377,21 +377,12 @@ private fun AlmostIntro(t: Float, exit: Float) {
             Modifier.align(Alignment.Center).offset(y = (-40).dp).graphicsLayer { translationY = -lift.dp.toPx() },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Canvas(Modifier.size(width = 124.dp, height = 84.dp)) {
-                val drop = pop(t, 0f, 0.3f)
-                val w = size.width
-                val y = (size.height - CH * w / CW) / 2 - (1f - drop) * 28.dp.toPx()
-                val blink = if (t in 0.4f..0.45f) 1f else 0f
-                val eyeDx = if (t in 0.5f..0.6f) -0.035f else if (t in 0.6f..0.7f) 0.035f else 0f
-                val mood = if (t > 0.8f) CloudMood.Happy else CloudMood.Idle
-                val a = seg(t, 0f, 0.16f)
-                if (a > 0f) {
-                    drawContext.canvas.saveLayer(androidx.compose.ui.geometry.Rect(-w, -size.height, w * 2, size.height * 2), androidx.compose.ui.graphics.Paint().apply { alpha = a })
-                    drawIconCloud(0f, y, w, mood, eyeDx, blink, if (c.isDark) c.bg else INK, outline = if (c.isDark) null else INK)
-                    drawContext.canvas.restore()
-                }
+            val mood = if (t > 0.8f) CloudMood.Happy else CloudMood.Idle
+            val a = seg(t, 0f, 0.16f)
+            Box(Modifier.graphicsLayer { alpha = a }) {
+                Str4tusMascot(size = 124.dp, mood = mood, animate = true, rain = true)
             }
-            Spacer(Modifier.height(28.dp))
+            Spacer(Modifier.height(20.dp))
             // each letter rises 0.3 em and darkens from the pale line color into ink; the last stays pale
             val word = "str4tus"
             Row {
@@ -418,5 +409,44 @@ private fun AlmostIntro(t: Float, exit: Float) {
             Modifier.align(Alignment.BottomCenter).padding(bottom = 56.dp).graphicsLayer { alpha = seg(t, 0.55f, 0.8f) },
             ink = c.textDim,
         )
+    }
+}
+
+// ---------- str4tus pixel splash: pixel wordmark + animated pixel mascot ----------
+
+/**
+ * The str4tus pixel splash: the chunky white pixel wordmark "str4tus" with its slate
+ * drop shadow appears letter column by letter, the mascot bobs one whole pixel at a
+ * time, blinks every few seconds and lets pixel raindrops fall in a loop. On exit it
+ * slides up a few pixels and fades. With animations off the mascot is a still frame.
+ */
+@Composable
+internal fun Str4tusPixelSplash(t: Float, exit: Float = 0f) {
+    val e = exit.coerceIn(0f, 1f).let { it * it * (3 - 2 * it) }
+    val word = STR4TUS_WORDMARK
+    val ww = word[0].length
+    val wh = word.size
+    val motion = app.str4tus.ui.theme.rememberMotionEnabled()
+    val shown = if (!motion) ww else ((t / 0.35f).coerceIn(0f, 1f) * ww).toInt()
+    Box(
+        Modifier.fillMaxSize().background(S_BG).graphicsLayer { alpha = 1f - e; translationY = -e * 24f },
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Canvas(Modifier.size(width = 224.dp, height = 44.dp)) {
+                val cell = kotlin.math.floor(size.width / ww).coerceAtLeast(1f)
+                val ox = kotlin.math.floor((size.width - ww * cell) / 2f)
+                val oy = kotlin.math.floor((size.height - wh * cell) / 2f)
+                for (gy in 0 until wh) {
+                    val row = word[gy]
+                    for (gx in 0 until minOf(shown, ww)) {
+                        val col = when (row[gx]) { 'W' -> S_WHITE; 'T' -> S_SLATE; else -> continue }
+                        drawRect(col, Offset(ox + gx * cell, oy + gy * cell), Size(cell, cell))
+                    }
+                }
+            }
+            Spacer(Modifier.height(26.dp))
+            Str4tusMascot(size = 190.dp, mood = CloudMood.Idle, animate = true, rain = true)
+        }
     }
 }

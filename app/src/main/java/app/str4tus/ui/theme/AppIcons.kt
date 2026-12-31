@@ -13,9 +13,9 @@ object AppIcons {
     // only str4tus's own: plain on black and on white, and the winter pair, which is picked by hand and never switched to by itself
     val all = listOf(
         // the alias everyone starts with shows the plain cloud; "cloud_dark" is the winter one (the ids stay, the pictures swapped)
-        AppIcon("look_cloud", "str4tus", "app.str4tus.IconLookCloud", Color(0xFF000000), R.drawable.ic_fg_look_cloud),
+        AppIcon("look_cloud", "str4tus", "app.str4tus.IconLookCloud", Color(0xFF14141C), R.drawable.ic_fg_look_cloud),
         AppIcon("cloud_light", "str4tus, light", "app.str4tus.IconCloudLight", Color(0xFFF4F5F7), R.drawable.ic_fg_cloud_light),
-        AppIcon("cloud_dark", "str4tus, winter", "app.str4tus.IconCloudDark", Color(0xFF000000), R.drawable.ic_fg_look_cloud_winter),
+        AppIcon("cloud_dark", "str4tus, winter", "app.str4tus.IconCloudDark", Color(0xFF14141C), R.drawable.ic_fg_look_cloud_winter),
         AppIcon("cloud_light_winter", "str4tus, winter light", "app.str4tus.IconCloudLightWinter", Color(0xFFF4F5F7), R.drawable.ic_fg_cloud_light_winter),
     )
 

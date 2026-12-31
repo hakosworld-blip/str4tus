@@ -711,15 +711,15 @@ private fun ServerBanner(rt: RuntimeState) {
                     }.padding(horizontal = 16.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (!online) { if (cloud) app.str4tus.ui.components.MiniCloudIcon(22.dp, app.str4tus.ui.components.MiniMood.Rain) else Ico(app.str4tus.ui.theme.Ic.Globe, tint = c.textDim, size = 16.dp); Spacer(Modifier.width(10.dp)); Txt("No internet. Replies go on when it's back.", size = 14.sp, color = c.textDim) }
+                if (!online) { if (cloud) app.str4tus.ui.components.Str4tusMascot(size = 26.dp, mood = app.str4tus.ui.components.CloudMood.Surprised, animate = true, rain = true, lookAround = false) else Ico(app.str4tus.ui.theme.Ic.Globe, tint = c.textDim, size = 16.dp); Spacer(Modifier.width(10.dp)); Txt("No internet. Replies go on when it's back.", size = 14.sp, color = c.textDim) }
                 else if (remoteId.isNotEmpty()) { Spinner(16.dp, stroke = 2.dp); Spacer(Modifier.width(10.dp)); Txt("Reconnecting to ${Graph.devices.active()?.name ?: "the computer"}…", size = 14.sp, color = c.textDim) }
                 else if (lost && rt is RuntimeState.Running && serverSilent) { Spinner(16.dp, stroke = 2.dp); Spacer(Modifier.width(10.dp)); Txt("The local server isn't answering. Tap for its log", size = 14.sp, color = c.textDim) }
                 else if (lost && rt is RuntimeState.Running) { Spinner(16.dp, stroke = 2.dp); Spacer(Modifier.width(10.dp)); Txt("Server works, updates reconnecting…", size = 14.sp, color = c.textDim) }
                 else when (rt) {
                     is RuntimeState.Starting -> { Spinner(16.dp, stroke = 2.dp); Spacer(Modifier.width(10.dp)); Txt("Starting local server…", size = 14.sp) }
-                    is RuntimeState.Crashed -> { if (cloud) { app.str4tus.ui.components.MiniCloudIcon(22.dp, app.str4tus.ui.components.MiniMood.Rain); Spacer(Modifier.width(10.dp)) }; Txt(if (phantom) "Android keeps stopping the server. Tap and turn on “Disable child process restrictions”" else "Server crashed. Tap to restart", size = 14.sp, color = c.danger) }
+                    is RuntimeState.Crashed -> { if (cloud) { app.str4tus.ui.components.Str4tusMascot(size = 26.dp, mood = app.str4tus.ui.components.CloudMood.Surprised, animate = true, rain = true, lookAround = false); Spacer(Modifier.width(10.dp)) }; Txt(if (phantom) "Android keeps stopping the server. Tap and turn on “Disable child process restrictions”" else "Server crashed. Tap to restart", size = 14.sp, color = c.danger) }
                     else -> if (!Graph.paths.localSupported) Txt("This phone can't run OpenCode. Tap to connect a computer", size = 14.sp, color = c.textDim)
-                        else { if (cloud) { app.str4tus.ui.components.MiniCloudIcon(22.dp, app.str4tus.ui.components.MiniMood.Sleep); Spacer(Modifier.width(10.dp)) }; Txt("Server stopped. Tap to start", size = 14.sp, color = c.textDim) }
+                        else { if (cloud) { app.str4tus.ui.components.Str4tusMascot(size = 26.dp, mood = app.str4tus.ui.components.CloudMood.Sleep, animate = true, rain = false, lookAround = false); Spacer(Modifier.width(10.dp)) }; Txt("Server stopped. Tap to start", size = 14.sp, color = c.textDim) }
                 }
             }
         }

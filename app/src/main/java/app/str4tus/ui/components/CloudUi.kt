@@ -74,93 +74,35 @@ import kotlin.math.sin
 internal const val CW = 748f
 internal const val CH = 428f
 private val WHITE = Color(0xFFFFFFFF)
-private val GREY = Color(0xFFBABABC)
+private val GREY = S_ICE
 internal val INK = Color(0xFF18181A)
 
 enum class CloudMood { Idle, Happy, Angry, Sleep, Love, Wink, Surprised, Dizzy, Drowsy }
 
 /**
- * A cloud in a box [w] wide (height by proportion), top left corner at [x], [y].
+ * The str4tus pixel cloud in a box [w] wide, top left corner at [x], [y].
  * [eyeDx] is a sideways glance (share of width), [blink] 0..1 how closed the eyes are.
+ * Drawn from the same pixel grid as the logo (Str4tusMascot.kt), snapped to whole cells.
  */
 internal fun DrawScope.drawIconCloud(
     x: Float, y: Float, w: Float, mood: CloudMood, eyeDx: Float, blink: Float, eye: Color,
     eyeDy: Float = 0f, outline: Color? = null, body: Color = WHITE, shade: Color = GREY,
 ) {
-    val k = w / CW
-    // start on a whole pixel and size the blocks from it: when moving, the cloud shifts as a whole
-    // instead of rearranging a pixel here and there
-    val x0r = x.roundToInt(); val y0r = y.roundToInt()
-    fun sx(v: Float) = (x0r + (v * k).roundToInt()).toFloat()
-    fun sy(v: Float) = (y0r + (v * k).roundToInt()).toFloat()
-    fun r(x0: Float, y0: Float, x1: Float, y1: Float, col: Color) =
-        drawRect(col, Offset(sx(x0), sy(y0)), Size(sx(x1) - sx(x0), sy(y1) - sy(y0)))
-    // on a light background: a dark outline around the cloud
-    // the body is one shape, not a top block on a bottom one: two rectangles got their edges smoothed apart
-    // while it shook or tilted, and a thin seam showed where they met (reported in the chat)
-    fun shape(o: Float, col: Color) = drawPath(
-        androidx.compose.ui.graphics.Path().apply {
-            moveTo(sx(-o), sy(113f - o)); lineTo(sx(152f - o), sy(113f - o)); lineTo(sx(152f - o), sy(-o))
-            lineTo(sx(635f + o), sy(-o)); lineTo(sx(635f + o), sy(113f - o)); lineTo(sx(CW + o), sy(113f - o))
-            lineTo(sx(CW + o), sy(CH + o)); lineTo(sx(-o), sy(CH + o)); close()
-        },
-        col,
+    val cell = floor(w / 32f).coerceAtLeast(1f)
+    drawStr4tusArt(
+        x = x.roundToInt().toFloat(),
+        y = y.roundToInt().toFloat(),
+        cell = cell,
+        mood = mood,
+        blink = blink > 0.5f,
+        lookDx = (eyeDx * 32f).roundToInt().coerceIn(-1, 1),
+        lookDy = (eyeDy * 32f).roundToInt().coerceIn(-1, 1),
+        rainPhase = -1,
+        sparkles = false,
+        outlineColor = outline ?: S_NAVY,
+        bodyColor = body,
+        shadeDark = shade,
     )
-    if (outline != null) shape(22f, outline)
-    shape(0f, body)
-    r(565f, 0f, 635f, 113f, shade)
-    r(635f, 113f, 704f, 193f, shade)
-    r(0f, 213f, 62f, CH, shade)
-    r(62f, 333f, 127f, CH, shade)
-
-    val ew = 68f; val eh = 198f; val top = 110f + eyeDy * CW
-    val dx = eyeDx * CW
-    listOf(245f, 430f).forEachIndexed { i, ex0 ->
-        val ex = ex0 + if (mood == CloudMood.Idle || mood == CloudMood.Wink || mood == CloudMood.Surprised) dx else 0f
-        when (mood) {
-            CloudMood.Idle -> {
-                val h = (eh * (1f - blink)).coerceAtLeast(26f)
-                r(ex, top + eh - h, ex + ew, top + eh, eye)
-            }
-            // joy: a "^" of three blocks
-            CloudMood.Happy -> {
-                r(ex - 34f, top + 120f, ex + 4f, top + 158f, eye)
-                r(ex + 4f, top + 82f, ex + ew - 4f, top + 120f, eye)
-                r(ex + ew - 4f, top + 120f, ex + ew + 34f, top + 158f, eye)
-            }
-            // anger: the eye is lower, with a slanted stepped brow toward the nose
-            CloudMood.Angry -> {
-                r(ex, top + 80f, ex + ew, top + eh, eye)
-                val inner = if (i == 0) ex + ew - 34f else ex
-                r(inner, top + 40f, inner + 34f, top + 80f, eye)
-                r(if (i == 0) ex else ex + 34f, top + 80f, if (i == 0) ex + 34f else ex + ew, top + 110f, body)
-            }
-            CloudMood.Sleep -> r(ex - 10f, top + eh - 34f, ex + ew + 10f, top + eh, eye)
-            // being petted: "^" and lilac cheeks under the eyes
-            CloudMood.Love -> {
-                r(ex - 34f, top + 120f, ex + 4f, top + 158f, eye)
-                r(ex + 4f, top + 82f, ex + ew - 4f, top + 120f, eye)
-                r(ex + ew - 4f, top + 120f, ex + ew + 34f, top + 158f, eye)
-                val cx = if (i == 0) ex - 70f else ex + ew + 10f
-                r(cx, top + eh - 6f, cx + 60f, top + eh + 30f, Color(LILAC))
-            }
-            // wink: left "^", right open
-            CloudMood.Wink -> if (i == 0) {
-                r(ex - 34f, top + 120f, ex + 4f, top + 158f, eye)
-                r(ex + 4f, top + 82f, ex + ew - 4f, top + 120f, eye)
-                r(ex + ew - 4f, top + 120f, ex + ew + 34f, top + 158f, eye)
-            } else r(ex, top, ex + ew, top + eh, eye)
-            // woke up with a jolt: eyes wider and higher
-            CloudMood.Surprised -> r(ex - 14f, top - 34f, ex + ew + 14f, top + eh, eye)
-            // dizzy: an "x" of five blocks
-            CloudMood.Dizzy -> {
-                val b = 36f; val gx = ex + ew / 2 - b * 1.5f; val gy = top + 50f
-                listOf(0 to 0, 2 to 0, 1 to 1, 0 to 2, 2 to 2).forEach { (a, bb) -> r(gx + a * b, gy + bb * b, gx + (a + 1) * b, gy + (bb + 1) * b, eye) }
-            }
-            // drowsy: eyelids half down
-            CloudMood.Drowsy -> r(ex + dx, top + eh * 0.55f, ex + dx + ew, top + eh, eye)
-        }
-    }
 }
 
 /**
@@ -557,10 +499,10 @@ fun PixelCloud(modifier: Modifier, thinking: Boolean = false, interactive: Boole
         val bob = idleMotion?.bob ?: 0f
         val w = minOf(size.width * 0.9f, size.height * 0.85f * CW / CH)
         val k = w / CW
-        val step = floor(26f * k).coerceAtLeast(1f)          // the cloud's "pixel"
-        val lift = if (mood == CloudMood.Sleep) 0f else bob * step * 1.5f
+        val step = floor(w / 32f).coerceAtLeast(1f)          // one art pixel, a whole number of screen pixels
+        val lift = if (mood == CloudMood.Sleep) 0f else (bob * 2f).roundToInt() * step
         val x = (size.width - w) / 2
-        val y = (size.height - CH * k) / 2 + step * 0.75f - lift
+        val y = (size.height - 21f * step) / 2 + step * 0.5f - lift
         // at night or on low battery it's drowsy, but not while you type to it
         val shown = if (mood == CloudMood.Idle && (night || lowBattery) && !watching) CloudMood.Drowsy else mood
         val tl = touchLook
@@ -577,7 +519,7 @@ fun PixelCloud(modifier: Modifier, thinking: Boolean = false, interactive: Boole
             eyeDy = if (tl != null) tl.y * 0.05f else if (listening) 0.07f else down * 0.07f + dartY.value * 0.04f, outline = if (c.isDark) null else INK,
         )
 
-        val bottom = y + CH * k
+        val bottom = y + 21f * step
         if (thinking) for (i in 0..3) {
             val s = (frame + i * 3) % 6
             if (s < 5) drawRect(GREY.copy(alpha = 1f - s * 0.18f), Offset(x + (110f + i * 170f) * k, bottom + (s * 1.4f + 0.6f) * step), Size(step, step * 1.6f))
@@ -860,99 +802,24 @@ private class IntroArt(val mid: ImageBitmap, val left: ImageBitmap, val right: I
     }
 }
 
-/**
- * The str4tus splash, a pixel-art night sky: stars blink, two clouds drift in from the sides, the middle
- * cloud appears from left to right, the little cloud steps down and lands on it, blinks and looks around,
- * the letters "str4tus" pop up one by one, the cloud cheers. On exit the clouds part and drift away.
- */
+/** The str4tus animated splash: pixel wordmark and the pixel mascot bobbing, blinking and raining. */
 @Composable
 internal fun CloudIntro(t: Float, exit: Float = 0f) {
-    val c = Oc.c
-    val sky = c.bg.toArgb()
-    val art = remember(sky, c.isDark) { IntroArt.paint(sky, c.isDark) }
-    Canvas(Modifier.fillMaxSize()) {
-        // exit: the background dissolves, the home screen is already underneath
-        val e = exit.coerceIn(0f, 1f).let { it * it * (3 - 2 * it) }
-        val a = 1f - e
-        drawRect(c.bg.copy(alpha = a))
-        val px = floor(size.width / 100f).coerceAtLeast(2f)
-        fun snap(v: Float) = floor(v / px) * px
-        fun blit(img: ImageBitmap, x: Float, y: Float, cols: Int = img.width, from: Int = 0, alpha: Float = a) {
-            if (cols <= 0) return
-            drawImage(img, IntOffset(from, 0), IntSize(cols, img.height), IntOffset(x.roundToInt(), y.roundToInt()),
-                IntSize((cols * px).roundToInt(), (img.height * px).roundToInt()), alpha = alpha, filterQuality = FilterQuality.None)
-        }
-
-        // stars: single pixels, each blinking on its own beat, in steps (no glow)
-        val beat = (t * 36f).toInt()
-        art.stars.forEachIndexed { i, s ->
-            if ((beat + i * 5) % 9 > 1) drawRect(c.textDim.copy(alpha = a * (if (i % 3 == 0) 0.9f else 0.45f)), Offset(snap(s.x * size.width), snap(s.y * size.height)), Size(px, px))
-        }
-
-        // the side clouds slide in whole pixels at a time, and back out on exit
-        val slide = (t / 0.5f).coerceIn(0f, 1f).let { it * it * (3 - 2 * it) }
-        val sw = art.left.width * px
-        val lRest = -sw * 0.22f; val lOut = -sw
-        val rRest = size.width - sw * 0.78f; val rOut = size.width
-        blit(art.left, snap(lOut + (lRest - lOut) * slide + (lOut - lRest) * e), snap(size.height * 0.15f))
-        blit(art.right, snap(rOut + (rRest - rOut) * slide + (rOut - rRest) * e), snap(size.height * 0.7f))
-
-        // the middle cloud: columns open from left to right during the first 40%, then it parts on exit
-        val gw = art.mid.width; val gh = art.mid.height
-        val x0 = snap((size.width - gw * px) / 2)
-        val top = snap(size.height * 0.36f)
-        if (e == 0f) blit(art.mid, x0, top, ((t / 0.4f).coerceIn(0f, 1f) * gw).toInt())
-        else {
-            val half = gw / 2
-            val shift = e * size.width * 0.7f
-            blit(art.mid, x0 - shift, top, half)
-            blit(art.mid, x0 + half * px + shift, top, gw - half, half)
-        }
-
-        // the little cloud steps down and lands on the middle cloud
-        val w = size.width * 0.34f
-        val k = w / CW
-        val step = floor(26f * k)
-        // it starts where the system launch screen's cloud was (centered)
-        val fall = (t / 0.4f).coerceIn(0f, 1f).let { it * it * (3 - 2 * it) }
-        val bounce = if (t in 0.43f..0.48f) 1 else 0
-        val mood = if (t > 0.82f) CloudMood.Happy else CloudMood.Idle
-        val blink = if (t in 0.56f..0.6f) 1f else 0f
-        val eyeDx = if (t in 0.62f..0.69f) -0.04f else if (t in 0.69f..0.76f) 0.04f else 0f
-        // by the end of the exit it's where the home screen cloud is, and melts on top of it
-        val wHome = size.width * 0.295f
-        val wNow = w + (wHome - w) * e
-        val yLand = top + art.landRow * px - CH * k * 0.55f
-        val ySplash = size.height * 0.5f - CH * k / 2
-        val yStart = ySplash + floor((yLand - ySplash) * fall / step) * step + bounce * step
-        val yHome = size.height * 0.375f - CH * (wHome / CW) / 2
-        val yNow = yStart + (yHome - yStart) * e
-        val mAlpha = if (e > 0.8f) 1f - (e - 0.8f) / 0.2f else 1f
-        if (mAlpha > 0f) {
-            val layer = androidx.compose.ui.geometry.Rect(0f, 0f, size.width, size.height)
-            drawContext.canvas.saveLayer(layer, androidx.compose.ui.graphics.Paint().apply { alpha = mAlpha })
-            drawIconCloud((size.width - wNow) / 2, yNow, wNow, if (e > 0f) CloudMood.Idle else mood, eyeDx, blink, c.bg)
-            drawContext.canvas.restore()
-        }
-
-        val word = "str4tus"
-        val shown = ((t - 0.5f) / 0.3f).coerceIn(0f, 1f) * word.length
-        val wa = (1f - e * 2f).coerceIn(0f, 1f)
-        if (wa > 0f) drawPixelWord(word, snap((size.width - wordWidth(word) * px) / 2), top + (gh + 2) * px + e * 60f, px, shown, c.text.copy(alpha = wa), c.accent.copy(alpha = wa))
-    }
+    Str4tusPixelSplash(t, exit)
 }
 
 // ---------- agent work: the little icon cloud is busy with something ----------
 
-// the icon cloud on a 12 × 7 grid: W white, G grey, E eye
+// the little pixel mascot on a 12 × 8 grid: W white, G ice shade, E eye
 private val MINI = listOf(
-    "..WWWWWWWG..",
-    "..WWWWWWWG..",
-    "WWWWEWWEWWGW",
-    "GWWWEWWEWWWW",
-    "GWWWEWWEWWWW",
-    "GGWWWWWWWWWW",
-    "GGWWWWWWWWWW",
+    "...WWWWWW...",
+    ".WWWWWWWWWW.",
+    "WWWWWWWWWWWW",
+    "WWWWWWWWWWGG",
+    "WWWWWWWWWWGG",
+    ".WWWWWWWWGG.",
+    "..WWWWWWWW..",
+    "..WW....WW..",
 )
 
 /** Mini cloud colors: white on the background in the dark theme, dark with white eyes in the light one. */
@@ -961,8 +828,8 @@ private class MiniInk(val body: Color, val grey: Color, val eye: Color, val acce
 @Composable
 private fun miniInk(): MiniInk {
     val c = Oc.c
-    return if (c.isDark) MiniInk(Color(0xFFF1F3F7), GREY, c.bg, Color(0xFF8FA6CC), Color(LILAC), c.textDim)
-    else MiniInk(INK, Color(0xFF6B6B70), Color.White, Color(0xFF4C618B), Color(0xFF7270C8), c.textDim)
+    return if (c.isDark) MiniInk(S_WHITE, S_ICE, c.bg, S_DROP, S_PINK, c.textDim)
+    else MiniInk(INK, Color(0xFF7C93B5), Color.White, S_DROP, S_PINK_DEEP, c.textDim)
 }
 
 /**
@@ -1120,13 +987,10 @@ fun CloudOutcomeGlyph(ok: Boolean, size: androidx.compose.ui.unit.Dp) {
     }
 }
 
-/** A still mini cloud: the icon instead of the asterisk next to "Thinking". */
+/** A still mini cloud: the pixel mascot instead of the asterisk next to "Thinking". */
 @Composable
 fun MiniCloudIcon(size: androidx.compose.ui.unit.Dp) {
-    val ink = miniInk()
-    Canvas(Modifier.size(width = size, height = size * 7f / 12f)) {
-        drawMini(ink, 0, 0, this.size.width / 12f)
-    }
+    Str4tusMascot(size = size, animate = false, rain = false)
 }
 
 /** What the little cloud in an empty screen or an error is doing: only its eyes and a few pixels around it move. */
@@ -1141,52 +1005,22 @@ enum class MiniMood {
     Sleep,
 }
 
-/** The mini cloud with a reaction; the body never changes, only the eyes and the pixels around it. */
+/** The mini cloud with a reaction: the reusable pixel mascot with a mood. */
 @Composable
 fun MiniCloudIcon(size: androidx.compose.ui.unit.Dp, mood: MiniMood) {
-    val ink = miniInk()
-    val motion = app.str4tus.ui.theme.rememberMotionEnabled()
-    var tick by remember { mutableIntStateOf(0) }
-    if (motion) app.str4tus.ui.theme.WhileStarted(mood) { while (true) { kotlinx.coroutines.delay(if (mood == MiniMood.Rain) 130L else 160L); tick++ } }
-    // the body is 12 × 7 cells; rain needs 3 rows below it, the "z" 3 rows above
-    val rows = when (mood) { MiniMood.Rain, MiniMood.Sleep -> 10f; else -> 7f }
-    Canvas(Modifier.size(width = size, height = size * rows / 12f)) {
-        // whole pixels: with 7.5 px a cell the seams between them showed as a grid
-        val px = (this.size.width / 12f).let { if (it >= 4f) kotlin.math.floor(it) else it }
-        val t = tick
-        when (mood) {
-            MiniMood.Idle -> {
-                val cyc = t % 44
-                val dx = when (cyc) { in 12..18 -> -1; in 28..34 -> 1; else -> 0 }
-                drawMini(ink, 0, 0, px, eyeDx = dx, eyes = if (cyc == 22 || cyc == 40) 1 else 3)
-            }
-            MiniMood.Search -> {
-                val seq = intArrayOf(-1, -1, -1, -1, 0, 1, 1, 1, 1, 0)
-                drawMini(ink, 0, 0, px, eyeDx = seq[(t / 2) % seq.size])
-            }
-            MiniMood.Rain -> {
-                drawMini(ink, 0, 0, px, eyes = 2)
-                // three drops, each falling its own way down the three rows under the cloud
-                for (i in 0 until 3) {
-                    val y = 7 + (t + i * 3) % 4
-                    if (y < 10) cell(3 + i * 3, y, px, ink.accent)
-                }
-            }
-            MiniMood.Sleep -> {
-                drawMini(ink, 0, 3, px, eyes = 1)
-                // a pixel "z" above its right side, there for a while, then gone for a breath
-                if ((t / 4) % 3 != 2) {
-                    cell(9, 0, px, ink.dim, w = 3); cell(10, 1, px, ink.dim); cell(9, 2, px, ink.dim, w = 3)
-                }
-            }
-        }
-    }
+    Str4tusMascot(
+        size = size,
+        mood = mood.toCloudMood(),
+        animate = true,
+        rain = mood == MiniMood.Rain,
+        lookAround = mood == MiniMood.Search,
+    )
 }
 
 // ---------- anonymous chat ----------
 
 /**
- * A ghost cloud for anonymous chat: a transparent body, only a dashed outline and white eyes.
+ * A ghost cloud for anonymous chat: only the new mascot's outline and eyes.
  * [active] means anonymous mode is on: the outline is brighter. [blinks] blinks (not in the header button).
  * In the light theme the eyes are dark, otherwise they're invisible.
  */
@@ -1195,30 +1029,13 @@ fun GhostCloud(size: androidx.compose.ui.unit.Dp, active: Boolean = true, eyesLo
     val c = Oc.c
     val line = if (active) c.text else c.textDim
     val eye = if (c.isDark) Color.White else c.text
-    val t = rememberInfiniteTransition(label = "ghost")
-    val blinkT by t.animateFloat(0f, 1f, infiniteRepeatable(keyframes { durationMillis = 5200; 0f at 0; 0f at 4900; 1f at 4980; 1f at 5080; 0f at 5160 }), label = "gblink")
-    Canvas(Modifier.size(width = size, height = size * CH / CW)) {
-        val k = this.size.width / CW
-        val sw = (this.size.width / 22f).coerceAtLeast(1.5f)
-        val inset = sw / 2
-        fun X(v: Float) = v * k
-        // the icon cloud's outline as one path, pixel by pixel, stroked
-        val p = androidx.compose.ui.graphics.Path()
-        p.moveTo(inset, X(113f))
-        p.lineTo(X(152f), X(113f))
-        p.lineTo(X(152f), inset)
-        p.lineTo(X(635f), inset)
-        p.lineTo(X(635f), X(113f))
-        p.lineTo(this.size.width - inset, X(113f))
-        p.lineTo(this.size.width - inset, this.size.height - inset)
-        p.lineTo(inset, this.size.height - inset)
-        p.close()
-        val dash = sw * 1.6f
-        drawPath(p, line, style = androidx.compose.ui.graphics.drawscope.Stroke(sw, join = androidx.compose.ui.graphics.StrokeJoin.Miter,
-            pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(dash, dash * 0.8f))))
-        val ew = X(68f); val eh = X(198f) * (if (blinks && blinkT > 0.5f) 0.15f else 1f)
-        val dx = if (eyesLook) X(20f) else 0f
-        for (ex in floatArrayOf(245f, 430f)) drawRect(eye, Offset(X(ex) + dx, X(110f) + X(198f) - eh), Size(ew, eh))
+    val motion = app.str4tus.ui.theme.rememberMotionEnabled()
+    var tick by remember { mutableIntStateOf(0) }
+    if (motion && blinks) app.str4tus.ui.theme.WhileStarted(blinks) { while (true) { delay(120L); tick++ } }
+    val blink = motion && blinks && (tick % 36 == 31 || tick % 36 == 32)
+    Canvas(Modifier.size(width = size, height = size * 21f / 32f)) {
+        val cell = floor(this.size.width / 32f).coerceAtLeast(1f)
+        drawStr4tusGhost(cell, line, eye, if (eyesLook) 1 else 0, blink)
     }
 }
 
