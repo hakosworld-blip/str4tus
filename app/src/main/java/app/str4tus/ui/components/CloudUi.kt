@@ -88,7 +88,7 @@ internal fun DrawScope.drawIconCloud(
     x: Float, y: Float, w: Float, mood: CloudMood, eyeDx: Float, blink: Float, eye: Color,
     eyeDy: Float = 0f, outline: Color? = null, body: Color = WHITE, shade: Color = GREY,
 ) {
-    val cell = floor(w / 32f).coerceAtLeast(1f)
+    val cell = floor(w / 38f).coerceAtLeast(1f)
     drawStr4tusArt(
         x = x.roundToInt().toFloat(),
         y = y.roundToInt().toFloat(),
@@ -499,10 +499,10 @@ fun PixelCloud(modifier: Modifier, thinking: Boolean = false, interactive: Boole
         val bob = idleMotion?.bob ?: 0f
         val w = minOf(size.width * 0.9f, size.height * 0.85f * CW / CH)
         val k = w / CW
-        val step = floor(w / 32f).coerceAtLeast(1f)          // one art pixel, a whole number of screen pixels
+        val step = floor(w / 38f).coerceAtLeast(1f)          // one art pixel, a whole number of screen pixels
         val lift = if (mood == CloudMood.Sleep) 0f else (bob * 2f).roundToInt() * step
         val x = (size.width - w) / 2
-        val y = (size.height - 21f * step) / 2 + step * 0.5f - lift
+        val y = (size.height - 22f * step) / 2 + step * 0.5f - lift
         // at night or on low battery it's drowsy, but not while you type to it
         val shown = if (mood == CloudMood.Idle && (night || lowBattery) && !watching) CloudMood.Drowsy else mood
         val tl = touchLook
@@ -519,7 +519,7 @@ fun PixelCloud(modifier: Modifier, thinking: Boolean = false, interactive: Boole
             eyeDy = if (tl != null) tl.y * 0.05f else if (listening) 0.07f else down * 0.07f + dartY.value * 0.04f, outline = if (c.isDark) null else INK,
         )
 
-        val bottom = y + 21f * step
+        val bottom = y + 22f * step
         if (thinking) for (i in 0..3) {
             val s = (frame + i * 3) % 6
             if (s < 5) drawRect(GREY.copy(alpha = 1f - s * 0.18f), Offset(x + (110f + i * 170f) * k, bottom + (s * 1.4f + 0.6f) * step), Size(step, step * 1.6f))
@@ -1033,8 +1033,8 @@ fun GhostCloud(size: androidx.compose.ui.unit.Dp, active: Boolean = true, eyesLo
     var tick by remember { mutableIntStateOf(0) }
     if (motion && blinks) app.str4tus.ui.theme.WhileStarted(blinks) { while (true) { delay(120L); tick++ } }
     val blink = motion && blinks && (tick % 36 == 31 || tick % 36 == 32)
-    Canvas(Modifier.size(width = size, height = size * 21f / 32f)) {
-        val cell = floor(this.size.width / 32f).coerceAtLeast(1f)
+    Canvas(Modifier.size(width = size, height = size * 22f / 38f)) {
+        val cell = floor(this.size.width / 38f).coerceAtLeast(1f)
         drawStr4tusGhost(cell, line, eye, if (eyesLook) 1 else 0, blink)
     }
 }

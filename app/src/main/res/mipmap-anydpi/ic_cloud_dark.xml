@@ -3,6 +3,6 @@
      plain cloud: launchers that redraw the silhouette made the hat a lump -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/ic_bg_look_cloud_winter" />
-    <foreground android:drawable="@drawable/ic_fg_look_cloud_winter" />
-    <monochrome android:drawable="@drawable/ic_mono_look_cloud" />
+    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+    <monochrome android:drawable="@mipmap/ic_launcher_monochrome" />
 </adaptive-icon>
