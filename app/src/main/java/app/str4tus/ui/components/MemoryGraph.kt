@@ -464,6 +464,50 @@ fun MemoryGraphView(
     }
     val city = remember(graph) { graph?.let { CityLayout(it) } }
     val art = remember(city, colors.bg, colors.line, colors.accent, colors.text) { city?.let { paintCity(it, colors) } }
+    val dens = androidx.compose.ui.platform.LocalDensity.current.density
+    // names are laid out and placed in a derived state read only while drawing: a pan, pinch or a new
+    // selection recomputes the list in the draw phase and never recomposes the screen. The font size
+    // changes in 10% steps and facts show from 1.4x on, so most zoom moves keep the same names.
+    val placedState = remember(graph, city, size, dens, colors, labels, measurer) {
+        androidx.compose.runtime.derivedStateOf {
+            val g = graph; val lay = city
+            if (g == null || lay == null) emptyList() else {
+                val z = scale
+                val f = (z / 0.6f).coerceAtMost(1f).let { (it * 10).roundToInt() / 10f }.coerceAtLeast(0.1f)
+                val zoomedIn = z > 1.4f
+                val sel = if (selected in g.nodes.indices) selected else -1
+                val lit = if (sel >= 0) g.neighbours(sel) else emptyList()
+                val cxBase = size.width / 2f; val cyBase = size.height / 2f
+                val taken = ArrayList<Rect>()
+                val out = ArrayList<CityLabel>(g.nodes.size)
+                val order = g.nodes.indices.sortedBy { i -> when { i == sel -> 0; i in lit -> 1; g.nodes[i].kind < 2 -> 2; else -> 3 } }
+                for (i in order) {
+                    val n = g.nodes[i]
+                    if (!(n.kind < 2 || i in lit || zoomedIn || n.born > 0)) continue
+                    val sx = cxBase + lay.midX[i] * z
+                    val sy = cyBase + lay.base[i] * z + 3f * z.coerceAtMost(1f)
+                    val big = i == sel
+                    val key = (i.toLong() shl 8) or ((f * 10).toLong() shl 1) or (if (big) 1L else 0L)
+                    val t = labels.getOrPut(key) {
+                        measurer.measure(
+                            n.label, TextStyle(fontSize = (if (n.kind == 2) 11 else if (n.kind == 1) 13 else 14).sp * f),
+                            maxLines = if (n.kind == 2 && !big) 1 else 3, overflow = TextOverflow.Ellipsis,
+                            constraints = Constraints(maxWidth = ((if (big) 260 else 170) * dens * f).toInt().coerceAtLeast(10)),
+                        )
+                    }
+                    val box = Rect(sx - t.size.width / 2f - 3f, sy - 1f, sx + t.size.width / 2f + 3f, sy + t.size.height + 1f)
+                    if (taken.any { it.overlaps(box) }) continue
+                    taken += box
+                    out += CityLabel(
+                        t, sx - t.size.width / 2f, sy,
+                        if (n.kind == 2) colors.dim else colors.text,
+                        if (sel >= 0 && i !in lit) 0.3f else 1f,
+                    )
+                }
+                out
+            }
+        }
+    }
 
     fun toWorld(p: Offset) = Offset((p.x - size.width / 2f - pan.x) / scale, (p.y - size.height / 2f - pan.y) / scale)
 
@@ -596,34 +640,19 @@ fun MemoryGraphView(
                     )
                 }
             }
-            // names, in screen space: you and the shelves always, facts when zoomed in or lit
-            val f = (scale / 0.6f).coerceAtMost(1f).let { (it * 10).roundToInt() / 10f }.coerceAtLeast(0.1f)
-            val cx = size.width / 2f + pan.x; val cy = size.height / 2f + pan.y
-            val taken = ArrayList<Rect>()
-            val order = g.nodes.indices.sortedBy { i -> when { i == sel -> 0; i in lit -> 1; g.nodes[i].kind < 2 -> 2; else -> 3 } }
-            order.forEach { i ->
-                val n = g.nodes[i]
-                val show = n.kind < 2 || i in lit || scale > 1.4f || (n.born > 0 && now - n.born < RING_MS)
-                if (!show) return@forEach
-                val sx = cx + lay.midX[i] * scale
-                val sy = cy + lay.base[i] * scale + 3f * scale.coerceAtMost(1f)
-                if (sx < -260 * density || sx > size.width + 260 * density || sy < -60 * density || sy > size.height) return@forEach
-                val big = i == sel
-                val key = (i.toLong() shl 8) or ((f * 10).toLong() shl 1) or (if (big) 1L else 0L)
-                val t = labels.getOrPut(key) {
-                    measurer.measure(
-                        n.label, TextStyle(fontSize = (if (n.kind == 2) 11 else if (n.kind == 1) 13 else 14).sp * f),
-                        maxLines = if (n.kind == 2 && !big) 1 else 3, overflow = TextOverflow.Ellipsis,
-                        constraints = Constraints(maxWidth = ((if (big) 260 else 170) * density * f).toInt().coerceAtLeast(10)),
-                    )
-                }
-                val box = Rect(sx - t.size.width / 2f - 3f, sy - 1f, sx + t.size.width / 2f + 3f, sy + t.size.height + 1f)
-                if (taken.any { it.overlaps(box) }) return@forEach
-                taken += box
-                drawText(t, color = if (n.kind == 2) colors.dim else colors.text, topLeft = Offset(sx - t.size.width / 2f, sy), alpha = (if (sel >= 0 && i !in lit) 0.3f else 1f) * a0)
+            // names, in screen space: placed ahead of time, so this loop only draws and culls
+            val placed = placedState.value
+            val px = pan.x; val py = pan.y
+            for (l in placed) {
+                val sx = l.x + px; val sy = l.y + py
+                if (sx < -260 * density || sx > size.width + 260 * density || sy < -60 * density || sy > size.height) continue
+                drawText(l.text, color = l.color, topLeft = Offset(sx, sy), alpha = l.alpha * a0)
             }
         }
     }
 }
+
+/** A name ready to draw: laid out text, its top-left on screen and its opacity. */
+private class CityLabel(val text: TextLayoutResult, val x: Float, val y: Float, val color: Color, val alpha: Float)
 
 private const val RING_MS = 2400L

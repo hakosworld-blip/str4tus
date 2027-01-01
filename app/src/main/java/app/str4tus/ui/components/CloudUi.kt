@@ -549,34 +549,78 @@ fun PixelCloud(modifier: Modifier, thinking: Boolean = false, interactive: Boole
         holiday?.let { drawOutfit(it, x, y, w, if (c.isDark) null else INK) }
         if (listening) {
             val lv = MascotSignals.level.coerceIn(0f, 1f)
-            listOf(0.6f, 1f, 0.75f).forEachIndexed { i, f ->
+            // three volume bars, heights from a fixed pattern: no list and no Color object per frame
+            for (i in 0 until 3) {
+                val f = when (i) { 0 -> 0.6f; 1 -> 1f; else -> 0.75f }
                 val hgt = floor(step * (1 + (lv * f * 4 + ((frame + i) % 3) * 0.5f)))
-                drawRect(Color(LILAC), Offset(x + w + step * (0.6f + i * 1.6f), y - hgt + step * 2), Size(step, hgt))
+                drawRect(LILAC_INK, Offset(x + w + step * (0.6f + i * 1.6f), y - hgt + step * 2), Size(step, hgt))
             }
         }
-        // particles: hearts and notes float up, sparkles flash around, drops fall, "?" hangs above its head
+        // particles: hearts and notes float up, sparkles flash around, drops fall, "?" hangs above its head.
+        // Plain values and index loops: no Triple, list or iterator per particle per frame.
         val hs = step * 0.8f
-        hearts.forEach { b ->
+        val fall = CH * k * 1.4f
+        for (pi in 0 until hearts.size) {
+            val b = hearts[pi]
+            if (clock < b.born) continue
             val age = ((clock - b.born).toFloat() / b.life).coerceIn(0f, 1f)
-            if (clock < b.born) return@forEach
-            val fall = CH * k * 1.4f
-            val conf = listOf(Color(LILAC), Color(0xFFF2C94C), Color(0xFFF08DB0), Color(0xFF7FD1C7))
-            val (px, py, col) = when (b.kind) {
-                'f' -> Triple(floor(x + b.x * w + kotlin.math.sin(age * 6f + b.x * 9f) * step), floor(y - CH * k * 0.5f + age * fall), (if (c.isDark) Color.White else Color(0xFF8FA8C8)).copy(alpha = 0.75f * (1f - age)))
-                'c' -> Triple(floor(x + b.x * w + kotlin.math.sin(age * 10f + b.x * 31f) * step * 1.5f), floor(y - CH * k * 0.5f + age * fall), conf[((b.x * 997).toInt() and 3)].copy(alpha = 1f - age * age))
-                'l' -> Triple(floor(x + b.x * w + kotlin.math.sin(age * 7f + b.x * 13f) * step * 2f), floor(y - CH * k * 0.4f + age * fall), Color(0xFFE09A4F).copy(alpha = 0.9f * (1f - age)))
-                'b' -> Triple(floor(x - w * 0.4f + age * w * 1.8f), floor(y - step * 4 + kotlin.math.sin(age * 12f) * step * 1.5f), GREY.copy(alpha = if (age < 0.85f) 0.9f else (1f - age) * 6f))
-                'z' -> Triple(floor(x + b.x * w), floor(y - step * 5 - age * step * 2), Color(0xFFF2C94C).copy(alpha = 1f - age * age))
-                's' -> Triple(floor(x + b.x * w - step), floor(y + (if (b.x in 0.3f..0.7f) -step * 3 else CH * k * 0.35f) - age * step * 2), Color(LILAC).copy(alpha = if (age < 0.5f) 1f else 2f - age * 2))
-                'd' -> Triple(floor(x + b.x * w), floor(y + CH * k + age * CH * k * 0.9f), GREY.copy(alpha = 1f - age))
-                'q' -> Triple(floor(x + b.x * w), floor(y - step * 6), Color(LILAC).copy(alpha = if (age < 0.8f) 1f else 5f - age * 5))
-                else -> Triple(floor(x + b.x * w + kotlin.math.sin(age * 9f + b.x * 20f) * step), floor(y - step - age * CH * k * 0.9f), (if (b.kind == 'n') GREY else Color(LILAC)).copy(alpha = 1f - age * age))
+            val bx = b.x
+            val px: Float; val py: Float; val col: Color
+            when (b.kind) {
+                'f' -> {
+                    px = floor(x + bx * w + sin(age * 6f + bx * 9f) * step)
+                    py = floor(y - CH * k * 0.5f + age * fall)
+                    col = (if (c.isDark) SNOW_WHITE else SNOW_LIGHT).copy(alpha = 0.75f * (1f - age))
+                }
+                'c' -> {
+                    px = floor(x + bx * w + sin(age * 10f + bx * 31f) * step * 1.5f)
+                    py = floor(y - CH * k * 0.5f + age * fall)
+                    col = CONFETTI[((bx * 997).toInt() and 3)].copy(alpha = 1f - age * age)
+                }
+                'l' -> {
+                    px = floor(x + bx * w + sin(age * 7f + bx * 13f) * step * 2f)
+                    py = floor(y - CH * k * 0.4f + age * fall)
+                    col = LEAF_INK.copy(alpha = 0.9f * (1f - age))
+                }
+                'b' -> {
+                    px = floor(x - w * 0.4f + age * w * 1.8f)
+                    py = floor(y - step * 4 + sin(age * 12f) * step * 1.5f)
+                    col = GREY.copy(alpha = if (age < 0.85f) 0.9f else (1f - age) * 6f)
+                }
+                'z' -> {
+                    px = floor(x + bx * w)
+                    py = floor(y - step * 5 - age * step * 2)
+                    col = GOLD_INK.copy(alpha = 1f - age * age)
+                }
+                's' -> {
+                    px = floor(x + bx * w - step)
+                    py = floor(y + (if (bx in 0.3f..0.7f) -step * 3 else CH * k * 0.35f) - age * step * 2)
+                    col = LILAC_INK.copy(alpha = if (age < 0.5f) 1f else 2f - age * 2)
+                }
+                'd' -> {
+                    px = floor(x + bx * w)
+                    py = floor(y + CH * k + age * CH * k * 0.9f)
+                    col = GREY.copy(alpha = 1f - age)
+                }
+                'q' -> {
+                    px = floor(x + bx * w)
+                    py = floor(y - step * 6)
+                    col = LILAC_INK.copy(alpha = if (age < 0.8f) 1f else 5f - age * 5)
+                }
+                else -> {
+                    px = floor(x + bx * w + sin(age * 9f + bx * 20f) * step)
+                    py = floor(y - step - age * CH * k * 0.9f)
+                    col = (if (b.kind == 'n') GREY else LILAC_INK).copy(alpha = 1f - age * age)
+                }
             }
             val pic = when (b.kind) {
                 'n' -> NOTE; 's' -> STAR; 'd' -> DROP; 'q' -> QUESTION; 'f' -> FLAKE; 'c' -> if ((clock / 150) % 2 == 0L) CONF_A else CONF_B
                 'l' -> LEAF; 'b' -> if ((clock / 120) % 2 == 0L) BAT_A else BAT_B; 'z' -> BOLT; else -> HEART
             }
-            pic.forEachIndexed { r, row -> row.forEachIndexed { cI, ch -> if (ch == 'x') drawRect(col, Offset(px + cI * hs, py + r * hs), Size(hs, hs)) } }
+            for (r in pic.indices) {
+                val row = pic[r]
+                for (cI in row.indices) if (row[cI] == 'x') drawRect(col, Offset(px + cI * hs, py + r * hs), Size(hs, hs))
+            }
         }
     }
 }
@@ -610,6 +654,13 @@ private val SLEEP_Z = listOf(
 
 // lilac for the mascot's sparks and hearts
 private const val LILAC = 0xFF9F9DF2.toInt()
+// particle colors made once, not every frame
+private val LILAC_INK = Color(LILAC)
+private val GOLD_INK = Color(0xFFF2C94C)
+private val LEAF_INK = Color(0xFFE09A4F)
+private val SNOW_WHITE = Color.White
+private val SNOW_LIGHT = Color(0xFF8FA8C8)
+private val CONFETTI = arrayOf(LILAC_INK, GOLD_INK, Color(0xFFF08DB0), Color(0xFF7FD1C7))
 
 private fun mix(a: Int, b: Int, k: Float): Int {
     fun ch(s: Int) = (((a shr s) and 255) * (1 - k) + ((b shr s) and 255) * k).roundToInt()
