@@ -47,6 +47,10 @@ str4tus runs a full OpenCode server on your Android phone. It unpacks Ubuntu 24.
 
 **Charts and pictures.** Ask for a graph of your numbers or a drawing: line, bar and pie charts, math plots and SVG pictures are drawn right in the reply, with a small animation while they're being written.
 
+[![Architecture diagram of hakosworld-blip/str4tus](https://gitdiagram.com/hakosworld-blip/str4tus/diagram.png)](https://gitdiagram.com/hakosworld-blip/str4tus?utm_source=readme&utm_medium=picture)
+
+[![Architecture diagram of hakosworld-blip/str4tus](https://gitdiagram.com/hakosworld-blip/str4tus/diagram.png)](https://gitdiagram.com/hakosworld-blip/str4tus?utm_source=readme&utm_medium=picture)
+
 **It uses the phone.** With the free Shizuku app the agent can run commands with the rights of ADB, read the screen and tap in other apps. Off by default; you allow every command that changes something, and the screen for one task at a time. If you don't want the questions, there is a switch for that. Your downloads, photos and documents can be opened to it too, with Android's own permission.
 
 **Pictures.** Ask for a photo, a logo or a wallpaper: Pollinations draws them for free, or your own Google, OpenAI or OpenRouter key does.
