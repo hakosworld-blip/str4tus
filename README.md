@@ -30,6 +30,99 @@ str4tus runs a full OpenCode server on your Android phone. It unpacks Ubuntu 24.
   <img src="docs/readme/chess.webp" width="24%" alt="Chess with the cloud while the agent works">
 </p>
 
+```mermaid
+flowchart TD
+
+subgraph group_app_entry_and_runtime["App entry and runtime"]
+  node_main_activity["Main activity<br/>[MainActivity.kt]"]
+  node_navigation["Navigation<br/>[Nav.kt]"]
+  node_runtime_controller["Runtime controller"]
+  node_runtime_downloader["Runtime downloader<br/>[Downloader.kt]"]
+  node_workspace_storage["Workspace storage<br/>[Storage.kt]"]
+  node_server_service["Server service<br/>[ServerService.kt]"]
+  node_opencode_api["OpenCode API<br/>[OpenCodeApi.kt]"]
+end
+
+subgraph group_chat["Chat"]
+  node_home_screen["Home screen<br/>[HomeScreen.kt]"]
+  node_chat_screen["Chat screen<br/>[ChatScreen.kt]"]
+  node_message_composer["Message composer<br/>[Composer.kt]"]
+  node_chat_state["Chat state<br/>[Chat.kt]"]
+  node_chat_hub["Chat hub<br/>[ChatHub.kt]"]
+  node_message_renderer["Message renderer<br/>[Messages.kt]"]
+end
+
+subgraph group_agent_capabilities["Agent capabilities"]
+  node_agent_teams["Agent teams<br/>[Team.kt]"]
+  node_github_integration["GitHub integration<br/>[GitHub.kt]"]
+  node_web_search["Web search<br/>[Search.kt]"]
+  node_agent_memory["Agent memory<br/>[Memory.kt]"]
+  node_phone_bridge["Phone bridge<br/>[PhoneBridge.kt]"]
+end
+
+subgraph group_workspace_and_configuration["Workspace and configuration"]
+  node_file_browser["File browser<br/>[Files.kt]"]
+  node_custom_providers["Custom providers<br/>[CustomProviders.kt]"]
+  node_mega_search["Mega search<br/>[MegaSearch.kt]"]
+end
+
+node_phone_user(("Phone user"))
+
+node_phone_user -->|"opens app"| node_main_activity
+node_main_activity -.->|"starts runtime"| node_runtime_controller
+node_main_activity -.->|"opens navigation"| node_navigation
+node_runtime_controller -->|"downloads runtime"| node_runtime_downloader
+node_runtime_controller -->|"prepares workspace"| node_workspace_storage
+node_runtime_controller -->|"starts server"| node_server_service
+node_server_service -.->|"exposes OpenCode API"| node_opencode_api
+node_home_screen -->|"creates session"| node_chat_hub
+node_chat_screen -->|"sends chat"| node_chat_hub
+node_message_composer -->|"composes message"| node_chat_state
+node_chat_hub -->|"submits requests"| node_opencode_api
+node_chat_hub -->|"coordinates agents"| node_agent_teams
+node_chat_hub -->|"connects GitHub"| node_github_integration
+node_opencode_api -.->|"streams replies"| node_message_renderer
+node_message_renderer -->|"loads memory"| node_agent_memory
+node_message_renderer -->|"searches web"| node_web_search
+node_message_renderer -.->|"invokes phone tools"| node_phone_bridge
+node_chat_screen -->|"opens files"| node_file_browser
+node_custom_providers -.->|"configures providers"| node_opencode_api
+node_mega_search -->|"searches sources"| node_web_search
+
+click node_main_activity "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/MainActivity.kt"
+click node_navigation "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/ui/Nav.kt"
+click node_runtime_controller "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/runtime/RuntimeController.kt"
+click node_runtime_downloader "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/runtime/Downloader.kt"
+click node_workspace_storage "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/runtime/Storage.kt"
+click node_server_service "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/runtime/ServerService.kt"
+click node_opencode_api "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/api/OpenCodeApi.kt"
+click node_home_screen "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/ui/screens/HomeScreen.kt"
+click node_chat_screen "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/ui/screens/ChatScreen.kt"
+click node_message_composer "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/ui/components/Composer.kt"
+click node_chat_state "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/data/Chat.kt"
+click node_chat_hub "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/data/ChatHub.kt"
+click node_message_renderer "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/ui/screens/Messages.kt"
+click node_agent_teams "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/data/Team.kt"
+click node_github_integration "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/data/GitHub.kt"
+click node_web_search "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/data/Search.kt"
+click node_agent_memory "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/data/Memory.kt"
+click node_phone_bridge "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/data/PhoneBridge.kt"
+click node_file_browser "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/ui/components/Files.kt"
+click node_custom_providers "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/data/CustomProviders.kt"
+click node_mega_search "https://github.com/hakosworld-blip/str4tus/blob/main/app/src/main/java/app/str4tus/data/MegaSearch.kt"
+
+classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
+classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
+class node_main_activity,node_navigation,node_runtime_controller,node_runtime_downloader,node_workspace_storage,node_server_service,node_opencode_api,node_phone_user toneBlue
+class node_home_screen,node_chat_screen,node_message_composer,node_chat_state,node_chat_hub,node_message_renderer toneAmber
+class node_agent_teams,node_github_integration,node_web_search,node_agent_memory,node_phone_bridge toneMint
+class node_file_browser,node_custom_providers,node_mega_search toneRose
+
 ## Download
 
 | Where | What you get | File |
