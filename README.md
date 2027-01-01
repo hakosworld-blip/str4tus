@@ -30,6 +30,8 @@ str4tus runs a full OpenCode server on your Android phone. It unpacks Ubuntu 24.
   <img src="docs/readme/chess.webp" width="24%" alt="Chess with the cloud while the agent works">
 </p>
 
+## Diagram of the repo
+[![Architecture diagram of hakosworld-blip/str4tus](https://gitdiagram.com/hakosworld-blip/str4tus/diagram.png)](https://gitdiagram.com/hakosworld-blip/str4tus?utm_source=readme&utm_medium=picture)
 ## Download
 
 | Where | What you get | File |
