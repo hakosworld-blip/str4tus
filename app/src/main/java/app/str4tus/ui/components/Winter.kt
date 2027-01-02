@@ -95,9 +95,9 @@ fun SnowField(modifier: Modifier = Modifier, avoid: () -> androidx.compose.ui.ge
     }
     var now by remember { mutableLongStateOf(0L) }
     val newYear = NewYear.celebrating()
-    // the flakes drift slowly, so 30 steps a second look as smooth as every frame and cost a quarter on a 120 Hz screen
+    // the flakes drift slowly, so 30 steps a second look as smooth as every frame and cost a quarter on a 120 Hz screen.
+    // The clock is read while drawing, so a step redraws the snow and recomposes nothing.
     val clock = app.str4tus.ui.theme.rememberSlowClock(30)
-    val sec by clock
     // the fireworks of 1 January are fast: they alone go frame by frame
     LaunchedEffect(motion, newYear) {
         if (!motion || !newYear) return@LaunchedEffect
@@ -105,6 +105,7 @@ fun SnowField(modifier: Modifier = Modifier, avoid: () -> androidx.compose.ui.ge
     }
     var origin by remember { mutableStateOf(Offset.Zero) }
     Canvas(modifier.onGloballyPositioned { origin = it.boundsInRoot().topLeft }) {
+        val sec = clock.value
         val h = size.height
         if (falling) flakes.forEach { f ->
             val y = ((f.phase + sec * f.speed) % 1f) * h
@@ -166,19 +167,22 @@ internal fun Modifier.frostEdge(on: Boolean, radius: Dp): Modifier = composed {
         val path = Path().apply { addRoundRect(RoundRect(sw / 2, sw / 2, size.width - sw / 2, size.height - sw / 2, CornerRadius(radius.toPx()))) }
         val pm = PathMeasure().apply { setPath(path, false) }
         val len = pm.length
+        // the two streak paths and the stroke are made once and reused each frame
+        val head = Path(); val tail = Path()
+        val st = Stroke(sw, cap = StrokeCap.Round)
         onDrawWithContent {
             drawContent()
             val p = if (motion) t else 0.1f
-            fun seg(from: Float, part: Float, a: Float) {
+            fun seg(from: Float, part: Float, a: Float, out: Path) {
                 val start = (from * len) % len
                 val end = start + part * len
-                val out = Path()
+                out.reset()
                 if (end <= len) pm.getSegment(start, end, out, true)
                 else { pm.getSegment(start, len, out, true); pm.getSegment(0f, end - len, out, true) }
-                drawPath(out, ice.copy(alpha = a), style = Stroke(sw, cap = StrokeCap.Round))
+                drawPath(out, ice.copy(alpha = a), style = st)
             }
-            seg(p, 0.16f, 0.9f)
-            seg(p - 0.12f + 1f, 0.12f, 0.35f)
+            seg(p, 0.16f, 0.9f, head)
+            seg(p - 0.12f + 1f, 0.12f, 0.35f, tail)
         }
     }
 }

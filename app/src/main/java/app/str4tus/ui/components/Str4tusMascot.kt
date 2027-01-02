@@ -40,6 +40,15 @@ private const val FACE_EYE_L = 11
 private const val FACE_EYE_R = 20
 private const val FACE_EYE_Y = 7
 
+// small grids and shapes as flat arrays, so drawing the mascot makes no objects per frame
+private val EYES = intArrayOf(10, 19)
+private val BROW_CALM = intArrayOf(8, 5, 9, 4, 10, 4, 11, 4, 20, 4, 21, 4, 22, 4, 23, 5)
+private val BROW_ANGRY = intArrayOf(8, 6, 9, 5, 10, 5, 11, 5, 20, 5, 21, 5, 22, 5, 23, 6)
+private val ARCH = intArrayOf(0, 2, 1, 1, 2, 1, 3, 2)
+private val DIZZY = intArrayOf(0, 0, 2, 0, 1, 1, 0, 2, 2, 2, 0, 3, 2, 3)
+private val SPARKLES = intArrayOf(6, 23, 31, 22)
+private val RAIN_X = intArrayOf(10, 17, 24, 29)
+
 /**
  * Draws the pixel mascot. [x], [y] is the top-left corner of the 32x21 body
  * (plus 4 rain rows when [rainPhase] >= 0), [cell] is the size of one art pixel.
@@ -96,13 +105,9 @@ internal fun DrawScope.drawStr4tusArt(
 
     // thin curved eyebrows (dark navy)
     if (mood != CloudMood.Sleep && mood != CloudMood.Dizzy && mood != CloudMood.Happy) {
-        if (mood == CloudMood.Angry) {
-            listOf(8 to 6, 9 to 5, 10 to 5, 11 to 5, 20 to 5, 21 to 5, 22 to 5, 23 to 6)
-                .forEach { fx(it.first, it.second, S_NAVY) }
-        } else {
-            listOf(8 to 5, 9 to 4, 10 to 4, 11 to 4, 20 to 4, 21 to 4, 22 to 4, 23 to 5)
-                .forEach { fx(it.first, it.second, S_NAVY) }
-        }
+        val brow = if (mood == CloudMood.Angry) BROW_ANGRY else BROW_CALM
+        var bi = 0
+        while (bi < brow.size) { fx(brow[bi], brow[bi + 1], S_NAVY); bi += 2 }
     }
 
     val dx = lookDx.coerceIn(-1, 1)
@@ -122,33 +127,32 @@ internal fun DrawScope.drawStr4tusArt(
     }
 
     fun eyeArch(ex: Int, ey: Int) {
-        listOf(ex to ey + 2, ex + 1 to ey + 1, ex + 2 to ey + 1, ex + 3 to ey + 2)
-            .forEach { fx(it.first, it.second, S_NAVY) }
+        var ai = 0
+        while (ai < ARCH.size) { fx(ex + ARCH[ai], ey + ARCH[ai + 1], S_NAVY); ai += 2 }
     }
 
     fun eyeShut(ex: Int, ey: Int) = frect(ex, ey + 2, ex + 3, ey + 2, S_NAVY)
 
     fun eyeDizzy(ex: Int, ey: Int) {
-        listOf(0 to 0, 2 to 0, 1 to 1, 0 to 2, 2 to 2, 0 to 3, 2 to 3)
-            .forEach { fx(ex + it.first, ey + it.second, S_NAVY) }
+        var di = 0
+        while (di < DIZZY.size) { fx(ex + DIZZY[di], ey + DIZZY[di + 1], S_NAVY); di += 2 }
     }
 
-    val eyes = intArrayOf(10, 19)
     val eyeY = 7
     when (mood) {
-        CloudMood.Happy, CloudMood.Love -> eyes.forEach { eyeArch(it, eyeY) }
+        CloudMood.Happy, CloudMood.Love -> for (e in EYES) eyeArch(e, eyeY)
         CloudMood.Wink -> { eyeArch(10, eyeY); eyeOpen(19 + dx, eyeY + dy) }
-        CloudMood.Sleep -> eyes.forEach { eyeShut(it, eyeY) }
-        CloudMood.Surprised -> eyes.forEach { eyeOpen(it + dx, eyeY + dy, wide = true) }
-        CloudMood.Dizzy -> eyes.forEach { eyeDizzy(it, eyeY) }
-        CloudMood.Drowsy -> eyes.forEach { ex ->
+        CloudMood.Sleep -> for (e in EYES) eyeShut(e, eyeY)
+        CloudMood.Surprised -> for (e in EYES) eyeOpen(e + dx, eyeY + dy, wide = true)
+        CloudMood.Dizzy -> for (e in EYES) eyeDizzy(e, eyeY)
+        CloudMood.Drowsy -> for (ex in EYES) {
             val ey = eyeY + dy
             frect(ex + dx, ey + 2, ex + dx + 2, ey + 3, S_NAVY)
             fx(ex + dx + 1, ey + 2, S_WHITE)
         }
-        CloudMood.Angry -> eyes.forEach { eyeOpen(it + dx, eyeY + dy) }
-        CloudMood.Idle -> if (blink) eyes.forEach { eyeShut(it + dx, eyeY + dy) }
-        else -> eyes.forEach { eyeOpen(it + dx, eyeY + dy) }
+        CloudMood.Angry -> for (e in EYES) eyeOpen(e + dx, eyeY + dy)
+        CloudMood.Idle -> if (blink) for (e in EYES) eyeShut(e + dx, eyeY + dy)
+        else -> for (e in EYES) eyeOpen(e + dx, eyeY + dy)
     }
 
     // wide open happy smile: dark mouth, white upper lip line, pink tongue
@@ -181,18 +185,18 @@ internal fun DrawScope.drawStr4tusArt(
     if (sparkles) {
         val bright = if (rainPhase < 0) true else (rainPhase / 4) % 2 == 0
         val col = if (bright) S_ICE_LIGHT else S_SLATE
-        for ((cx, cy) in listOf(6 to 23, 31 to 22)) {
+        for (si in 0 until 2) {
+            val cx = SPARKLES[si * 2]; val cy = SPARKLES[si * 2 + 1]
             px(cx, cy, col); px(cx - 1, cy, col); px(cx + 1, cy, col); px(cx, cy - 1, col); px(cx, cy + 1, col)
         }
     }
 
     // four falling pixel raindrops, straight down one cell at a time, in a loop
     if (rainPhase >= 0) {
-        val xs = intArrayOf(10, 17, 24, 29)
-        for (i in xs.indices) {
+        for (i in RAIN_X.indices) {
             val gy = STR4TUS_BODY_H + ((rainPhase + i) % RAIN_ROWS)
-            px(xs[i], gy, S_DROP)
-            if (gy + 1 < STR4TUS_CANVAS_H) px(xs[i], gy + 1, S_DROP)
+            px(RAIN_X[i], gy, S_DROP)
+            if (gy + 1 < STR4TUS_CANVAS_H) px(RAIN_X[i], gy + 1, S_DROP)
         }
     }
 }
@@ -204,16 +208,17 @@ internal fun DrawScope.drawStr4tusGhost(cell: Float, line: Color, eye: Color, lo
     val ox = ((size.width - STR4TUS_BODY_W * cell) / 2f).roundToInt().toFloat()
     val oy = ((size.height - STR4TUS_BODY_H * cell) / 2f).roundToInt().toFloat()
     fun px(gx: Int, gy: Int, col: Color) = drawRect(col, Offset(ox + gx * cell, oy + gy * cell), Size(cell, cell))
+    val faint = line.copy(alpha = 0.10f)
     for (gy in STR4TUS_BODY.indices) {
         val row = STR4TUS_BODY[gy]
         for (gx in row.indices) {
             val ch = row[gx]
             if (ch == 'K') px(gx, gy, line)
-            else if (ch == 'W' || ch == 'L' || ch == 'I') px(gx, gy, line.copy(alpha = 0.10f))
+            else if (ch == 'W' || ch == 'L' || ch == 'I') px(gx, gy, faint)
         }
     }
     fun fx(ix: Int, iy: Int, col: Color) = px(ix + STR4TUS_OX, iy + STR4TUS_OY, col)
-    for (base in intArrayOf(10, 19)) {
+    for (base in EYES) {
         val ex = base + lookDx
         if (blink) {
             for (gx in ex..ex + 3) fx(gx, 9, eye)

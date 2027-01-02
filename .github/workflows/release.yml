@@ -1,4 +1,4 @@
-# Release on tag: v0.0.1-beta-3 → build the APK, sign it with the same key as earlier versions, publish to Releases.
+# Release on tag: v0.0.1-beta-3 → build one signed universal APK and publish it to Releases.
 name: Release
 
 on:
@@ -31,33 +31,73 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       # Signing key from a secret: without the same key the update will not install over the existing app.
+      # Without the secret the build still goes out, signed with a debug key, and the notes say so.
       - name: Signing key
+        id: key
         env:
           KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
         run: |
-          test -n "$KEYSTORE_B64" || { echo "SIGNING_KEYSTORE_B64 secret is missing"; exit 1; }
           mkdir -p ~/.android
-          echo "$KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+            echo "release_key=true" >> "$GITHUB_OUTPUT"
+          else
+            rm -f ~/.android/debug.keystore
+            echo "release_key=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::SIGNING_KEYSTORE_B64 is missing: the APK is signed with the debug key and will not install over the old app."
+          fi
 
+      # One universal APK: arm64-v8a and armeabi-v7a in one file, no splits.
+      # zipalign first, then apksigner with v1 + v2 + v3, so every Android from 8 up accepts it.
+      # The key is ~/.android/debug.keystore: the earlier release key when the secret is there,
+      # otherwise the debug key.
       - name: Build
         run: |
           ./gradlew --no-daemon :app:assembleRelease
-          cp app/build/outputs/apk/release/app-release.apk main.apk
-          # 32-bit phones: no proot (OpenCode is arm64 only), the app only connects to a computer
-          ./gradlew --no-daemon :app:assembleRelease -Pabi=armeabi-v7a
-          cp app/build/outputs/apk/release/app-release.apk armv7.apk
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
+          KS="$HOME/.android/debug.keystore"
+          test -f "$KS" || { echo "No signing key at $KS"; exit 1; }
+          "$BT/zipalign" -f -P 16 4 app/build/outputs/apk/release/app-release.apk aligned.apk
+          "$BT/apksigner" sign --ks "$KS" --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            --out "str4tus-mobile-$TAG.apk" aligned.apk
+          rm -f aligned.apk
+
+      - name: Verify the APK
+        run: |
+          APK="str4tus-mobile-$TAG.apk"
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
+          echo "build-tools: $BT"
+          # aligned, package app.str4tus, installs on Android 8 to 14+
+          "$BT/zipalign" -c -P 16 4 "$APK" && echo "zipalign: OK"
+          VERIFY="$("$BT/apksigner" verify --verbose --print-certs "$APK" 2>&1)"
+          echo "$VERIFY"
+          for SCHEME in "v2 scheme (APK Signature Scheme v2)" "v3 scheme (APK Signature Scheme v3)"; do
+            echo "$VERIFY" | grep -q "Verified using $SCHEME: true" || { echo "Missing signature: $SCHEME"; exit 1; }
+          done
+          # v1 is only checked on an old Android (23), where v2/v3 do not exist
+          V1="$("$BT/apksigner" verify --verbose --min-sdk-version 23 --max-sdk-version 23 "$APK" 2>&1)"
+          echo "$V1" | grep -q "Verified using v1 scheme (JAR signing): true" || { echo "Missing v1 signature"; exit 1; }
+          echo "v1 signature: OK"
+          BADGING="$("$BT/aapt" dump badging "$APK" | grep -E "^(package|sdkVersion|targetSdkVersion|native-code)")"
+          echo "$BADGING"
+          echo "$BADGING" | grep -q "package: name='app.str4tus'" || { echo "Wrong package name"; exit 1; }
+          MIN="$(echo "$BADGING" | sed -nE "s/^sdkVersion:'([0-9]+)'.*/\1/p")"
+          [ -n "$MIN" ] && [ "$MIN" -le 34 ] || { echo "minSdk $MIN cannot install on Android 14 (34)"; exit 1; }
+          echo "$BADGING" | grep -q "native-code:.*arm64-v8a" || { echo "No arm64-v8a libraries"; exit 1; }
+          echo "$BADGING" | grep -q "native-code:.*armeabi-v7a" || { echo "No armeabi-v7a libraries"; exit 1; }
 
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_KEY: ${{ steps.key.outputs.release_key }}
         run: |
           APK="str4tus-mobile-$TAG.apk"
-          cp main.apk "$APK"
-          # zipped: beta-4 and older take the first *.apk of a release as the update
-          V7="str4tus-mobile-$TAG-armv7.apk"
-          cp armv7.apk "$V7" && zip -q "$V7.zip" "$V7"
-          NOTES="docs/releases/$TAG.md"
-          [ -f "$NOTES" ] || echo "str4tus $TAG" > "$NOTES"
+          NOTES="$(mktemp)"
+          if [ -f "docs/releases/$TAG.md" ]; then cp "docs/releases/$TAG.md" "$NOTES"; else echo "str4tus $TAG" > "$NOTES"; fi
+          if [ "$RELEASE_KEY" != "true" ]; then
+            printf '\n\n**Note:** built without the release signing key, so it is signed with the debug key. It installs on a phone, but not over an older str4tus: uninstall that one first.\n' >> "$NOTES"
+          fi
           # betas go out as full releases, visible as the latest one (not marked pre-release)
           PRE=""
           NAME="${TAG/-beta-/ beta-}"
@@ -68,4 +108,3 @@ jobs:
           else
             gh release create "$TAG" "$APK" $PRE --title "$NAME" --notes-file "$NOTES"
           fi
-          gh release upload "$TAG" "$V7.zip" --clobber

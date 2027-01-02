@@ -103,7 +103,7 @@ object MemoryIO {
      * facts it has and the shelves it's linked to. [path] is where the agent opens a shelf.
      */
     fun map(dir: File, path: String): String {
-        val g = MemGraph.read(dir, null, mutableSetOf(), true)
+        val g = MemGraph.read(dir, mutableSetOf(), true)
         val shelfOf = HashMap<Int, Int>()
         var cur = -1
         g.nodes.forEachIndexed { i, n -> if (n.kind == 1) cur = i else if (n.kind == 2) shelfOf[i] = cur }
