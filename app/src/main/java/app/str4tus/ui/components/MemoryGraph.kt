@@ -37,6 +37,8 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.sp
 import app.str4tus.ui.theme.Oc
 import app.str4tus.ui.theme.rememberMotionEnabled
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.File
 import kotlin.math.PI
 import kotlin.math.cos
@@ -74,7 +76,9 @@ class MemGraph(val nodes: List<MemNode>, val links: List<Pair<Int, Int>>) {
             "который", "которые", "потому", "только", "сейчас", "всегда", "никогда", "можно", "нужно", "через", "после", "перед",
             "очень", "когда", "чтобы", "тоже", "также", "этого", "этой", "этот", "будет", "было", "были",
         )
-        private fun words(s: String) = Regex("[\\p{L}\\p{N}]{5,}").findAll(s.lowercase()).map { it.value }.filter { it !in stop }.toSet()
+        private val WORD_RE = Regex("[\\p{L}\\p{N}]{5,}")
+        private val LINK_RE = Regex("\\[\\[([^\\]]+)]]")
+        private fun words(s: String) = WORD_RE.findAll(s.lowercase()).map { it.value }.filter { it !in stop }.toSet()
 
         /** Reads the memory folder: "You", one node per shelf, one node per fact. Ids not in [seen] come in as new. */
         fun read(dir: File, seen: MutableSet<String>, firstLook: Boolean): MemGraph {
@@ -89,18 +93,24 @@ class MemGraph(val nodes: List<MemNode>, val links: List<Pair<Int, Int>>) {
                 shelfIndex[f.nameWithoutExtension.lowercase()] = si
                 nodes += MemNode("shelf:${f.name}", f.nameWithoutExtension.replace('-', ' ').replace('_', ' ').replaceFirstChar { it.uppercase() }, 1, f)
                 links += 0 to si
+                var slot = 0
                 runCatching { f.readLines() }.getOrDefault(emptyList()).map { it.trim() }.filter { it.startsWith("- ") || it.startsWith("* ") }.forEach { line ->
                     val text = line.drop(2).trim()
                     if (text.isEmpty()) return@forEach
                     val fi = nodes.size
-                    nodes += MemNode("fact:${f.name}:${text.hashCode()}", text, 2, f).also { it.shelf = si }
+                    // the slot number, not the text, so editing a fact keeps its node (no jump, no "new" ring)
+                    nodes += MemNode("fact:${f.name}:${slot++}", text, 2, f).also { it.shelf = si }
                     links += si to fi
                     factWords += fi to words(text)
                 }
             }
-            // [[links]] to a shelf by name
+            // [[links]] to a shelf by name (not back to its own shelf, once each)
             factWords.forEach { (fi, _) ->
-                Regex("\\[\\[([^\\]]+)]]").findAll(nodes[fi].label).forEach { m -> shelfIndex[m.groupValues[1].lowercase().replace(' ', '-')]?.let { links += fi to it } }
+                val own = nodes[fi].shelf
+                val added = HashSet<Int>()
+                LINK_RE.findAll(nodes[fi].label).forEach { m ->
+                    shelfIndex[m.groupValues[1].lowercase().replace(' ', '-')]?.let { if (it != own && added.add(it)) links += fi to it }
+                }
             }
             // facts sharing a rare word: the web between groups (at most 3 per fact, so it stays readable)
             val count = HashMap<String, Int>()
@@ -144,6 +154,7 @@ private const val MAX_SPEED = 900f
 private const val AMBIENT = 5f
 private const val COLLIDE_K = 14f
 private const val COLLIDE_PAD = 8f
+private const val REPULSE_CUT = 900f * 900f
 private const val RING_MS = 2400L
 
 /**
@@ -151,7 +162,7 @@ private const val RING_MS = 2400L
  * every pair, springs along links, a weak pull to the center, damping and a tiny ambient drift so
  * the graph never goes completely still. A pinned node (under the finger) stays where it is put.
  */
-private class GraphSim(val g: MemGraph, old: GraphSim?) {
+private class GraphSim(val g: MemGraph, oldPos: Map<String, FloatArray>?) {
     val n = g.nodes.size
     val x = FloatArray(n); val y = FloatArray(n)
     val vx = FloatArray(n); val vy = FloatArray(n)
@@ -163,6 +174,13 @@ private class GraphSim(val g: MemGraph, old: GraphSim?) {
     val indexById = HashMap<String, Int>(n * 2)
     var pinned = -1
     private var time = 0f
+
+    /** Snapshot of the current places by id, taken on the main thread before a reload builds the next sim. */
+    companion object {
+        fun places(sim: GraphSim?): Map<String, FloatArray>? = sim?.let { o ->
+            o.indexById.mapValues { (_, j) -> floatArrayOf(o.x[j], o.y[j]) }
+        }
+    }
 
     init {
         val factsPerShelf = IntArray(n)
@@ -186,10 +204,10 @@ private class GraphSim(val g: MemGraph, old: GraphSim?) {
         }
         // copy old places by id, then seed the rest: "You" in the middle, shelves on a ring, facts around their shelf
         val known = BooleanArray(n)
-        if (old != null) {
+        if (oldPos != null) {
             for (i in 0 until n) {
-                val j = old.indexById[g.nodes[i].id] ?: continue
-                x[i] = old.x[j]; y[i] = old.y[j]; known[i] = true
+                val p = oldPos[g.nodes[i].id] ?: continue
+                x[i] = p[0]; y[i] = p[1]; known[i] = true
             }
         }
         val shelfIds = ArrayList<Int>()
@@ -219,7 +237,7 @@ private class GraphSim(val g: MemGraph, old: GraphSim?) {
                 }
             }
         }
-        val warm = when { old == null -> 220; else -> 0 }
+        val warm = when { oldPos == null -> 220; else -> 0 }
         repeat(warm) { step(STEP) }
     }
 
@@ -233,7 +251,9 @@ private class GraphSim(val g: MemGraph, old: GraphSim?) {
             for (j in i + 1 until n) {
                 var dx = xi - x[j]; var dy = yi - y[j]
                 var d2 = dx * dx + dy * dy
+                // far pairs barely push: skip them before the square root, so big graphs stay cheap
                 if (d2 < 0.01f) { dx = 0.05f + (i % 5) * 0.02f; dy = 0.05f + (j % 5) * 0.02f; d2 = dx * dx + dy * dy }
+                if (d2 > REPULSE_CUT) continue
                 val d = sqrt(d2)
                 val inv = 1f / d
                 val ux = dx * inv; val uy = dy * inv
@@ -313,11 +333,15 @@ fun MemoryGraphView(
     LaunchedEffect(rev, dir) {
         val seen = runCatching { seenFile.readLines().toMutableSet() }.getOrDefault(mutableSetOf())
         val first = !seenFile.exists()
-        val next = MemGraph.read(dir, seen, first)
-        val old = sim
-        graph = next
-        sim = GraphSim(next, old)
-        if (next.nodes.any { it.born > 0 && System.currentTimeMillis() - it.born < 1000 }) onNew()
+        // take the old places on the main thread, then read the files and warm the layout off it
+        val oldPos = GraphSim.places(sim)
+        val next = withContext(Dispatchers.Default) {
+            val g = MemGraph.read(dir, seen, first)
+            g to GraphSim(g, oldPos)
+        }
+        graph = next.first
+        sim = next.second
+        if (next.first.nodes.any { it.born > 0 && System.currentTimeMillis() - it.born < 1000 }) onNew()
         runCatching { seenFile.parentFile?.mkdirs(); seenFile.writeText(seen.joinToString("\n")) }
         tick++
     }

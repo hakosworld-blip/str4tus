@@ -449,7 +449,7 @@ private fun ShelfSheet(f: File, onClose: () -> Unit, onChanged: () -> Unit) {
                 Spacer(Modifier.height(4.dp))
                 OcTextField(add, { add = it }, placeholder = "Add a fact to ${app.str4tus.data.I18n.t(pretty(f)).lowercase()}", singleLine = false)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                    if (f.name != "MEMORY.md") SmallButton("Delete shelf", { f.delete(); onChanged(); onClose() }, danger = true)
+                    if (f.name != "MEMORY.md") SmallButton("Delete shelf", { Memory.deleteShelf(f); onChanged(); onClose() }, danger = true)
                     SmallButton("Edit as text", { raw = true })
                     Spacer(Modifier.weight(1f))
                     SmallButton("Add", { if (add.isNotBlank()) { Memory.addFact(f, add); add = ""; rev++; onChanged() } }, filled = add.isNotBlank())

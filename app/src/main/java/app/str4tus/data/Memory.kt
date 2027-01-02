@@ -99,14 +99,24 @@ The user talks to you from a phone app. It cannot see your terminal or your disk
         return if (custom.isEmpty()) base else base + "\n\n## The user's own instructions for memory\n" + custom // i18n-ignore
     }
 
-    /** Facts on a shelf: list lines "- …". */
+    /** The text of a list line ("- …" or "* …"), or null for any other line. */
+    private fun factText(line: String): String? {
+        val t = line.trimStart()
+        return when {
+            t.startsWith("- ") -> t.removePrefix("- ").trim()
+            t.startsWith("* ") -> t.removePrefix("*").trim()
+            else -> null
+        }
+    }
+
+    /** Facts on a shelf: list lines "- …" or "* …". */
     fun facts(f: File): List<String> = runCatching { f.readLines() }.getOrDefault(emptyList())
-        .filter { it.trimStart().startsWith("- ") }.map { it.trimStart().removePrefix("- ").trim() }
+        .mapNotNull { factText(it) }
 
     fun removeFact(f: File, fact: String) {
         runCatching {
             val lines = f.readLines().toMutableList()
-            val i = lines.indexOfFirst { it.trimStart().removePrefix("- ").trim() == fact && it.trimStart().startsWith("- ") }
+            val i = lines.indexOfFirst { factText(it) == fact }
             if (i >= 0) { lines.removeAt(i); f.writeText(lines.joinToString("\n") + "\n") }
             sync()
         }
@@ -147,7 +157,7 @@ The user talks to you from a phone app. It cannot see your terminal or your disk
     fun editFact(f: File, old: String, newText: String) {
         runCatching {
             val lines = f.readLines().toMutableList()
-            val i = lines.indexOfFirst { it.trimStart().startsWith("- ") && it.trimStart().removePrefix("- ").trim() == old }
+            val i = lines.indexOfFirst { factText(it) == old }
             if (i >= 0) {
                 lines[i] = "- " + newText.trim().replace("\n", " ")
                 f.writeText(lines.joinToString("\n") + "\n")
@@ -160,10 +170,12 @@ The user talks to you from a phone app. It cannot see your terminal or your disk
     fun renameShelf(f: File, title: String): File? {
         val t = title.trim()
         if (t.isEmpty() || f.name == "MEMORY.md") return null
-        val newName = slug(t) + ".md"
+        val newSlug = slug(t)
+        val newName = newSlug + ".md"
         val oldTitle = prettyName(f)
         val to = File(f.parentFile, newName)
-        if (to != f && to.exists()) return null
+        // a name taken in any letter case (a shelf may be named Work.md by hand)
+        if (to != f && (to.exists() || shelves().any { it != f && it.nameWithoutExtension.equals(newSlug, true) })) return null
         if (to != f && !f.renameTo(to)) return null
         runCatching {
             val lines = if (to.exists()) to.readLines().toMutableList() else mutableListOf()
