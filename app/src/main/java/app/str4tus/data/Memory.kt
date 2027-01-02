@@ -126,6 +126,73 @@ The user talks to you from a phone app. It cannot see your terminal or your disk
         }
     }
 
+    private fun prettyName(f: File) = f.nameWithoutExtension.replace('-', ' ').replace('_', ' ').replaceFirstChar { it.uppercase() }
+
+    /** A group title as a safe file name: "About me" -> "about-me". */
+    fun slug(title: String): String = title.trim().lowercase().replace(Regex("[^\\p{L}\\p{N}]+"), "-").trim('-').ifEmpty { "memory" }
+
+    /** The shelf file for a group title: an existing shelf when the name matches, otherwise a new one. */
+    fun shelfFor(group: String): File {
+        val title = group.trim()
+        shelves().firstOrNull { it.nameWithoutExtension.equals(slug(title), true) || prettyName(it).equals(title, true) }?.let { return it }
+        return File(dir(), slug(title.ifEmpty { "inbox" }) + ".md")
+    }
+
+    /** Adds a fact to the named group, creating the group when it does not exist yet. */
+    fun addFactToGroup(group: String, fact: String) {
+        addFact(shelfFor(group.trim().ifEmpty { "inbox" }), fact)
+    }
+
+    /** Replaces one fact's text, keeping its place in the shelf. */
+    fun editFact(f: File, old: String, newText: String) {
+        runCatching {
+            val lines = f.readLines().toMutableList()
+            val i = lines.indexOfFirst { it.trimStart().startsWith("- ") && it.trimStart().removePrefix("- ").trim() == old }
+            if (i >= 0) {
+                lines[i] = "- " + newText.trim().replace("\n", " ")
+                f.writeText(lines.joinToString("\n") + "\n")
+            }
+            sync()
+        }
+    }
+
+    /** Renames a shelf (its file and heading) and its line in the index. Null when the name is taken. */
+    fun renameShelf(f: File, title: String): File? {
+        val t = title.trim()
+        if (t.isEmpty() || f.name == "MEMORY.md") return null
+        val newName = slug(t) + ".md"
+        val oldTitle = prettyName(f)
+        val to = File(f.parentFile, newName)
+        if (to != f && to.exists()) return null
+        if (to != f && !f.renameTo(to)) return null
+        runCatching {
+            val lines = if (to.exists()) to.readLines().toMutableList() else mutableListOf()
+            val h = lines.indexOfFirst { it.startsWith("# ") }
+            if (h >= 0) lines[h] = "# $t" else lines.add(0, "# $t")
+            to.writeText(lines.joinToString("\n").trimEnd() + "\n")
+        }
+        val idx = File(dir(), "MEMORY.md")
+        if (idx.exists()) runCatching {
+            val text = idx.readText()
+            val fixed = text.replace("](${f.name})", "]($newName)").replace("[$oldTitle]", "[$t]")
+            if (fixed != text) idx.writeText(fixed)
+        }
+        sync()
+        return to
+    }
+
+    /** Deletes a shelf and its line in the index. */
+    fun deleteShelf(f: File) {
+        if (f.name == "MEMORY.md") return
+        f.delete()
+        val idx = File(dir(), "MEMORY.md")
+        if (idx.exists()) runCatching {
+            val lines = idx.readLines().filterNot { it.contains("(${f.name})") }
+            idx.writeText(lines.joinToString("\n").trimEnd() + "\n")
+        }
+        sync()
+    }
+
     /** All memory text as one file, to share or save. */
     fun exportText(): String = buildString {
         append(runCatching { File(dir(), "MEMORY.md").readText().trim() }.getOrDefault("")).append("\n\n")

@@ -1,6 +1,5 @@
 package app.str4tus.ui.components
 
-import android.graphics.Bitmap
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -8,122 +7,65 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.FilterQuality
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.withTransform
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.sp
+import app.str4tus.ui.theme.Oc
 import app.str4tus.ui.theme.rememberMotionEnabled
 import java.io.File
-import kotlin.math.abs
-import kotlin.math.ceil
+import kotlin.math.PI
 import kotlin.math.cos
+import kotlin.math.exp
 import kotlin.math.hypot
+import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.math.sqrt
 
 /*
- * Memory as a pixel-art night city: you are the tall tower in the middle, each shelf is a building
- * with its facts as small houses in rows below it, and the city packs the blocks in a spiral so no
- * two buildings stand on each other. A building grows with its content (facts and words), lit
- * windows use the app palette, links are wires between buildings. Pan and pinch as before; tap a
- * building to open that memory. The static city is painted once into a bitmap, so moving around
- * costs one image draw plus a few wires and names.
+ * Memory as a force-directed graph: one node per memory, colored by its group, linked to its group
+ * and to related memories, with a central "You" node that every group hangs from. The layout is a
+ * real simulation (repulsion between all nodes, springs on links, a weak pull to the center and
+ * damping) stepped at a fixed 60 Hz. The draw phase only reads arrays: no allocation, no recomposition.
+ * Drag a node to move it, drag the background to pan, pinch to zoom, tap a node to edit it.
  */
 
 class MemNode(val id: String, val label: String, val kind: Int, val file: File?) {
-    var x = 0f; var y = 0f; var vx = 0f; var vy = 0f
-    /** A fact: its shelf's index. A shelf: where its district sits and how big it is. */
+    /** A fact: its shelf's index in the graph. A shelf or "You": -1. */
     var shelf = -1
-    var ax = 0f; var ay = 0f; var room = 0f
-    var held = false
     /** When it first showed up as new (ms), 0 for an old one. */
     var born = 0L
-    val r get() = when (kind) { 0 -> 15f; 1 -> 9f; else -> 4.5f }
 }
 
 class MemGraph(val nodes: List<MemNode>, val links: List<Pair<Int, Int>>) {
     private val near = Array(nodes.size) { mutableListOf<Int>() }.also { a -> links.forEach { (i, j) -> a[i] += j; a[j] += i } }
     fun neighbours(i: Int): List<Int> = near.getOrNull(i).orEmpty()
-
-    /** 1 = moving freely, 0 = frozen. Kept for the file reader; the city lays nodes out itself. */
-    var heat = 1f
-
-    fun step(): Float {
-        val n = nodes.size
-        for (i in 0 until n) {
-            val a = nodes[i]
-            if (a.kind == 0) continue
-            for (j in i + 1 until n) {
-                val b = nodes[j]
-                if (b.kind == 0) continue
-                if (a.kind == 2 && b.kind == 2 && a.shelf != b.shelf) continue
-                if (a.kind != b.kind && (if (a.kind == 1) b.shelf != i else a.shelf != j)) continue
-                var dx = a.x - b.x; var dy = a.y - b.y
-                var d2 = dx * dx + dy * dy
-                if (d2 < 0.01f) { dx = (i - j).toFloat(); dy = 1f; d2 = dx * dx + 1f }
-                val d = sqrt(d2)
-                if (a.kind == 1 && b.kind == 1) {
-                    val over = a.room + b.room + 18f - d
-                    if (over > 0f) { val f = over * 0.08f; a.vx += dx / d * f; a.vy += dy / d * f; b.vx -= dx / d * f; b.vy -= dy / d * f }
-                    continue
-                }
-                if (d2 > 3600f) continue
-                val f = 260f / d2
-                a.vx += dx / d * f; a.vy += dy / d * f; b.vx -= dx / d * f; b.vy -= dy / d * f
-            }
-        }
-        var moved = 0f
-        for (a in nodes) {
-            if (a.kind == 0) { a.x *= 0.9f; a.y *= 0.9f; a.vx = 0f; a.vy = 0f; continue }
-            if (a.kind == 1) {
-                if (a.held) { a.ax = a.x; a.ay = a.y } else { a.vx += (a.ax - a.x) * 0.05f; a.vy += (a.ay - a.y) * 0.05f }
-            } else {
-                val s = nodes[a.shelf]
-                val dx = s.x - a.x; val dy = s.y - a.y
-                val d = sqrt(dx * dx + dy * dy).coerceAtLeast(0.1f)
-                val edge = s.room - 6f
-                val f = 0.004f * d + (if (d > edge) (d - edge) * 0.12f else 0f)
-                a.vx += dx / d * f; a.vy += dy / d * f
-                if (d < 24f) { a.vx -= dx / d * (24f - d) * 0.1f; a.vy -= dy / d * (24f - d) * 0.1f }
-            }
-            if (a.held) { a.vx = 0f; a.vy = 0f; continue }
-            a.vx *= 0.8f; a.vy *= 0.8f
-            a.x += a.vx * heat; a.y += a.vy * heat
-            moved += (abs(a.vx) + abs(a.vy)) * heat
-        }
-        for (a in nodes) if (a.kind == 2) { val s = nodes[a.shelf]; if (s.held) { a.x += s.vx; a.y += s.vy } }
-        return moved
-    }
 
     companion object {
         private val stop = setOf(
@@ -134,8 +76,8 @@ class MemGraph(val nodes: List<MemNode>, val links: List<Pair<Int, Int>>) {
         )
         private fun words(s: String) = Regex("[\\p{L}\\p{N}]{5,}").findAll(s.lowercase()).map { it.value }.filter { it !in stop }.toSet()
 
-        /** Reads the memory folder; nodes keep their places from [old], ids not in [seen] come in as new. */
-        fun read(dir: File, old: MemGraph?, seen: MutableSet<String>, firstLook: Boolean): MemGraph {
+        /** Reads the memory folder: "You", one node per shelf, one node per fact. Ids not in [seen] come in as new. */
+        fun read(dir: File, seen: MutableSet<String>, firstLook: Boolean): MemGraph {
             val nodes = ArrayList<MemNode>()
             val links = ArrayList<Pair<Int, Int>>()
             nodes += MemNode("you", "You", 0, File(dir, "MEMORY.md"))
@@ -160,7 +102,7 @@ class MemGraph(val nodes: List<MemNode>, val links: List<Pair<Int, Int>>) {
             factWords.forEach { (fi, _) ->
                 Regex("\\[\\[([^\\]]+)]]").findAll(nodes[fi].label).forEach { m -> shelfIndex[m.groupValues[1].lowercase().replace(' ', '-')]?.let { links += fi to it } }
             }
-            // facts sharing a rare word: the web between shelves (at most 3 per fact, so it stays readable)
+            // facts sharing a rare word: the web between groups (at most 3 per fact, so it stays readable)
             val count = HashMap<String, Int>()
             factWords.forEach { (_, w) -> w.forEach { count[it] = (count[it] ?: 0) + 1 } }
             val per = HashMap<Int, Int>()
@@ -170,246 +112,173 @@ class MemGraph(val nodes: List<MemNode>, val links: List<Pair<Int, Int>>) {
                 if ((per[ia] ?: 0) >= 3 || (per[ib] ?: 0) >= 3) continue
                 if (wa.any { it in wb && (count[it] ?: 0) in 2..4 }) { links += ia to ib; per[ia] = (per[ia] ?: 0) + 1; per[ib] = (per[ib] ?: 0) + 1 }
             }
-            val shelfIdx = nodes.indices.filter { nodes[it].kind == 1 }
-            val facts = nodes.indices.filter { nodes[it].kind == 2 }.groupBy { nodes[it].shelf }
-            shelfIdx.forEach { si -> nodes[si].room = 34f + 13f * sqrt((facts[si]?.size ?: 0).toFloat()) }
-            val placed = ArrayList<MemNode>()
-            shelfIdx.sortedByDescending { nodes[it].room }.forEach { si ->
-                val s = nodes[si]
-                var t = 0f
-                while (true) {
-                    val r = 70f + s.room + 9f * t
-                    val x = cos(t * 0.55f) * r; val y = sin(t * 0.55f) * r
-                    if (placed.none { hypot(it.ax - x, it.ay - y) < it.room + s.room + 22f }) { s.ax = x; s.ay = y; break }
-                    t += 0.25f
-                }
-                placed += s
-            }
-            val was = old?.nodes?.associateBy { it.id }.orEmpty()
             val now = System.currentTimeMillis()
-            nodes.forEachIndexed { i, n ->
-                val o = was[n.id]
-                if (o != null) { n.x = o.x; n.y = o.y; n.born = o.born; if (n.kind == 1) { n.ax = o.ax; n.ay = o.ay } }
-                else if (n.kind == 1) { n.x = n.ax; n.y = n.ay }
-                else if (n.kind == 2) {
-                    val s = nodes[n.shelf]
-                    val list = facts[n.shelf].orEmpty()
-                    val k = list.indexOf(i)
-                    val a = k * 2.39996f
-                    val r = 26f + (s.room - 32f) * sqrt((k + 0.5f) / list.size)
-                    n.x = s.ax + cos(a) * r; n.y = s.ay + sin(a) * r
-                    if (!firstLook && n.id !in seen) n.born = now
-                }
-                seen += n.id
-            }
+            nodes.forEach { n -> n.born = if (!firstLook && n.id !in seen) now else 0L; seen += n.id }
             return MemGraph(nodes, links)
         }
     }
 }
 
-class GraphColors(val line: Color, val text: Color, val dim: Color, val accent: Color, val node: Color, val bg: Color)
+@Immutable
+class GraphColors(val line: Color, val text: Color, val dim: Color, val accent: Color, val bg: Color)
 
-/** One node, one building: size in world pixels, position of its top-left corner. */
-private class CityLayout(val g: MemGraph) {
+/** Fixed palette for groups; all colors sit well on the dark background. */
+private val NODE_PALETTE = arrayOf(
+    Color(0xFFD97757), Color(0xFF5EA0F2), Color(0xFF5CB885), Color(0xFFE0A030),
+    Color(0xFFA78BFA), Color(0xFFE58BB5), Color(0xFF4FB8B0), Color(0xFFE5645C),
+)
+
+private fun nodeColor(g: MemGraph, i: Int, accent: Color): Color {
+    val n = g.nodes[i]
+    if (n.kind == 0) return accent
+    val group = if (n.kind == 1) n.label else g.nodes.getOrNull(n.shelf)?.label ?: n.label
+    return NODE_PALETTE[(group.hashCode() and 0x7fffffff) % NODE_PALETTE.size]
+}
+
+private const val STEP = 1f / 60f
+private const val REPULSION = 52000f
+private const val SPRING_K = 2.2f
+private const val GRAVITY = 0.55f
+private const val DAMPING = 3.2f
+private const val MAX_SPEED = 900f
+private const val AMBIENT = 5f
+private const val COLLIDE_K = 14f
+private const val COLLIDE_PAD = 8f
+private const val RING_MS = 2400L
+
+/**
+ * The simulation: positions and velocities in flat arrays, stepped at a fixed rate. Repulsion between
+ * every pair, springs along links, a weak pull to the center, damping and a tiny ambient drift so
+ * the graph never goes completely still. A pinned node (under the finger) stays where it is put.
+ */
+private class GraphSim(val g: MemGraph, old: GraphSim?) {
     val n = g.nodes.size
-    val left = FloatArray(n); val top = FloatArray(n)
-    val w = FloatArray(n); val h = FloatArray(n)
-    val base = FloatArray(n)   // bottom center, where wires meet the street
-    val midX = FloatArray(n)
-    val facts = Array(n) { 0 }
-    var minX = 0f; var maxX = 0f; var minY = 0f; var maxY = 0f
-
-    private class Block(val hw: Float, val hh: Float) { var x = 0f; var y = 0f }
-    private class Rel(val node: Int, val rx: Float, val ry: Float)
+    val x = FloatArray(n); val y = FloatArray(n)
+    val vx = FloatArray(n); val vy = FloatArray(n)
+    val r = FloatArray(n)
+    private val ax = FloatArray(n); private val ay = FloatArray(n)
+    val linkCount = g.links.size
+    val li = IntArray(linkCount); val lj = IntArray(linkCount)
+    private val linkLen = FloatArray(linkCount)
+    val indexById = HashMap<String, Int>(n * 2)
+    var pinned = -1
+    private var time = 0f
 
     init {
-        var i = 0
-        while (i < n) { val nd = g.nodes[i]; if (nd.kind == 2 && nd.shelf in 0 until n) facts[nd.shelf]++; i++ }
+        val factsPerShelf = IntArray(n)
         for (i in 0 until n) {
             val nd = g.nodes[i]
+            if (nd.kind == 2 && nd.shelf in 0 until n) factsPerShelf[nd.shelf]++
+            indexById[nd.id] = i
+        }
+        for (i in 0 until n) {
+            val nd = g.nodes[i]
+            r[i] = when (nd.kind) {
+                0 -> 19f
+                1 -> 13f + min(4f, nd.label.length * 0.12f) + min(3f, sqrt(factsPerShelf[i].toFloat()) * 1.1f)
+                else -> 7.5f + min(3.5f, nd.label.length * 0.035f)
+            }
+        }
+        g.links.forEachIndexed { k, (a, b) ->
+            li[k] = a; lj[k] = b
+            val ka = g.nodes[a].kind; val kb = g.nodes[b].kind
+            linkLen[k] = when { ka == 0 || kb == 0 -> 96f; ka == 1 || kb == 1 -> 58f; else -> 110f }
+        }
+        // copy old places by id, then seed the rest: "You" in the middle, shelves on a ring, facts around their shelf
+        val known = BooleanArray(n)
+        if (old != null) {
+            for (i in 0 until n) {
+                val j = old.indexById[g.nodes[i].id] ?: continue
+                x[i] = old.x[j]; y[i] = old.y[j]; known[i] = true
+            }
+        }
+        val shelfIds = ArrayList<Int>()
+        for (i in 0 until n) if (g.nodes[i].kind == 1) shelfIds += i
+        val total = shelfIds.size
+        shelfIds.forEachIndexed { k, si ->
+            if (known[si]) return@forEachIndexed
+            val a = -PI.toFloat() / 2f + (2f * PI.toFloat() * k) / max(1, total)
+            val rad = 100f + 16f * sqrt(total.toFloat())
+            x[si] = cos(a) * rad; y[si] = sin(a) * rad
+        }
+        val perShelf = IntArray(n)
+        for (i in 0 until n) {
+            if (known[i]) continue
+            val nd = g.nodes[i]
             when (nd.kind) {
-                0 -> { w[i] = 72f; h[i] = 156f }
-                1 -> { w[i] = 48f + min(4, facts[i]) * 6f; h[i] = 66f + min(facts[i], 12) * 9f }
+                0 -> { x[i] = 0f; y[i] = 0f }
+                1 -> { /* seeded above */ }
                 else -> {
-                    val len = nd.label.length
-                    w[i] = 16f + (len / 14).coerceIn(0, 14)
-                    h[i] = 20f + (len / 9).coerceIn(0, 22)
+                    val si = nd.shelf
+                    val k = if (si in 0 until n) perShelf[si]++ else i
+                    val a = k * 2.39996f
+                    val rad = 38f + 9f * sqrt(k + 0.5f)
+                    val bx = if (si in 0 until n) x[si] else 0f
+                    val by = if (si in 0 until n) y[si] else 0f
+                    x[i] = bx + cos(a) * rad; y[i] = by + sin(a) * rad
                 }
             }
         }
-        // the blocks, packed outward in a spiral: the biggest shelf closest to you
-        val placed = ArrayList<Block>()
-        val center = Block(w[0] / 2f + 22f, h[0] / 2f + 20f).also { placed += it }
-        left[0] = -w[0] / 2f; top[0] = -h[0] / 2f
-        val shelves = (1 until n).filter { g.nodes[it].kind == 1 }.sortedByDescending { facts[it] }
-        for (si in shelves) {
-            val list = (1 until n).filter { g.nodes[it].kind == 2 && g.nodes[it].shelf == si }
-            val count = list.size
-            val cols = if (count == 0) 0 else ceil(sqrt(count * 1.3f)).toInt().coerceIn(1, min(count, 4))
-            val rows = if (count == 0) 0 else (count + cols - 1) / cols
-            val fw = if (count == 0) 0f else list.maxOf { w[it] }
-            val fh = if (count == 0) 0f else list.maxOf { h[it] }
-            val gap = 8f; val rowGap = 10f; val shelfGap = 13f
-            val gridW = if (count == 0) 0f else cols * fw + (cols - 1) * gap
-            val bw = maxOf(w[si], gridW)
-            val bh = h[si] + if (rows > 0) shelfGap + rows * fh + (rows - 1) * rowGap else 0f
-            val b = Block(bw / 2f + 18f, bh / 2f + 14f)
-            var t = 0f
-            while (true) {
-                val r = 74f + 11f * t
-                val x = cos(t * 0.52f) * r; val y = sin(t * 0.52f) * r
-                if (placed.none { abs(it.x - x) < it.hw + b.hw + 6f && abs(it.y - y) < it.hh + b.hh + 6f }) { b.x = x; b.y = y; break }
-                t += 0.14f
-            }
-            placed += b
-            val shelfTop = -bh / 2f
-            left[si] = b.x - w[si] / 2f; top[si] = b.y + shelfTop
-            val gridLeft = b.x - gridW / 2f
-            list.forEachIndexed { k, fi ->
-                val r = k / cols; val c = k % cols
-                left[fi] = gridLeft + c * (fw + gap) + (fw - w[fi]) / 2f
-                top[fi] = b.y + shelfTop + h[si] + shelfGap + r * (fh + rowGap) + (fh - h[fi])
-            }
-        }
+        val warm = when { old == null -> 220; else -> 0 }
+        repeat(warm) { step(STEP) }
+    }
+
+    fun step(dt: Float) {
+        time += dt
+        java.util.Arrays.fill(ax, 0f)
+        java.util.Arrays.fill(ay, 0f)
+        // repulsion between all pairs, and a soft collision so circles never overlap
         for (i in 0 until n) {
-            midX[i] = left[i] + w[i] / 2f
-            base[i] = top[i] + h[i]
-        }
-        minX = (0 until n).minOf { left[it] } - 56f
-        maxX = (0 until n).maxOf { left[it] + w[it] } + 56f
-        minY = (0 until n).minOf { top[it] } - 64f
-        maxY = (0 until n).maxOf { top[it] + h[it] } + 56f
-    }
-
-    /** The building under a world point, or -1. */
-    fun hit(wx: Float, wy: Float): Int {
-        var best = -1; var bd = Float.MAX_VALUE
-        for (i in 0 until n) {
-            if (wx < left[i] - 4f || wx > left[i] + w[i] + 4f || wy < top[i] - 6f || wy > base[i] + 4f) continue
-            val d = abs(wx - midX[i]) + abs(wy - (top[i] + h[i] / 2f))
-            if (d < bd) { best = i; bd = d }
-        }
-        return best
-    }
-}
-
-private fun mixArgb(a: Int, b: Int, k: Float): Int {
-    fun ch(s: Int) = (((a shr s) and 255) * (1 - k) + ((b shr s) and 255) * k).roundToInt()
-    return (255 shl 24) or (ch(16) shl 16) or (ch(8) shl 8) or ch(0)
-}
-
-/** The painted city: one bitmap of the sky, the buildings and their windows, in world pixels. */
-private class CityArt(val img: ImageBitmap, val scale: Float, val dstW: Int, val dstH: Int)
-
-private val GLOW = intArrayOf(0xFFF2C94C.toInt(), 0xFF9F9DF2.toInt(), 0xFF8EC6F2.toInt(), 0xFF7ED08A.toInt(), 0xFFF4E9D0.toInt())
-
-private fun paintCity(lay: CityLayout, colors: GraphColors): CityArt {
-    val bg = colors.bg.toArgb()
-    val line = colors.line.toArgb()
-    val text = colors.text.toArgb()
-    val accent = colors.accent.toArgb()
-    val dark = ((bg shr 16 and 255) * 299 + (bg shr 8 and 255) * 587 + (bg and 255) * 114) < 128000
-    val worldW = lay.maxX - lay.minX
-    val worldH = lay.maxY - lay.minY
-    // big memory: a smaller bitmap so it stays light, the drawing scales it back up
-    val s = min(1f, sqrt(3_200_000f / (worldW * worldH).coerceAtLeast(1f)))
-    val W = ceil(worldW * s).toInt().coerceAtLeast(8)
-    val H = ceil(worldH * s).toInt().coerceAtLeast(8)
-    val out = IntArray(W * H)
-    fun px(x: Int, y: Int, c: Int) { if (x in 0 until W && y in 0 until H) out[y * W + x] = c }
-    fun box(x0: Int, y0: Int, x1: Int, y1: Int, c: Int) {
-        val a = x0.coerceAtLeast(0); val b = y0.coerceAtLeast(0); val c1 = x1.coerceAtMost(W); val d = y1.coerceAtMost(H)
-        for (y in b until d) for (x in a until c1) out[y * W + x] = c
-    }
-    // sky: a band of night blue above, the theme background at the bottom
-    val skyTop = if (dark) mixArgb(bg, 0xFF0A1626.toInt(), 0.8f) else mixArgb(bg, 0xFFAEBED4.toInt(), 0.55f)
-    val bands = 24
-    for (b in 0 until bands) {
-        val f = (b + 1) / bands.toFloat()
-        val k = (1f - f) * (1f - f)
-        val col = mixArgb(bg, skyTop, k)
-        box(0, b * H / bands, W, (b + 1) * H / bands, col)
-    }
-    // stars and a moon: only in the dark, a few single pixels
-    val rnd = java.util.Random(0x574c3fL)
-    if (dark) {
-        val star = mixArgb(bg, 0xFFDCE8FF.toInt(), 0.55f)
-        val starDim = mixArgb(bg, 0xFFDCE8FF.toInt(), 0.28f)
-        repeat(140) { val x = rnd.nextInt(W); val y = rnd.nextInt((H * 0.55f).toInt().coerceAtLeast(1)); px(x, y, if (rnd.nextBoolean()) star else starDim) }
-        val mx = (W * 0.82f).toInt(); val my = (H * 0.09f).toInt().coerceAtLeast(8)
-        val mr = maxOf(4, (6f * s).roundToInt())
-        for (y in -mr..mr) for (x in -mr..mr) {
-            if (x * x + y * y <= mr * mr) px(mx + x, my + y, mixArgb(bg, 0xFFF2E7C4.toInt(), 0.72f))
-            else if (x * x + y * y <= (mr + 2) * (mr + 2)) px(mx + x, my + y, mixArgb(bg, 0xFFF2E7C4.toInt(), 0.22f))
-        }
-    }
-    // a street line under everything, so the city stands on something
-    val ground = mixArgb(bg, line, 0.35f)
-
-    val marginX = maxOf(2, (3f * s).roundToInt())
-    val marginTop = maxOf(3, (5f * s).roundToInt())
-    val marginBottom = maxOf(3, (4f * s).roundToInt())
-    val ww = maxOf(2, (3f * s).roundToInt()); val wh = maxOf(3, (4f * s).roundToInt())
-    val gapX = maxOf(2, (3f * s).roundToInt()); val gapY = maxOf(2, (3f * s).roundToInt())
-
-    for (i in 0 until lay.n) {
-        val kind = lay.g.nodes[i].kind
-        val x0 = ((lay.left[i] - lay.minX) * s).roundToInt()
-        val y0 = ((lay.top[i] - lay.minY) * s).roundToInt()
-        val bw = maxOf(3, (lay.w[i] * s).roundToInt())
-        val bh = maxOf(5, (lay.h[i] * s).roundToInt())
-        val r = java.util.Random(lay.g.nodes[i].id.hashCode().toLong() * 31 + 7)
-        // building tones: three body shades from the theme's line color; bigger buildings are lighter
-        val tone = when (kind) { 0 -> 0.82f; 1 -> 0.62f + r.nextInt(2) * 0.08f; else -> 0.42f + r.nextInt(3) * 0.06f }
-        val bodyCol = if (dark) mixArgb(bg, line, tone) else mixArgb(bg, line, tone + 0.12f)
-        val roofCol = mixArgb(bodyCol, text, if (dark) 0.22f else 0.14f)
-        val sideCol = mixArgb(bodyCol, bg, 0.38f)
-        box(x0, y0, x0 + bw, y0 + bh, bodyCol)
-        // right side in shadow, a lit roof edge on top
-        box(x0 + bw - maxOf(1, (2f * s).roundToInt()), y0, x0 + bw, y0 + bh, sideCol)
-        box(x0, y0, x0 + bw, y0 + maxOf(1, (2f * s).roundToInt()), roofCol)
-        // taller buildings get an antenna with a light
-        if (kind != 2 && bh > (60f * s)) {
-            val ax = x0 + bw / 2 - maxOf(1, (1.5f * s).roundToInt())
-            val ah = maxOf(4, (9f * s).roundToInt())
-            box(ax, y0 - ah, ax + maxOf(1, (2f * s).roundToInt()), y0, roofCol)
-            box(ax, y0 - ah - maxOf(2, (3f * s).roundToInt()), ax + maxOf(2, (3f * s).roundToInt()), y0 - ah, accent)
-        }
-        // windows
-        val cols = (bw - 2 * marginX + gapX) / (ww + gapX)
-        val rows = (bh - marginTop - marginBottom + gapY) / (wh + gapY)
-        val litP = when (kind) { 0 -> 0.86f; 1 -> 0.72f; else -> 0.55f }
-        if (cols > 0 && rows > 0) {
-            val gridW = cols * ww + (cols - 1) * gapX
-            val gx0 = x0 + (bw - gridW) / 2
-            for (rr in 0 until rows) for (cc in 0 until cols) {
-                val wx = gx0 + cc * (ww + gapX)
-                val wy = y0 + marginTop + rr * (wh + gapY)
-                val col = if (r.nextFloat() < litP) {
-                    val g = if (kind == 0 || r.nextFloat() < 0.12f) accent else GLOW[r.nextInt(GLOW.size)]
-                    if (r.nextFloat() < 0.28f) mixArgb(bodyCol, g, 0.55f) else g
-                } else mixArgb(bodyCol, bg, 0.45f)
-                box(wx, wy, wx + ww, wy + wh, col)
+            val xi = x[i]; val yi = y[i]; val ri = r[i]
+            for (j in i + 1 until n) {
+                var dx = xi - x[j]; var dy = yi - y[j]
+                var d2 = dx * dx + dy * dy
+                if (d2 < 0.01f) { dx = 0.05f + (i % 5) * 0.02f; dy = 0.05f + (j % 5) * 0.02f; d2 = dx * dx + dy * dy }
+                val d = sqrt(d2)
+                val inv = 1f / d
+                val ux = dx * inv; val uy = dy * inv
+                val f = REPULSION / (d2 + 900f)
+                ax[i] += ux * f; ay[i] += uy * f
+                ax[j] -= ux * f; ay[j] -= uy * f
+                val minD = ri + r[j] + COLLIDE_PAD
+                if (d < minD) {
+                    val push = (minD - d) * COLLIDE_K
+                    ax[i] += ux * push; ay[i] += uy * push
+                    ax[j] -= ux * push; ay[j] -= uy * push
+                }
             }
         }
-        // a door at street level
-        if (kind != 2 && bh > 24) {
-            val dw = maxOf(2, (4f * s).roundToInt()); val dh = maxOf(3, (6f * s).roundToInt())
-            val dx = x0 + (bw - dw) / 2
-            box(dx, y0 + bh - dh, dx + dw, y0 + bh, mixArgb(bodyCol, accent, 0.5f))
+        // springs along links
+        for (k in 0 until linkCount) {
+            val i = li[k]; val j = lj[k]
+            val dx = x[j] - x[i]; val dy = y[j] - y[i]
+            val d = sqrt(dx * dx + dy * dy).coerceAtLeast(0.1f)
+            val f = SPRING_K * (d - linkLen[k]) / d
+            val fx = dx * f; val fy = dy * f
+            ax[i] += fx; ay[i] += fy
+            ax[j] -= fx; ay[j] -= fy
+        }
+        val damp = exp(-DAMPING * dt)
+        for (i in 0 until n) {
+            if (i == pinned) { vx[i] = 0f; vy[i] = 0f; continue }
+            val ph = i * 1.7f
+            vx[i] += (ax[i] - GRAVITY * x[i] + sin(time * 0.6f + ph) * AMBIENT) * dt
+            vy[i] += (ay[i] - GRAVITY * y[i] + cos(time * 0.53f + ph * 1.3f) * AMBIENT) * dt
+            vx[i] *= damp; vy[i] *= damp
+            val sp2 = vx[i] * vx[i] + vy[i] * vy[i]
+            if (sp2 > MAX_SPEED * MAX_SPEED) {
+                val s = MAX_SPEED / sqrt(sp2)
+                vx[i] *= s; vy[i] *= s
+            }
+            x[i] += vx[i] * dt; y[i] += vy[i] * dt
         }
     }
-    // street line at the base of the tallest row of the city
-    val groundY = ((lay.maxY - 56f - lay.minY) * s).roundToInt().coerceIn(0, H - 1)
-    box(0, groundY, W, groundY + maxOf(1, (2f * s).roundToInt()), ground)
-
-    val bmp = Bitmap.createBitmap(out, W, H, Bitmap.Config.ARGB_8888)
-    return CityArt(bmp.asImageBitmap(), s, (worldW * 1f).roundToInt(), (worldH * 1f).roundToInt())
 }
 
 /**
- * The city view. Drag to look around, pinch (or the mouse wheel) to zoom, tap a building to light
- * it up with its wires and open that memory. [rev] re-reads the folder.
+ * The force-directed graph. Drag a node to move it (it stays pinned while you hold it), drag the
+ * background to pan, pinch to zoom, tap a node to open its editor. [selectedId] is highlighted and
+ * its neighbors stay bright while the rest dims. [rev] re-reads the memory folder.
  */
 @Composable
 fun MemoryGraphView(
@@ -418,149 +287,179 @@ fun MemoryGraphView(
     rev: Int,
     colors: GraphColors,
     modifier: Modifier = Modifier,
+    selectedId: String? = null,
     onSelect: (MemNode?) -> Unit = {},
     onNew: () -> Unit = {},
 ) {
     val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current.density
+    val labelFont = Oc.body
     var size by remember { mutableStateOf(IntSize.Zero) }
     var graph by remember { mutableStateOf<MemGraph?>(null) }
-    // laid-out names, kept between frames
-    val labels = remember(graph) { HashMap<Long, TextLayoutResult>() }
+    var sim by remember { mutableStateOf<GraphSim?>(null) }
+    var tick by remember { mutableIntStateOf(0) }
     var scale by remember { mutableFloatStateOf(1f) }
     var pan by remember { mutableStateOf(Offset.Zero) }
-    var selected by remember { mutableIntStateOf(-1) }
-    // rings of new facts need frames; everything else is drawn once or by a draw-phase animation
-    var ringWake by remember { mutableIntStateOf(0) }
-    var ringTick by remember { mutableIntStateOf(0) }
+    var fitted by remember { mutableStateOf(false) }
     val appear = remember { Animatable(0f) }
     val motion = rememberMotionEnabled()
-    LaunchedEffect(graph != null) {
+    val currentSim = rememberUpdatedState(sim)
+    val currentOnSelect = rememberUpdatedState(onSelect)
+
+    LaunchedEffect(graph != null, motion) {
         if (graph == null) return@LaunchedEffect
         if (motion) appear.animateTo(1f, tween(560, easing = LinearEasing)) else appear.snapTo(1f)
     }
-
-    LaunchedEffect(rev) {
+    LaunchedEffect(rev, dir) {
         val seen = runCatching { seenFile.readLines().toMutableSet() }.getOrDefault(mutableSetOf())
         val first = !seenFile.exists()
-        val old = graph?.nodes?.getOrNull(selected)?.id
-        val next = MemGraph.read(dir, graph, seen, first)
-        selected = if (old == null) -1 else next.nodes.indexOfFirst { it.id == old }
+        val next = MemGraph.read(dir, seen, first)
+        val old = sim
         graph = next
-        if (old != null && selected < 0) onSelect(null)
+        sim = GraphSim(next, old)
         if (next.nodes.any { it.born > 0 && System.currentTimeMillis() - it.born < 1000 }) onNew()
         runCatching { seenFile.parentFile?.mkdirs(); seenFile.writeText(seen.joinToString("\n")) }
-        ringWake++
+        tick++
     }
-    // new facts ring for a moment; the loop stops when the last ring is done
-    LaunchedEffect(graph, ringWake) {
-        val g = graph ?: return@LaunchedEffect
+    // fixed 60 Hz simulation: at 120 fps the step runs every other frame, at slow frames it catches up (bounded)
+    LaunchedEffect(sim, motion) {
+        val s = sim ?: return@LaunchedEffect
+        if (!motion) return@LaunchedEffect
+        var last = withFrameNanos { it }
+        var acc = 0f
         while (true) {
-            val now = System.currentTimeMillis()
-            val ringing = g.nodes.any { it.born > 0 && now - it.born < RING_MS }
-            if (!ringing) break
-            withFrameNanos { }
-            ringTick++
+            val now = withFrameNanos { it }
+            val dt = ((now - last) / 1_000_000_000f).coerceIn(0f, 0.05f)
+            last = now
+            acc += dt
+            var steps = 0
+            while (acc >= STEP && steps < 3) { s.step(STEP); acc -= STEP; steps++ }
+            if (steps > 0) tick++
         }
     }
-    val city = remember(graph) { graph?.let { CityLayout(it) } }
-    val art = remember(city, colors.bg, colors.line, colors.accent, colors.text) { city?.let { paintCity(it, colors) } }
-    val dens = androidx.compose.ui.platform.LocalDensity.current.density
-    // names are laid out and placed in a derived state read only while drawing: a pan, pinch or a new
-    // selection recomputes the list in the draw phase and never recomposes the screen. The font size
-    // changes in 10% steps and facts show from 1.4x on, so most zoom moves keep the same names.
-    val placedState = remember(graph, city, size, dens, colors, labels, measurer) {
-        androidx.compose.runtime.derivedStateOf {
-            val g = graph; val lay = city
-            if (g == null || lay == null) emptyList() else {
-                val z = scale
-                val f = (z / 0.6f).coerceAtMost(1f).let { (it * 10).roundToInt() / 10f }.coerceAtLeast(0.1f)
-                val zoomedIn = z > 1.4f
-                val sel = if (selected in g.nodes.indices) selected else -1
-                val lit = if (sel >= 0) g.neighbours(sel) else emptyList()
-                val cxBase = size.width / 2f; val cyBase = size.height / 2f
-                val taken = ArrayList<Rect>()
-                val out = ArrayList<CityLabel>(g.nodes.size)
-                val order = g.nodes.indices.sortedBy { i -> when { i == sel -> 0; i in lit -> 1; g.nodes[i].kind < 2 -> 2; else -> 3 } }
-                for (i in order) {
-                    val n = g.nodes[i]
-                    if (!(n.kind < 2 || i in lit || zoomedIn || n.born > 0)) continue
-                    val sx = cxBase + lay.midX[i] * z
-                    val sy = cyBase + lay.base[i] * z + 3f * z.coerceAtMost(1f)
-                    val big = i == sel
-                    val key = (i.toLong() shl 8) or ((f * 10).toLong() shl 1) or (if (big) 1L else 0L)
-                    val t = labels.getOrPut(key) {
-                        measurer.measure(
-                            n.label, TextStyle(fontSize = (if (n.kind == 2) 11 else if (n.kind == 1) 13 else 14).sp * f),
-                            maxLines = if (n.kind == 2 && !big) 1 else 3, overflow = TextOverflow.Ellipsis,
-                            constraints = Constraints(maxWidth = ((if (big) 260 else 170) * dens * f).toInt().coerceAtLeast(10)),
-                        )
-                    }
-                    val box = Rect(sx - t.size.width / 2f - 3f, sy - 1f, sx + t.size.width / 2f + 3f, sy + t.size.height + 1f)
-                    if (taken.any { it.overlaps(box) }) continue
-                    taken += box
-                    out += CityLabel(
-                        t, sx - t.size.width / 2f, sy,
-                        if (n.kind == 2) colors.dim else colors.text,
-                        if (sel >= 0 && i !in lit) 0.3f else 1f,
-                    )
-                }
-                out
-            }
+    // fit the whole graph on screen the first time the size is known
+    LaunchedEffect(sim, size, fitted) {
+        val s = sim ?: return@LaunchedEffect
+        if (fitted || size.width == 0 || size.height == 0) return@LaunchedEffect
+        var rad = 40f
+        for (i in 0 until s.n) rad = max(rad, hypot(s.x[i], s.y[i]) + s.r[i])
+        val fit = min(size.width, size.height) * 0.40f / (rad * density)
+        scale = fit.coerceIn(0.3f, 1.15f)
+        pan = Offset.Zero
+        fitted = true
+        tick++
+    }
+    val nodeColors = remember(graph, colors.accent) {
+        val g = graph
+        if (g == null) emptyArray() else Array(g.nodes.size) { i -> nodeColor(g, i, colors.accent) }
+    }
+    // names are measured once per graph, at a fixed screen size, and only drawn when zoomed in enough
+    val labels = remember(graph, measurer, density, labelFont) {
+        val g = graph
+        if (g == null) emptyArray() else Array(g.nodes.size) { i ->
+            val nd = g.nodes[i]
+            val maxW = when (nd.kind) { 0 -> 130; 1 -> 150; else -> 130 } * density
+            measurer.measure(
+                nd.label,
+                TextStyle(fontSize = when (nd.kind) { 0 -> 14.sp; 1 -> 13.sp; else -> 11.sp }, fontFamily = labelFont),
+                maxLines = if (nd.kind == 2) 1 else 2,
+                overflow = TextOverflow.Ellipsis,
+                constraints = Constraints(maxWidth = maxW.roundToInt().coerceAtLeast(10)),
+            )
         }
     }
-
-    fun toWorld(p: Offset) = Offset((p.x - size.width / 2f - pan.x) / scale, (p.y - size.height / 2f - pan.y) / scale)
 
     Box(
         modifier.fillMaxSize().clipToBounds().onSizeChanged { size = it }
             .pointerInput(Unit) {
                 awaitPointerEventScope {
-                    var start = Offset.Zero; var moved = false
-                    var lastSpan = 0f; var lastCenter = Offset.Zero
+                    var mode = 0 // 0 idle, 1 drag node, 2 pan, 3 pinch
+                    var startPos = Offset.Zero
+                    var moved = false
+                    var dragIdx = -1
+                    var lastSpan = 0f
+                    var lastCenter = Offset.Zero
                     while (true) {
                         val e = awaitPointerEvent()
+                        val s = currentSim.value ?: continue
                         if (e.type == PointerEventType.Scroll) {
                             val ch = e.changes.first()
                             val f = if (ch.scrollDelta.y > 0) 0.9f else 1.1f
                             val c = ch.position - Offset(size.width / 2f, size.height / 2f)
-                            val ns = (scale * f).coerceIn(0.3f, 4f)
-                            pan = c - (c - pan) * (ns / scale); scale = ns
-                            ch.consume(); continue
+                            val old = scale
+                            val ns = (old * f).coerceIn(0.25f, 4f)
+                            pan = c - (c - pan) * (ns / old)
+                            scale = ns
+                            ch.consume(); tick++
+                            continue
                         }
                         val down = e.changes.filter { it.pressed }
                         when {
                             down.size >= 2 -> {
+                                if (dragIdx >= 0) { s.pinned = -1; dragIdx = -1 }
+                                mode = 3
                                 val a = down[0].position; val b = down[1].position
-                                val span = (a - b).getDistance(); val center = (a + b) / 2f
+                                val span = (a - b).getDistance().coerceAtLeast(1f)
+                                val center = (a + b) / 2f
                                 if (lastSpan > 0f) {
+                                    val old = scale
+                                    val ns = (old * span / lastSpan).coerceIn(0.25f, 4f)
                                     val c = center - Offset(size.width / 2f, size.height / 2f)
-                                    val ns = (scale * span / lastSpan).coerceIn(0.3f, 4f)
-                                    pan = c - (c - pan) * (ns / scale) + (center - lastCenter); scale = ns
+                                    pan = c - (c - pan) * (ns / old) + (center - lastCenter)
+                                    scale = ns
+                                    tick++
                                 }
                                 lastSpan = span; lastCenter = center; moved = true
                                 down.forEach { it.consume() }
                             }
                             down.size == 1 -> {
                                 val ch = down[0]
-                                lastSpan = 0f
-                                if (ch.previousPressed.not()) { start = ch.position; moved = false }
-                                else if (ch.positionChanged()) {
-                                    val d = ch.position - ch.previousPosition
-                                    if ((ch.position - start).getDistance() > 8f) moved = true
-                                    pan += d
+                                if (!ch.previousPressed) {
+                                    lastSpan = 0f
+                                    startPos = ch.position; moved = false
+                                    // hit test against the current places on screen
+                                    val cw = size.width / 2f; val chh = size.height / 2f
+                                    val sc = scale * density; val pn = pan
+                                    var best = -1; var bestD = Float.MAX_VALUE
+                                    for (i in 0 until s.n) {
+                                        val nx = cw + pn.x + s.x[i] * sc
+                                        val ny = chh + pn.y + s.y[i] * sc
+                                        val d = hypot(ch.position.x - nx, ch.position.y - ny)
+                                        val hitR = max(s.r[i] * sc + 10f * density, 24f * density)
+                                        if (d <= hitR && d < bestD) { best = i; bestD = d }
+                                    }
+                                    if (best >= 0) { dragIdx = best; s.pinned = best; mode = 1 }
+                                    else { dragIdx = -1; mode = 2 }
+                                } else {
+                                    lastSpan = 0f
+                                    if (mode == 3) { mode = 2; startPos = ch.position; moved = true }
+                                    if (ch.positionChanged()) {
+                                        if ((ch.position - startPos).getDistance() > 8f * density) moved = true
+                                        if (mode == 1 && dragIdx >= 0) {
+                                            val unit = scale * density
+                                            s.x[dragIdx] = (ch.position.x - size.width / 2f - pan.x) / unit
+                                            s.y[dragIdx] = (ch.position.y - size.height / 2f - pan.y) / unit
+                                            s.vx[dragIdx] = 0f; s.vy[dragIdx] = 0f
+                                            tick++
+                                        } else if (mode == 2) {
+                                            pan += ch.position - ch.previousPosition
+                                            tick++
+                                        }
+                                    }
                                 }
                                 ch.consume()
                             }
                             else -> {
-                                // all fingers up: a short touch without moving is a tap on a building
-                                if (e.changes.any { it.previousPressed } && !moved) {
-                                    val lay = city
-                                    val w = toWorld(start)
-                                    val i = lay?.hit(w.x, w.y) ?: -1
-                                    selected = if (i == selected) -1 else i
-                                    onSelect(graph?.nodes?.getOrNull(selected))
+                                val wasPressed = e.changes.any { it.previousPressed }
+                                if (wasPressed) {
+                                    if (mode == 1 && dragIdx >= 0) {
+                                        s.pinned = -1
+                                        if (!moved) currentOnSelect.value(s.g.nodes.getOrNull(dragIdx))
+                                    } else if (mode == 2 && !moved) {
+                                        currentOnSelect.value(null)
+                                    }
                                 }
-                                lastSpan = 0f
+                                dragIdx = -1; mode = 0; lastSpan = 0f; moved = false
                             }
                         }
                     }
@@ -568,91 +467,87 @@ fun MemoryGraphView(
             },
     ) {
         Canvas(Modifier.fillMaxSize()) {
-            ringTick
-            val g = graph ?: return@Canvas
-            val lay = city ?: return@Canvas
-            val p = art ?: return@Canvas
+            tick
             val a0 = appear.value
-            val now = System.currentTimeMillis()
-            val sel = if (selected in g.nodes.indices) selected else -1
-            val lit = if (sel >= 0) g.neighbours(sel) else emptyList()
-            withTransform({ translate(size.width / 2f + pan.x, size.height / 2f + pan.y); scale(scale, scale, Offset.Zero) }) {
-                // the city itself: one image, drawn 1:1 in world pixels
-                drawImage(
-                    p.img, IntOffset.Zero, IntSize(p.img.width, p.img.height),
-                    IntOffset(lay.minX.roundToInt(), lay.minY.roundToInt()), IntSize(p.dstW, p.dstH),
-                    alpha = a0, filterQuality = FilterQuality.None,
+            drawRect(colors.bg)
+            val s = sim ?: return@Canvas
+            val g = s.g
+            val labs = labels
+            val cols = nodeColors
+            if (labs.size != s.n || cols.size != s.n) return@Canvas
+            val sc = scale * density
+            val px0 = size.width / 2f + pan.x
+            val py0 = size.height / 2f + pan.y
+            val w = size.width
+            val h = size.height
+            val sel = if (selectedId == null) -1 else s.indexById[selectedId] ?: -1
+            val nearSel = if (sel >= 0) g.neighbours(sel) else emptyList()
+            val margin = 90f * density
+            val xa = s.x; val ya = s.y
+            val edgeW = 1.1f * density
+            val hotW = 2.0f * density
+
+            // edges: thin and quiet, bright on the selected node's links
+            for (k in 0 until s.linkCount) {
+                val i = s.li[k]; val j = s.lj[k]
+                val x1 = px0 + xa[i] * sc; val y1 = py0 + ya[i] * sc
+                val x2 = px0 + xa[j] * sc; val y2 = py0 + ya[j] * sc
+                if ((x1 < -margin && x2 < -margin) || (x1 > w + margin && x2 > w + margin) ||
+                    (y1 < -margin && y2 < -margin) || (y1 > h + margin && y2 > h + margin)) continue
+                val hot = sel >= 0 && (i == sel || j == sel)
+                val alpha = (if (sel < 0) 0.32f else if (hot) 0.95f else 0.10f) * a0
+                drawLine(
+                    if (hot) colors.accent else colors.line,
+                    Offset(x1, y1), Offset(x2, y2),
+                    strokeWidth = if (hot) hotW else edgeW, alpha = alpha,
                 )
-                val w1 = 1f / scale
-                // wires between buildings: faint for every link, bright for the lit building
-                for ((i, j) in g.links) {
-                    val on = sel >= 0 && (i == sel || j == sel)
-                    if (on) {
-                        drawLine(
-                            colors.accent,
-                            Offset(lay.midX[i], lay.base[i] - 3f), Offset(lay.midX[j], lay.base[j] - 3f),
-                            strokeWidth = 2.4f * w1,
-                        )
-                    } else {
-                        drawLine(
-                            colors.line.copy(alpha = 0.7f * a0),
-                            Offset(lay.midX[i], lay.base[i] - 3f), Offset(lay.midX[j], lay.base[j] - 3f),
-                            strokeWidth = 1.4f * w1,
-                        )
-                    }
-                }
-                // the lit building: a soft glow block and a bright outline; its neighbours get a thin line
-                if (sel >= 0) {
-                    for (i in lit + sel) {
-                        if (i !in g.nodes.indices) continue
-                        if (i == sel) {
-                            drawRect(
-                                colors.accent.copy(alpha = 0.22f * a0),
-                                Offset(lay.left[i] - 6f, lay.top[i] - 6f), androidx.compose.ui.geometry.Size(lay.w[i] + 12f, lay.h[i] + 12f),
-                            )
-                            drawRect(
-                                colors.accent.copy(alpha = a0),
-                                Offset(lay.left[i] - 3f, lay.top[i] - 3f), androidx.compose.ui.geometry.Size(lay.w[i] + 6f, lay.h[i] + 6f),
-                                style = Stroke(2.4f * w1),
-                            )
-                        } else {
-                            drawRect(
-                                colors.accent.copy(alpha = 0.65f * a0),
-                                Offset(lay.left[i] - 2f, lay.top[i] - 2f), androidx.compose.ui.geometry.Size(lay.w[i] + 4f, lay.h[i] + 4f),
-                                style = Stroke(1.8f * w1),
-                            )
-                        }
-                    }
-                }
-                // a new fact: a square ring goes out from its building twice
-                for (i in 0 until g.nodes.size) {
-                    val n = g.nodes[i]
-                    if (n.born <= 0) continue
-                    val age = now - n.born
-                    if (age !in 0 until RING_MS) continue
-                    val k = (age % 1200) / 1200f
-                    val grow = 6f + k * 30f
-                    drawRect(
-                        colors.accent.copy(alpha = (1f - k) * 0.9f * a0),
-                        Offset(lay.left[i] - grow, lay.top[i] - grow),
-                        androidx.compose.ui.geometry.Size(lay.w[i] + grow * 2f, lay.h[i] + grow * 2f),
-                        style = Stroke(2.2f * w1),
-                    )
-                }
             }
-            // names, in screen space: placed ahead of time, so this loop only draws and culls
-            val placed = placedState.value
-            val px = pan.x; val py = pan.y
-            for (l in placed) {
-                val sx = l.x + px; val sy = l.y + py
-                if (sx < -260 * density || sx > size.width + 260 * density || sy < -60 * density || sy > size.height) continue
-                drawText(l.text, color = l.color, topLeft = Offset(sx, sy), alpha = l.alpha * a0)
+
+            // nodes: filled circles with a soft highlight, a ring for selected, dragged and new ones
+            val nodeStroke = 2.2f * density
+            val now = System.currentTimeMillis()
+            for (i in 0 until s.n) {
+                val sx = px0 + xa[i] * sc
+                val sy = py0 + ya[i] * sc
+                val rr = s.r[i] * sc
+                if (sx < -rr - margin || sx > w + rr + margin || sy < -rr - margin || sy > h + rr + margin) continue
+                val nd = g.nodes[i]
+                val dimmed = sel >= 0 && i != sel && i !in nearSel
+                val a = if (dimmed) 0.28f else 1f
+                if (i == s.pinned) drawCircle(colors.text, rr + 4f * density, Offset(sx, sy), style = Stroke(nodeStroke * 0.8f), alpha = 0.7f * a0)
+                drawCircle(cols[i], rr, Offset(sx, sy), alpha = a * a0)
+                drawCircle(Color.White, rr * 0.40f, Offset(sx - rr * 0.28f, sy - rr * 0.30f), alpha = 0.10f * a * a0)
+                if (i == sel) {
+                    drawCircle(colors.accent, rr + 5f * density, Offset(sx, sy), style = Stroke(nodeStroke), alpha = 0.95f * a0)
+                } else if (sel >= 0 && i in nearSel) {
+                    drawCircle(cols[i], rr + 3.5f * density, Offset(sx, sy), style = Stroke(nodeStroke * 0.7f), alpha = 0.65f * a0)
+                }
+                if (nd.born > 0) {
+                    val age = now - nd.born
+                    if (age in 0 until RING_MS) {
+                        val k = (age % 1200) / 1200f
+                        drawCircle(colors.accent, rr + (6f + k * 28f) * density, Offset(sx, sy), style = Stroke(nodeStroke * 0.8f), alpha = (1f - k) * 0.8f * a0)
+                    }
+                }
+                // label under the node: fades in with zoom, facts show only when zoomed in
+                val threshold = when (nd.kind) { 0 -> 0.22f; 1 -> 0.42f; else -> 0.80f }
+                val fade = ((scale - threshold) / 0.16f).coerceIn(0f, 1f)
+                val la = (if (i == sel) 1f else fade) * (if (dimmed) 0.35f else 1f) * a0
+                if (la > 0.02f) {
+                    val lay = labs[i]
+                    val lw = lay.size.width
+                    val lh = lay.size.height
+                    val lx = sx - lw / 2f
+                    val ly = sy + rr + 4f * density
+                    if (lx + lw > -12f && lx < w + 12f && ly + lh > -12f && ly < h + 12f) {
+                        drawText(
+                            lay, topLeft = Offset(lx, ly),
+                            color = if (i == sel) colors.text else if (nd.kind == 2) colors.dim else colors.text,
+                            alpha = la,
+                        )
+                    }
+                }
             }
         }
     }
 }
-
-/** A name ready to draw: laid out text, its top-left on screen and its opacity. */
-private class CityLabel(val text: TextLayoutResult, val x: Float, val y: Float, val color: Color, val alpha: Float)
-
-private const val RING_MS = 2400L

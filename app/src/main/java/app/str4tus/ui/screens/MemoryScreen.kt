@@ -5,7 +5,6 @@ import app.str4tus.ui.theme.screenBackdrop
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -25,6 +24,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,7 +40,10 @@ import androidx.compose.ui.unit.sp
 import app.str4tus.Graph
 import app.str4tus.data.Memory
 import app.str4tus.ui.Nav
+import app.str4tus.ui.components.GraphColors
 import app.str4tus.ui.components.Ico
+import app.str4tus.ui.components.MemNode
+import app.str4tus.ui.components.MemoryGraphView
 import app.str4tus.ui.components.Segmented
 import app.str4tus.ui.components.IconBtn
 import app.str4tus.ui.components.OcDialog
@@ -58,6 +61,9 @@ import app.str4tus.ui.components.UsageBar
 import app.str4tus.ui.components.tap
 import app.str4tus.ui.theme.Ic
 import app.str4tus.ui.theme.Oc
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import java.io.File
 
 private fun pretty(f: File) = f.nameWithoutExtension.replace('-', ' ').replace('_', ' ').replaceFirstChar { it.uppercase() }
@@ -81,6 +87,13 @@ fun MemoryScreen(nav: Nav) {
     val prefs = Graph.prefs
     val ctx = LocalContext.current
     var rev by remember { mutableStateOf(0) }
+    // pick up memories the assistant wrote while this screen was in the background
+    val lifeOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifeOwner) {
+        val o = LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_RESUME) rev++ }
+        lifeOwner.lifecycle.addObserver(o)
+        onDispose { lifeOwner.lifecycle.removeObserver(o) }
+    }
     var enabled by remember { mutableStateOf(prefs.memoryEnabled) }
     var mode by remember { mutableStateOf(prefs.memoryMode) }
     var topics by remember { mutableStateOf(prefs.memoryTopics.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()) }
@@ -92,7 +105,8 @@ fun MemoryScreen(nav: Nav) {
     var confirmClear by remember { mutableStateOf(false) }
     // the graph comes first; the shelves, settings and the rest are one tap away
     var more by remember { mutableStateOf(false) }
-    var picked by remember { mutableStateOf<app.str4tus.ui.components.MemNode?>(null) }
+    var picked by remember { mutableStateOf<MemNode?>(null) }
+    var adding by remember { mutableStateOf(false) }
     val shelves = remember(rev) { Memory.shelves() }
     val facts = remember(rev) { shelves.associateWith { Memory.facts(it) } }
     val total = facts.values.sumOf { it.size }
@@ -114,20 +128,19 @@ fun MemoryScreen(nav: Nav) {
             IconBtn(Ic.Download, { scope.launch { runCatching { app.str4tus.ui.components.OutFiles.save(ctx, Memory.exportZip(ctx)) } } })
         })
         if (!more) Box(Modifier.weight(1f).fillMaxWidth()) {
-            app.str4tus.ui.components.MemoryGraphView(
+            MemoryGraphView(
                 Memory.dir(), File(ctx.filesDir, "memory-graph-seen"), rev,
-                app.str4tus.ui.components.GraphColors(c.border, c.text, c.textDim, c.accent, c.text.copy(alpha = 0.75f), c.bg),
+                GraphColors(c.textDim, c.text, c.textDim, c.accent, c.bg),
+                selectedId = picked?.id,
                 onSelect = { picked = it },
             )
-            Column(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(16.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                picked?.let { n ->
-                    Column(Modifier.fillMaxWidth().clip(Oc.round(20.dp)).background(c.surface).border(1.dp, c.border, Oc.round(20.dp)).clickable { n.file?.takeIf { it.name != "MEMORY.md" }?.let { open = it } }.padding(16.dp)) {
-                        Txt(n.label, size = 15.sp, maxLines = 4)
-                        n.file?.takeIf { n.kind == 2 }?.let { Txt(it.nameWithoutExtension, size = 12.sp, color = c.textDim) }
-                    }
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Txt(if (total == 0) "Nothing saved yet" else "$total facts on ${shelves.size} shelves", Modifier.weight(1f).align(Alignment.CenterVertically), size = 13.sp, color = c.textDim)
+            Column(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(16.dp).fillMaxWidth()) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Txt(
+                        if (total == 0) "Nothing saved yet" else "$total ${if (total == 1) "memory" else "memories"} in ${shelves.size} ${if (shelves.size == 1) "group" else "groups"}",
+                        Modifier.weight(1f), size = 13.sp, color = c.textDim,
+                    )
+                    Pill("Add", { adding = true })
                     Pill("More", { more = true }, filled = false)
                 }
             }
@@ -257,6 +270,14 @@ fun MemoryScreen(nav: Nav) {
     }
 
     open?.let { f -> ShelfSheet(f, onClose = { open = null }, onChanged = { changed() }) }
+    picked?.let { n ->
+        when (n.kind) {
+            0 -> NewMemorySheet(onClose = { picked = null }, onChanged = { changed() })
+            1 -> GroupSheet(n, onClose = { picked = null }, onChanged = { changed() })
+            else -> FactSheet(n, onClose = { picked = null }, onChanged = { changed() })
+        }
+    }
+    if (adding) NewMemorySheet(onClose = { adding = false }, onChanged = { changed() })
     if (showPrompt) OcSheet({ showPrompt = false }, "What OpenCode sees", skipHalf = false) {
         Txt(
             Memory.prompt() + "\n\n" + Memory.snapshot(),
@@ -270,6 +291,127 @@ fun MemoryScreen(nav: Nav) {
             File(Memory.dir(), "MEMORY.md").writeText("# Memory index\n\nNothing saved yet.\n")
             confirmClear = false; changed()
         }, danger = true) { Txt("All shelves are deleted. This cannot be undone.", size = 16.sp, color = c.textDim) }
+    }
+}
+
+/** Edits one memory: its text, its group (renaming the group moves all its memories), or deletes it. */
+@Composable
+private fun FactSheet(node: MemNode, onClose: () -> Unit, onChanged: () -> Unit) {
+    val c = Oc.c
+    val startFile = node.file ?: return
+    val key = node.id
+    var file by remember(key) { mutableStateOf(startFile) }
+    var text by remember(key) { mutableStateOf(node.label) }
+    var savedText by remember(key) { mutableStateOf(node.label) }
+    var group by remember(key) { mutableStateOf(pretty(startFile)) }
+    var error by remember(key) { mutableStateOf("") }
+    OcSheet(onClose, "Edit memory", skipHalf = false) {
+        Column(Modifier.imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Txt("Memory", size = 13.sp, color = c.textDim)
+            OcTextField(text, { text = it; error = "" }, placeholder = "What should I remember?", singleLine = false, minLines = 2)
+            Txt("Group", size = 13.sp, color = c.textDim)
+            OcTextField(group, { group = it; error = "" }, placeholder = "Group name", singleLine = true)
+            Txt("Rename the group here and every memory in it moves with it.", size = 12.sp, color = c.textDim)
+            if (error.isNotEmpty()) Txt(error, size = 13.sp, color = c.danger)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                SmallButton("Delete", { Memory.removeFact(file, savedText); onChanged(); onClose() }, danger = true)
+                Spacer(Modifier.weight(1f))
+                SmallButton("Save", {
+                    val t = text.trim()
+                    if (t.isEmpty()) { error = "Write something first"; return@SmallButton }
+                    var f = file
+                    val g = group.trim()
+                    if (g.isNotEmpty() && g != pretty(f)) {
+                        val moved = Memory.renameShelf(f, g)
+                        if (moved == null) { error = "A group with this name already exists"; return@SmallButton }
+                        f = moved
+                    }
+                    if (t != savedText.trim()) Memory.editFact(f, savedText, t)
+                    onChanged()
+                    onClose()
+                }, filled = text.isNotBlank())
+            }
+        }
+    }
+}
+
+/** A group node: rename the group, add a memory to it, remove one, or delete the whole group. */
+@Composable
+private fun GroupSheet(node: MemNode, onClose: () -> Unit, onChanged: () -> Unit) {
+    val c = Oc.c
+    val startFile = node.file ?: return
+    val key = node.id
+    var file by remember(key) { mutableStateOf(startFile) }
+    var group by remember(key) { mutableStateOf(pretty(startFile)) }
+    var add by remember(key) { mutableStateOf("") }
+    var error by remember(key) { mutableStateOf("") }
+    var local by remember(key) { mutableStateOf(0) }
+    val facts = remember(file, local) { Memory.facts(file) }
+    OcSheet(onClose, group, skipHalf = false) {
+        Column(Modifier.imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Txt("Group name", size = 13.sp, color = c.textDim)
+            OcTextField(group, { group = it; error = "" }, placeholder = "Group name", singleLine = true)
+            if (error.isNotEmpty()) Txt(error, size = 13.sp, color = c.danger)
+            Txt("${facts.size} ${if (facts.size == 1) "memory" else "memories"}", size = 13.sp, color = c.textDim)
+            facts.forEach { fact ->
+                Row(
+                    Modifier.fillMaxWidth().clip(Oc.round(16.dp)).background(c.surface).padding(start = 16.dp, top = 6.dp, bottom = 6.dp, end = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(Modifier.size(6.dp).clip(CircleShape).background(c.accent))
+                    Spacer(Modifier.width(12.dp))
+                    Txt(fact, Modifier.weight(1f).padding(vertical = 6.dp), size = 15.sp, lineHeight = 21.sp)
+                    IconBtn(Ic.Close, { Memory.removeFact(file, fact); local++; onChanged() }, size = 36.dp, iconSize = 16.dp, tint = c.textDim)
+                }
+            }
+            Spacer(Modifier.height(4.dp))
+            OcTextField(add, { add = it }, placeholder = "Add a memory to $group", singleLine = false)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                SmallButton("Delete group", { Memory.deleteShelf(file); onChanged(); onClose() }, danger = true)
+                Spacer(Modifier.weight(1f))
+                SmallButton("Rename", {
+                    val g = group.trim()
+                    if (g.isEmpty()) { error = "Write a group name first"; return@SmallButton }
+                    val moved = Memory.renameShelf(file, g)
+                    if (moved == null) { error = "A group with this name already exists"; return@SmallButton }
+                    file = moved; group = pretty(moved); error = ""; local++; onChanged()
+                }, filled = group.isNotBlank())
+                SmallButton("Add", { if (add.isNotBlank()) { Memory.addFact(file, add); add = ""; local++; onChanged() } }, filled = add.isNotBlank())
+            }
+        }
+    }
+}
+
+/** A new memory: its text and its group (an existing one or a new name; empty goes to the inbox). */
+@Composable
+private fun NewMemorySheet(onClose: () -> Unit, onChanged: () -> Unit) {
+    val c = Oc.c
+    var text by remember { mutableStateOf("") }
+    var group by remember { mutableStateOf("") }
+    var error by remember { mutableStateOf("") }
+    val groups = remember { Memory.shelves().map { pretty(it) } }
+    OcSheet(onClose, "New memory", skipHalf = false) {
+        Column(Modifier.imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Txt("Memory", size = 13.sp, color = c.textDim)
+            OcTextField(text, { text = it; error = "" }, placeholder = "What should I remember?", singleLine = false, minLines = 2)
+            Txt("Group", size = 13.sp, color = c.textDim)
+            OcTextField(group, { group = it; error = "" }, placeholder = "Group, e.g. About me", singleLine = true)
+            Txt(
+                if (groups.isEmpty()) "Leave empty to put it in the inbox." else "Existing groups: ${groups.joinToString(", ")}. Leave empty to put it in the inbox.",
+                size = 12.sp, color = c.textDim,
+            )
+            if (error.isNotEmpty()) Txt(error, size = 13.sp, color = c.danger)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                Spacer(Modifier.weight(1f))
+                SmallButton("Save", {
+                    val t = text.trim()
+                    if (t.isEmpty()) { error = "Write something first"; return@SmallButton }
+                    Memory.addFactToGroup(group, t)
+                    onChanged()
+                    onClose()
+                }, filled = text.isNotBlank())
+            }
+        }
     }
 }
 
